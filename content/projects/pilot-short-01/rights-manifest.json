@@ -5,8 +5,8 @@
   "narration": {
     "method": "windows-builtin-tts",
     "voiceName": "Microsoft Zira Desktop",
-    "permissionConfirmed": false,
-    "notes": "Owner chose the Windows voice on 2026-12-03. Microsoft's terms for using built-in voices in published/monetised video are not yet confirmed; owner must confirm before upload."
+    "permissionConfirmed": true,
+    "notes": "Owner chose the Windows voice and accepted Microsoft's terms for using the built-in Zira voice in published video (2026-12-03)."
   },
   "assets": [
     {
@@ -47,7 +47,7 @@
   ],
   "disclosure": {
     "containsSyntheticMedia": true,
-    "rationale": "Conservative choice: narration is a synthetic text-to-speech voice, also stated in the description. Owner to confirm against YouTube's altered/synthetic content rules before upload."
+    "rationale": "Narration is a synthetic text-to-speech voice, also stated in the description. Owner confirmed keeping the synthetic-media disclosure (2026-12-03)."
   },
   "review": {
     "reviewer": null,
@@ -55,7 +55,7 @@
     "factualClaimsChecked": false,
     "rightsChecked": false,
     "captionsChecked": false,
-    "disclosureChecked": false,
+    "disclosureChecked": true,
     "childSafetyChecked": false,
     "finalRenderChecked": false
   }

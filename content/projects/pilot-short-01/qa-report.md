@@ -21,8 +21,8 @@ Watch `render/short.mp4` on Windows (with sound) and check:
 - [ ] TODO: captions are readable and match what is spoken
 - [ ] TODO: on-screen text and captions sit clear of the YouTube Shorts buttons/title area
 - [ ] TODO: title/description are accurate and not misleading
-- [ ] TODO: synthetic-voice disclosure decision confirmed (currently: containsSyntheticMedia = true, also stated in description)
-- [ ] TODO: confirm you accept Microsoft's terms for using the built-in Windows voice in published video (then set `narration.permissionConfirmed` to true in `rights-manifest.json`)
+- [x] Synthetic-voice disclosure kept: containsSyntheticMedia = true, also stated in the description (owner, 2026-12-03)
+- [x] Owner accepts Microsoft's terms for using the built-in Zira voice in published video (2026-12-03)
 
 When all are confirmed, fill `review` in `rights-manifest.json` (reviewer, reviewedOn, all checks true), replace the TODO markers above, and run:
 `npm run creator -- validate pilot-short-01 --stage publish`
