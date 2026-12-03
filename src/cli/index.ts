@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { Command, Option } from 'commander';
 import { ConfigError, describeConfig, loadConfig, type AppConfig } from '../core/config.js';
@@ -10,7 +10,7 @@ import { REPO_ROOT } from '../core/paths.js';
 import { VOICES } from '../audio/narrator.js';
 import { buildShort } from '../pipeline/buildShort.js';
 import type { VideoFormat } from '../core/schemas/common.js';
-import { interactiveLogin } from '../youtube/auth.js';
+import { getAuthorizedClient, interactiveLogin } from '../youtube/auth.js';
 import {
   applyVisibilityChange,
   formatPreview,
@@ -26,6 +26,7 @@ import {
 } from '../youtube/publish.js';
 import type { PrivacyStatus } from '../youtube/api.js';
 import { openYouTube } from '../youtube/session.js';
+import { formatTrendReport, scanTrends } from '../trends/scan.js';
 import { deleteTokens, hasTokens, tokenFile } from '../youtube/tokenStore.js';
 
 const pkg = JSON.parse(readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8')) as { version: string };
@@ -242,6 +243,26 @@ program
         return;
       }
       for (const c of await openYouTube(config).myChannels()) console.log(`${c.title} (${c.id})${c.customUrl ? ` ${c.customUrl}` : ''}`);
+    }),
+  );
+
+program
+  .command('trend-scan')
+  .description('read public trend numbers (YouTube mostPopular + Shorts per series/language) into docs/reports; downloads no videos, about 1,000 quota units')
+  .option('--region <code>', 'region code', 'IN')
+  .option('--days <n>', 'only videos published in the last n days', '30')
+  .action((opts: { region: string; days: string }) =>
+    run('trend-scan', async ({ config, log }) => {
+      if (!hasTokens()) throw new Error('Not signed in. Run: npm run creator -- youtube-login');
+      const scan = await scanTrends(getAuthorizedClient(config), { regionCode: opts.region, days: Number(opts.days) });
+      const dir = path.join(REPO_ROOT, 'docs', 'reports');
+      mkdirSync(dir, { recursive: true });
+      const base = path.join(dir, `trends-${scan.scannedAt.slice(0, 10)}`);
+      writeFileSync(`${base}.json`, `${JSON.stringify(scan, null, 2)}
+`, 'utf8');
+      writeFileSync(`${base}.md`, formatTrendReport(scan), 'utf8');
+      log.info('trend scan', { quotaUnits: scan.quotaUnits, queries: scan.byQuery.length });
+      console.log(`Trend report: ${base}.md (quota used: about ${scan.quotaUnits} units)`);
     }),
   );
 
