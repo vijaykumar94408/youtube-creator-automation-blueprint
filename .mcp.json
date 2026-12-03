@@ -3,6 +3,20 @@
     "creator-publisher": {
       "command": "node",
       "args": ["./dist/publisher-mcp/index.js"]
+    },
+    "youtube-studio": {
+      "command": "npx",
+      "args": ["-y", "youtube-studio-mcp"]
+    },
+    "youtube-data": {
+      "command": "npx",
+      "args": ["-y", "zubeid-youtube-mcp-server"],
+      "env": { "YOUTUBE_API_KEY": "${YOUTUBE_API_KEY}" }
+    },
+    "instagram": {
+      "command": "node",
+      "args": ["./vendor/instagram-mcp-server/dist/index.js"],
+      "env": { "INSTAGRAM_ACCESS_TOKEN": "${INSTAGRAM_ACCESS_TOKEN}" }
     }
   }
 }

@@ -113,3 +113,41 @@ Review it locally first. Then upload it as **Unlisted** through the YouTube API 
 ## Important
 
 A Claude Pro subscription pays for Claude Code usage, not for every external service. YouTube API software use has a quota, not a guarantee of unlimited use. Paid video-generation APIs, hosting, storage and some publishing schedulers can still cost money. See `docs/RESEARCH_AND_LIMITATIONS.md`.
+
+## 2026-12 Architecture Upgrade
+
+Full details: [docs/ARCHITECTURE_UPGRADE_2026-12.md](docs/ARCHITECTURE_UPGRADE_2026-12.md)
+
+### New agents (`.claude/agents/`)
+| Agent | Purpose |
+|-------|---------|
+| `compliance-gate` | Blocks publish on policy violations (originality, disclosure, YPP rules) |
+| `packaging-agent` | Generates 3 title + 3 thumbnail variants per video for A/B testing |
+| `publisher-ig` | Publishes Reels to Instagram via Graph API; trial reel first |
+| `analytics-agent` | Pulls YouTube + Instagram performance at 48h / 7d / 28d |
+| `monetization-agent` | Suggests affiliate tags, sponsor fits, and IG collab decisions |
+
+### New skills (`.claude/skills/`)
+| Skill | Purpose |
+|-------|---------|
+| `youtube-upload` | Quota-aware upload with AI disclosure and scheduling |
+| `policy-check` | Originality scorer (0-100); minimum 70 to proceed to production |
+
+### New MCP servers (`.mcp.json`)
+| Server | Purpose |
+|--------|---------|
+| `youtube-studio` | npx youtube-studio-mcp - Studio actions |
+| `youtube-data` | npx zubeid-youtube-mcp-server - Data API v3 (needs YOUTUBE_API_KEY) |
+| `instagram` | vendor/instagram-mcp-server - Graph API (needs INSTAGRAM_ACCESS_TOKEN) |
+
+### Updated pipeline
+```
+trend-scout -> idea brief -> human insight (required) -> script-writer -> production
+  -> packaging-agent (3 variants) -> compliance-gate -> publisher-yt / publisher-ig
+  -> community-agent -> analytics-agent (48h, 7d, 28d) -> feedback into trend-scout
+```
+
+### Human-in-the-loop checkpoints (do not remove)
+1. Approve idea + add personal angle / opinion / footage
+2. Approve final cut
+3. Approve sponsored / affiliate disclosures
