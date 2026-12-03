@@ -1,0 +1,31 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/token.json
+**/tokens.json
+**/credentials.json
+**/oauth*.json
+*.pem
+*.key
+
+# Runtime output and caches
+node_modules/
+dist/
+build/
+.cache/
+.tmp/
+content/**/render/
+content/**/audio/
+content/**/assets/generated/
+logs/
+
+# Local Claude settings/approvals
+.claude/settings.local.json
+CLAUDE.local.md
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
