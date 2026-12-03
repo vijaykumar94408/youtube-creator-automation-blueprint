@@ -1,0 +1,30 @@
+{
+  "name": "youtube-creator-automation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local, niche-agnostic YouTube creator workflow: content packages, Remotion/FFmpeg rendering and official-API publishing.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "creator": "dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "creator": "node dist/cli/index.js",
+    "test": "vitest run",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "verify": "npm run build && npm test && npm run check:secrets"
+  },
+  "dependencies": {
+    "commander": "^15.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

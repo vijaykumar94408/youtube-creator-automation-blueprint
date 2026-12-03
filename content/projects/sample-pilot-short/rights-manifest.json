@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "contentId": "sample-pilot-short",
+  "script": { "origin": "original", "author": "Project owner (written with Claude Code)" },
+  "narration": {
+    "method": "windows-builtin-tts",
+    "voiceName": "Microsoft Zira (planned)",
+    "permissionConfirmed": false,
+    "notes": "Commercial-use terms for Windows built-in voices are not yet confirmed (docs/PROJECT_STATE.md risk list)."
+  },
+  "assets": [
+    {
+      "id": "bg-gradient",
+      "type": "image",
+      "description": "Soft colour gradient background drawn by Remotion code",
+      "origin": "generated-by-code",
+      "creator": "This project",
+      "licence": "Original work created in this project",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "aiGenerated": false
+    }
+  ],
+  "disclosure": {
+    "containsSyntheticMedia": true,
+    "rationale": "Conservative default: narration is planned to use a synthetic text-to-speech voice. Owner to confirm the final disclosure decision."
+  },
+  "review": {
+    "reviewer": null,
+    "reviewedOn": null,
+    "factualClaimsChecked": false,
+    "rightsChecked": false,
+    "captionsChecked": false,
+    "disclosureChecked": false,
+    "childSafetyChecked": false,
+    "finalRenderChecked": false
+  }
+}

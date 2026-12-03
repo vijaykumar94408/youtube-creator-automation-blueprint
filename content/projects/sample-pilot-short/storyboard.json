@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contentId": "sample-pilot-short",
+  "format": "short",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "targetDurationSec": 25,
+  "scenes": [
+    { "id": "hook", "durationSec": 3, "narration": "Messy desk? Give me twenty seconds.", "visual": "Bold title text on a soft gradient background", "onScreenText": "Messy desk?", "assetIds": ["bg-gradient"] },
+    { "id": "step-1", "durationSec": 7, "narration": "Step one: clear everything that doesn't belong — cups, wrappers, old notes.", "visual": "Simple icons slide off a flat desk shape", "onScreenText": "1. Clear it", "assetIds": ["bg-gradient"] },
+    { "id": "step-2", "durationSec": 6, "narration": "Step two: put back only what you'll use today.", "visual": "Two icons slide back onto the desk", "onScreenText": "2. Only today's tools", "assetIds": ["bg-gradient"] },
+    { "id": "step-3", "durationSec": 6, "narration": "Step three: write one task on a sticky note and put it in front of you.", "visual": "A sticky-note shape appears with the word 'One task'", "onScreenText": "3. One task", "assetIds": ["bg-gradient"] },
+    { "id": "close", "durationSec": 3, "narration": "Done. Now start that one task.", "visual": "Title text: Start now", "onScreenText": "Start now", "assetIds": ["bg-gradient"] }
+  ]
+}

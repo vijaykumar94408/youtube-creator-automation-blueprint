@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "contentId": "sample-pilot-short",
+  "format": "short",
+  "sample": true,
+  "youtube": {
+    "title": "Reset your desk in 20 seconds",
+    "description": "Three quick steps to reset your desk and start one task.\n\nSample pipeline test — not for publication.",
+    "tags": ["desk reset", "productivity", "tidy desk"],
+    "categoryId": "22",
+    "defaultLanguage": "en",
+    "privacyStatus": "unlisted",
+    "madeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "captions": { "file": "captions.srt", "language": "en", "name": "", "burnedIn": true }
+}

@@ -19,6 +19,10 @@ build/
 content/**/render/
 content/**/audio/
 content/**/assets/generated/
+content/**/narration.wav
+content/**/narration.mp3
+content/**/narration.m4a
+content/**/narration.flac
 logs/
 
 # Local Claude settings/approvals
