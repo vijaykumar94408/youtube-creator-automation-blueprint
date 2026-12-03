@@ -1,7 +1,7 @@
 # Project state / cross-account handoff
 
 **Last updated:** 2026-12-03
-**Current phase:** Phase 3 + 3b — **complete (2026-12-03)**. Phase 3: first real upload done and verified. Phase 3b: public / visibility / schedule options (D-040 to D-042). Both merged to `main`. Next: choose the channel niche (owner decision), then better Shorts; or Phase 4 (long-form).
+**Current phase:** Phase 3 + 3b — **complete (2026-12-03)**. Phase 3: first real upload done and verified. Phase 3b: public / visibility / schedule options (D-040 to D-042). Both merged to `main`. **Now: Phase 4 "test & learn"** (D-047, branch `phase-4-test-and-learn`): multi-language Shorts, better visuals, batch review, analytics reports. Waiting on owner actions in `docs/GROWTH_TEST_PLAN.md` (Hindi voice, Telugu voice approval, YouTube Analytics API).
 
 **Working mode (D-023):** the owner asked Claude to work autonomously. Stop only for OAuth/account sign-in, credentials, any platform upload/publish/schedule/delete, or paid services.
 
@@ -9,7 +9,7 @@
 
 | Area | State |
 |---|---|
-| Niche | Undecided (D-001). Neutral test subject only. |
+| Channel topic | **Decided 2026-12-03 (D-043):** "Learn one useful thing in under 60 seconds", with 4 test series in English, Hindi and Telugu. Plan and rules: `docs/GROWTH_TEST_PLAN.md`. |
 | Tools on this machine | Node.js 26.14.0 LTS, FFmpeg/ffprobe 9.0.2 Essentials, Git 2.56.0, gh 2.104.0 (logged in as `vijaykumar94408`). |
 | npm packages | zod 4.6.7, commander 15.1.0, remotion / @remotion/* 4.0.548, react / react-dom 19.3.1, @fontsource/inter 5.3.0, **@googleapis/youtube 40.1.0, google-auth-library 11.3.4, @modelcontextprotocol/sdk 1.32.2**; dev: typescript 7.0.2, vitest 5.1.2. Override: ws 8.23.1 (D-029). `npm audit`: 0 vulnerabilities. |
 | Git | Private repo https://github.com/vijaykumar94408/youtube-creator-automation-blueprint. `main` includes Phases 0–3b (branches `phase-3-youtube` and `phase-3b-public-schedule` merged). |
