@@ -148,6 +148,12 @@ Done and tested (2026-12-03):
   - Piper Telugu voices are in use, with a required description credit (D-050).
 - Noto Sans Devanagari and Noto Sans Telugu caption fonts.
 - 81 tests pass.
+- Music: 12 Audio Library tracks marked "Attribution not required" are listed in `assets/music/tracks.json` (D-057).
+- Analytics:
+  - The YouTube Analytics API was enabled.
+  - The owner signed in again on 2026-12-03 and granted all 3 scopes, including `yt-analytics.readonly` (D-056).
+  - A read-only test report (views, watch time, average % viewed, subscribers gained) returned the correct columns and 0 rows. Analytics data arrives 2–3 days late.
+- The channel's display name now reads "with@VIJAYKUMAR" in the API. The channel ID (UCILCkgkKE0UvOCqHz_P2UMA) and handle (@learnwithvian) are unchanged, and uploads are locked by ID.
 
 ## Next step
 
@@ -162,8 +168,8 @@ Continue the Phase 4 daily engine (see `docs/GROWTH_TEST_PLAN.md` and ARCHITECTU
 The owner said the pilot "was not much interesting", so the hooks and visuals in item 2 matter.
 
 Owner actions:
-- Enable the YouTube Analytics API.
-- Download 10–15 Audio Library tracks marked "attribution not required".
+- ~~Enable the YouTube Analytics API~~ (done 2026-12-03).
+- ~~Download Audio Library tracks~~ (done 2026-12-03, 12 tracks).
 
 **Phase 3 acceptance test (PASSED 2026-12-03, except the disclosure flag, which must be checked by eye in Studio):**
 - Correct channel ID.
