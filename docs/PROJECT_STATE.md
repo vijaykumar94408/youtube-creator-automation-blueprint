@@ -15,7 +15,7 @@
 | Git | Private repo https://github.com/vijaykumar94408/youtube-creator-automation-blueprint. `main` = Phase 2 + owner decisions (86b9545). Phase 3 on branch `phase-3-youtube`. |
 | Creator CLI | `doctor`, `new`, `validate`, `list`, `voices`, `build-short`, `youtube-login`, `youtube-logout`, `youtube-channels`, `youtube-preview`, `youtube-upload`, `youtube-status`, `youtube-captions`, `youtube-thumbnail`. |
 | `creator-publisher` MCP | Built (`src/publisher-mcp/index.ts`, registered in `.mcp.json`). Verified over stdio: starts, lists 7 tools, `youtube_auth_status` answers, bad approval codes rejected. **Not yet connected to YouTube** (no OAuth client). |
-| YouTube OAuth / Google Cloud | **Not configured.** No `.env.local`, no stored login. Owner steps: `docs/YOUTUBE_SETUP.md`. |
+| YouTube OAuth / Google Cloud | **In progress (owner).** Project `creator-publisher` created, YouTube Data API v3 enabled, consent screen External in **Testing** with the owner as test user (Publish app disabled, see risk 2). Desktop client, `.env.local` and sign-in not done yet. Owner steps: `docs/YOUTUBE_SETUP.md`. |
 | Pilot Short | `content/projects/pilot-short-01/render/short.mp4`, 26.87 s, automated checks PASS. Owner accepted the Zira voice terms and kept the synthetic-media disclosure (`true`). Publish gate: **FAIL, 7 owner-only errors** (QA TODOs, reviewer/date, factual, rights, captions, child-safety, final-render confirmations). |
 | Uploads done | **None.** |
 | Instagram / Meta | Not configured (Phase 5, optional). |
@@ -85,7 +85,7 @@
 ## Known problems and risks
 
 1. **Private lock on uploads (D-039).** The first upload will very likely be private even though unlisted is requested. This is expected; the tools report it.
-2. **7-day login expiry in Testing mode.** Fix: publish the OAuth app (personal use), then log in again.
+2. **7-day login expiry — the app stays in "Testing" (owner decision 2026-12-03).** The "Publish app" button stayed disabled even with Branding filled, so the owner kept Testing mode. The owner's Gmail is added as the test user. **Every 7 days the owner runs `npm run creator -- youtube-login` again** (the tools say "login has expired" when it is due). Retry "Publish app" later if this becomes annoying.
 3. **Token store is Windows-only** (DPAPI). Another OS or Windows user must run `youtube-login` itself. This is intended: logins never move between machines or accounts.
 4. **Real API behaviour is untested.** All upload tests use a fake API. The first real upload is the acceptance test. Particular points to watch:
    - the resumable upload progress callback;
