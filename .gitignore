@@ -33,3 +33,8 @@ CLAUDE.local.md
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Downloaded music files (licences tracked in assets/music/tracks.json)
+assets/music/**/*.mp3
+assets/music/**/*.wav
+assets/music/**/*.m4a
