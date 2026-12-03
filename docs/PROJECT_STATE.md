@@ -1,7 +1,7 @@
 # Project state / cross-account handoff
 
 **Last updated:** 2026-12-03
-**Current phase:** Phase 3 — **uploader built and tested against a fake API; waiting for the owner's Google setup, sign-in, pilot review and upload approval** (branch `phase-3-youtube`). Phases 0, 1 and 2 are complete and merged to `main`.
+**Current phase:** Phase 3 — **complete and accepted (2026-12-03)**: first real upload done and verified, merged to `main`. Next: Phase 4 (long-form) or choosing the channel niche (owner decision).
 
 **Working mode (D-023):** the owner asked Claude to work autonomously. Stop only for OAuth/account sign-in, credentials, any platform upload/publish/schedule/delete, or paid services.
 
@@ -17,7 +17,7 @@
 | `creator-publisher` MCP | Built (`src/publisher-mcp/index.ts`, registered in `.mcp.json`). Verified over stdio: starts, lists 7 tools, `youtube_auth_status` answers, bad approval codes rejected. **Not yet connected to YouTube** (no OAuth client). |
 | YouTube OAuth / Google Cloud | **In progress (owner).** Project `creator-publisher` created, YouTube Data API v3 enabled, consent screen External in **Testing** with the owner as test user (Publish app disabled, see risk 2). Desktop client created; owner filled `.env.local`. **Signed in 2026-12-03**: both scopes granted, login stored encrypted (DPAPI). Channel: **LEARNwithVIAN** (`UCILCkgkKE0UvOCqHz_P2UMA`, @learnwithvian), verified with `youtube-channels`. Note: PowerShell blocks `npm.ps1` on this machine; use `npm.cmd run creator -- ...` in the owner's terminal. |
 | Pilot Short | `content/projects/pilot-short-01/render/short.mp4`, 26.87 s, automated checks PASS. Owner accepted the Zira voice terms and kept the synthetic-media disclosure (`true`). Publish gate: **FAIL, 7 owner-only errors** (QA TODOs, reviewer/date, factual, rights, captions, child-safety, final-render confirmations). |
-| Uploads done | **None.** |
+| Uploads done | **pilot-short-01** → https://www.youtube.com/watch?v=Pr-ZelGvV08 (LEARNwithVIAN, **unlisted**, uploaded 2026-12-03 13:58 UTC, approval code 8213-0746-7412, English caption track serving). Record: `content/projects/pilot-short-01/publish/youtube.json`. |
 | Instagram / Meta | Not configured (Phase 5, optional). |
 | Public publishing / scheduling | Refused in code (D-031). |
 
@@ -50,24 +50,16 @@
 | Build + secret scan | PASS (`npm run verify`) |
 | MCP stdio smoke test | PASS (initialize, tools/list = 7 tools, auth_status, input validation) |
 | CLI without credentials | Clear messages: "OAuth client is not configured … see docs/YOUTUBE_SETUP.md"; "Not signed in" |
-| **Real upload to YouTube** | **Not done — needs the owner (see below)** |
+| **Real upload to YouTube (acceptance test)** | **PASS** 2026-12-03. Read back via API: channel UCILCkgkKE0UvOCqHz_P2UMA, title/description/all 4 tags match, privacy **unlisted** (no private lock happened), madeForKids false, caption track `en` serving. `containsSyntheticMedia` is not echoed by videos.list, so the disclosure must be confirmed by eye in YouTube Studio |
 
 ## Owner actions pending (in order)
 
-1. **Google setup** — follow `docs/YOUTUBE_SETUP.md` steps 1–5.
-   - Create the project, enable the API, set up the consent screen and add yourself as a test user.
-   - Create a Desktop OAuth client and put its ID and secret into `.env.local` yourself. **Never paste them into chat.**
-   - Consider "Publish app" to avoid the 7-day login expiry.
-2. **Sign in:** `npm run build`, then `npm run creator -- youtube-login`. Pick the channel's account and allow both permissions.
-3. **Pilot review:**
-   - Watch `render/short.mp4`.
-   - Confirm the remaining review items: reviewer name and date, factual claims, rights, captions, child safety/ad suitability, final render.
-   - Either edit `qa-report.md` and the `review` block in `rights-manifest.json`, or tell Claude the answers to record.
-4. **Approve the upload:**
-   - Claude runs `youtube-preview pilot-short-01` and shows the exact preview with its approval code.
-   - Reply with explicit approval of that exact upload (unlisted; it will probably be locked to private).
-   - Then Claude runs the upload and verifies it.
-5. Optionally, apply for the API audit to lift the private lock: https://support.google.com/youtube/contact/yt_api_form
+Google setup, sign-in, pilot review and the first upload were all completed on 2026-12-03.
+
+1. In YouTube Studio, open the pilot video → **Details → Show more → Altered content** and confirm it says **Yes**. The API does not echo this flag back.
+2. Decide whether to make the pilot Public. Do this yourself in YouTube Studio; Claude's tools cannot do it.
+3. Choose the channel niche (D-001). The owner showed interest in study-motivation Shorts for students, but **no niche has been decided**.
+4. Every 7 days, run `npm.cmd run creator -- youtube-login` (Testing mode).
 
 ## Machine (inspected 2026-12-02)
 
@@ -84,7 +76,7 @@
 
 ## Known problems and risks
 
-1. **Private lock on uploads (D-039).** The first upload will very likely be private even though unlisted is requested. This is expected; the tools report it.
+1. **Private lock on uploads (D-039).** Did NOT happen for the first upload (stayed unlisted). Keep watching: Google may still apply it to later uploads until the project is audited.
 2. **7-day login expiry — the app stays in "Testing" (owner decision 2026-12-03).** The "Publish app" button stayed disabled even with Branding filled, so the owner kept Testing mode. The owner's Gmail is added as the test user. **Every 7 days the owner runs `npm run creator -- youtube-login` again** (the tools say "login has expired" when it is due). Retry "Publish app" later if this becomes annoying.
 3. **Token store is Windows-only** (DPAPI). Another OS or Windows user must run `youtube-login` itself. This is intended: logins never move between machines or accounts.
 4. **Real API behaviour is untested.** All upload tests use a fake API. The first real upload is the acceptance test. Particular points to watch:
@@ -145,16 +137,14 @@ Updated:
 
 ## Next step
 
-**Owner:** steps 1–3 of "Owner actions pending". Then tell Claude it is ready.
+Phase 3 is done. Choose one of these next:
 
-**Claude, after that:**
-1. Run `youtube-channels` and confirm the channel with the owner.
-2. Record the review answers.
-3. Run `youtube-preview pilot-short-01` and show the whole preview.
-4. Upload only after explicit approval of that exact preview.
-5. Verify with `youtube-status`, commit `publish/youtube.json`, then merge `phase-3-youtube` to `main`.
+- **Owner picks a niche.** Then make a batch of better Shorts using the same pipeline. Upload them one at a time, each with its own preview and approval.
+- **Phase 4 (long-form 16:9 video)** from `BUILD_ROADMAP.md`.
 
-**Phase 3 acceptance test:**
+Improvement wanted by the owner: the pilot "was not much interesting". Future videos need stronger hooks and visuals than kinetic text on a gradient.
+
+**Phase 3 acceptance test (PASSED 2026-12-03, except the disclosure flag, which must be checked by eye in Studio):**
 - Correct channel ID.
 - Video ID and URL returned.
 - Title, description, tags, made-for-kids and synthetic-media flags match the preview when read back through the API.
