@@ -33,3 +33,5 @@ CLAUDE.local.md
 .DS_Store
 Thumbs.db
 .vscode/
+# Vendored third-party tools (not committed)
+vendor/
