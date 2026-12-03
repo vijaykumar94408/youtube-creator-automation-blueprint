@@ -104,6 +104,21 @@ npm run creator -- youtube-status <content-id>
 
 The approval code changes if the video, captions, title/description/tags, privacy, disclosure or channel change. A package can be uploaded only once: `content/projects/<id>/publish/youtube.json` records the upload. Commit that file.
 
+## Making videos Public or scheduling them
+
+At upload time, set `privacyStatus` in the package's `metadata.json` to `public`, `unlisted` or `private`. To schedule, use `private` plus `publishAt` with a time zone, e.g. `"publishAt": "2026-12-05T18:00:00+05:30"` (6 pm India time). The preview shows it clearly, and the approval code covers it.
+
+For a video that is already uploaded:
+
+```powershell
+npm.cmd run creator -- youtube-visibility <content-id> --privacy public
+npm.cmd run creator -- youtube-visibility <content-id> --publish-at 2026-12-05T18:00:00+05:30
+```
+
+Each command first shows a preview and an approval code. Nothing changes until you run it again with `--approve <code>`. A video that is already public cannot be scheduled.
+
+If PowerShell says "running scripts is disabled", use `npm.cmd` instead of `npm`.
+
 ## Important: uploads may be locked to Private
 
 YouTube locks every video uploaded by an **unaudited** API project (created after 28 July 2020) to **Private**, even when Unlisted is requested.

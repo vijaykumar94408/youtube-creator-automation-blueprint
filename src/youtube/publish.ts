@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'no
 import path from 'node:path';
 import { loadPackage, validatePackage, type Issue } from '../core/contentPackage.js';
 import type { Metadata } from '../core/schemas/metadata.js';
-import type { CaptionInfo, ChannelInfo, VideoInfo, VideoRequest, YouTubeApi } from './api.js';
+import type { CaptionInfo, ChannelInfo, PrivacyStatus, VideoInfo, VideoRequest, YouTubeApi } from './api.js';
 
 /**
  * Upload workflow with a hard approval gate.
@@ -12,7 +12,9 @@ import type { CaptionInfo, ChannelInfo, VideoInfo, VideoRequest, YouTubeApi } fr
  *   2. upload   -> only with that code. The code is a hash of everything in the preview, so any change
  *                  to the video, captions, metadata, privacy or channel produces a different code.
  *
- * Phase 3 limits (D-031): never public, never scheduled. The package must pass the publish gate.
+ * Public uploads and scheduled releases are allowed (D-040) but, like every upload, only with the approval
+ * code of a preview that states the privacy and time. The package must pass the publish gate.
+ * Visibility of an uploaded video is changed the same way: preview -> approval code -> apply.
  * A per-package state file (publish/youtube.json) is written right after videos.insert so a retry
  * can never upload the same package twice.
  */
@@ -49,7 +51,8 @@ export interface PublishState {
   uploadedAt: string;
   captions?: { id: string; language: string; uploadedAt: string } | { error: string; at: string };
   thumbnail?: { setAt: string } | { error: string; at: string };
-  lastStatus?: { checkedAt: string; privacyStatus: string; uploadStatus: string; processingStatus?: string };
+  lastStatus?: { checkedAt: string; privacyStatus: string; publishAt?: string; uploadStatus: string; processingStatus?: string };
+  visibilityChanges?: { at: string; from: string; to: string; publishAt?: string; approvalCode: string }[];
 }
 
 export class PublishBlockedError extends Error {
@@ -68,13 +71,37 @@ function fileRef(dir: string, rel: string): FileRef {
   return { file: rel.replace(/\\/g, '/'), sha256: createHash('sha256').update(data).digest('hex'), bytes: statSync(full).size };
 }
 
-/** Map package metadata to a videos.insert body. Refuses anything Phase 3 does not allow. */
-export function buildVideoRequest(metadata: Metadata): VideoRequest {
-  const y = metadata.youtube;
-  if (y.privacyStatus === 'public') {
-    throw new PublishBlockedError('Public upload is not enabled. Set youtube.privacyStatus to "unlisted" or "private" (D-007, D-031).');
+/** A scheduled time must be at least this far ahead, so the owner's approval cannot race the release. */
+export const MIN_SCHEDULE_LEAD_MS = 15 * 60_000;
+
+/** Check a scheduled release time: valid ISO with offset, in the future, and not absurdly far ahead. */
+export function checkPublishAt(publishAt: string, now: Date = new Date()): string {
+  if (!/(?:Z|[+-]\d{2}:\d{2})$/.test(publishAt)) {
+    throw new PublishBlockedError(`Scheduled time "${publishAt}" needs a time zone, e.g. 2026-12-05T18:00:00+05:30 (India).`);
   }
-  if (y.publishAt) throw new PublishBlockedError('Scheduled release (publishAt) is not enabled yet (D-031). Remove youtube.publishAt.');
+  const t = Date.parse(publishAt);
+  if (Number.isNaN(t)) throw new PublishBlockedError(`Scheduled time "${publishAt}" is not a valid date/time.`);
+  if (t < now.getTime() + MIN_SCHEDULE_LEAD_MS) {
+    throw new PublishBlockedError(`Scheduled time ${describeTime(publishAt)} must be at least 15 minutes in the future.`);
+  }
+  if (t > now.getTime() + 365 * 86_400_000) throw new PublishBlockedError('Scheduled time is more than a year ahead.');
+  return new Date(t).toISOString();
+}
+
+/** "Fri, 5 Dec 2026, 6:00 pm IST (2026-12-05T12:30:00.000Z)" — local time of this computer plus UTC. */
+export function describeTime(iso: string): string {
+  const d = new Date(iso);
+  const local = d.toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+  return `${local} (${d.toISOString()})`;
+}
+
+/** Map package metadata to a videos.insert body (D-040: public and scheduled allowed, each behind its own approval code). */
+export function buildVideoRequest(metadata: Metadata, now: Date = new Date()): VideoRequest {
+  const y = metadata.youtube;
+  if (y.publishAt && y.privacyStatus !== 'private') {
+    throw new PublishBlockedError('A scheduled release (publishAt) needs youtube.privacyStatus "private"; YouTube makes it public at that time.');
+  }
+  const publishAt = y.publishAt ? checkPublishAt(y.publishAt, now) : undefined;
   return {
     snippet: {
       title: y.title,
@@ -86,6 +113,7 @@ export function buildVideoRequest(metadata: Metadata): VideoRequest {
     },
     status: {
       privacyStatus: y.privacyStatus,
+      ...(publishAt ? { publishAt } : {}),
       selfDeclaredMadeForKids: y.madeForKids,
       containsSyntheticMedia: y.containsSyntheticMedia,
       embeddable: true,
@@ -147,7 +175,7 @@ export interface PrepareOptions {
 }
 
 /** Build the exact preview. Throws PublishBlockedError if the package may not be uploaded. */
-export async function prepareUpload(api: YouTubeApi, o: PrepareOptions): Promise<UploadPreview> {
+export async function prepareUpload(api: YouTubeApi, o: PrepareOptions & { now?: () => Date }): Promise<UploadPreview> {
   const gate = validatePackage(o.projectsDir, o.contentId, 'publish');
   if (!gate.ok) {
     throw new PublishBlockedError(
@@ -162,7 +190,7 @@ export async function prepareUpload(api: YouTubeApi, o: PrepareOptions): Promise
       `Package "${o.contentId}" was already uploaded as ${existing.url} (${STATE_FILE}). Refusing a duplicate upload.`,
     );
   }
-  const request = buildVideoRequest(metadata);
+  const request = buildVideoRequest(metadata, (o.now ?? (() => new Date()))());
   const channel = selectChannel(await api.myChannels(), metadata, o.configuredChannelId);
   const video = fileRef(dir, `render/${metadata.format}.mp4`);
   const captions = existsSync(path.join(dir, metadata.captions.file))
@@ -175,9 +203,15 @@ export async function prepareUpload(api: YouTubeApi, o: PrepareOptions): Promise
     notes.push('Custom thumbnails cannot be set for Shorts through the API; the thumbnail file will be ignored.');
   }
   notes.push(
-    'Uploads from an unaudited Google Cloud project are locked to private by YouTube until the project passes an API audit. ' +
+    'YouTube may lock uploads from an unaudited Google Cloud project to private until the project passes an API audit. ' +
       'If that happens the video stays private; nothing else is affected (docs/YOUTUBE_SETUP.md).',
   );
+  if (request.status.privacyStatus === 'public') {
+    notes.push('PUBLIC: everyone can see this video as soon as it is processed, and subscribers are notified.');
+  }
+  if (request.status.publishAt) {
+    notes.push(`SCHEDULED: stays private until ${describeTime(request.status.publishAt)}, then YouTube makes it public automatically.`);
+  }
   notes.push('Quota cost: videos.insert ≈1600 units, captions.insert ≈400, thumbnails.set ≈50 (default 10,000/day).');
 
   const base = { contentId: o.contentId, format: metadata.format, channel, video, captions, thumbnail: metadata.format === 'short' ? null : thumbnail, request };
@@ -260,14 +294,17 @@ async function refreshStatus(api: YouTubeApi, dir: string, state: PublishState, 
     state.lastStatus = {
       checkedAt: now().toISOString(),
       privacyStatus: video.privacyStatus,
+      ...(video.publishAt ? { publishAt: video.publishAt } : {}),
       uploadStatus: video.uploadStatus,
       processingStatus: video.processingStatus,
     };
     writeState(dir, state);
     if (video.privacyStatus && video.privacyStatus !== state.requestedPrivacy) {
+      const lockedPrivate = video.privacyStatus === 'private' && state.requestedPrivacy !== 'private' && !(state.visibilityChanges?.length);
       warnings.push(
-        `Requested "${state.requestedPrivacy}" but YouTube reports "${video.privacyStatus}". ` +
-          'For an unaudited API project YouTube locks uploads to private; see docs/YOUTUBE_SETUP.md.',
+        lockedPrivate
+          ? `Requested "${state.requestedPrivacy}" but YouTube reports "private". YouTube may lock uploads from an unaudited API project to private; see docs/YOUTUBE_SETUP.md.`
+          : `Visibility is now "${video.privacyStatus}" (last set by these tools: "${state.requestedPrivacy}"). It was probably changed in YouTube Studio.`,
       );
     }
     if (video.rejectionReason) warnings.push(`Rejected: ${video.rejectionReason}`);
@@ -312,6 +349,117 @@ export async function setThumbnail(api: YouTubeApi, projectsDir: string, content
   return state;
 }
 
+export function privacyLabel(privacy: string, publishAt?: string): string {
+  if (publishAt) return `SCHEDULED — private now, public at ${describeTime(publishAt)}`;
+  if (privacy === 'public') return 'PUBLIC — everyone can see it';
+  if (privacy === 'unlisted') return 'unlisted — only people with the link';
+  return 'private — only you';
+}
+
+// ---------------------------------------------------------------------------
+// Visibility change for an already-uploaded package (make public / schedule / back to unlisted or private)
+// ---------------------------------------------------------------------------
+
+export interface VisibilityPreview {
+  contentId: string;
+  videoId: string;
+  url: string;
+  channelId: string;
+  title: string;
+  current: { privacyStatus: string; publishAt?: string };
+  target: { privacyStatus: PrivacyStatus; publishAt?: string };
+  approvalCode: string;
+  notes: string[];
+}
+
+export interface VisibilityOptions {
+  projectsDir: string;
+  contentId: string;
+  privacy: PrivacyStatus;
+  publishAt?: string;
+  now?: () => Date;
+}
+
+export function computeVisibilityCode(p: Omit<VisibilityPreview, 'approvalCode' | 'notes' | 'url' | 'title'>): string {
+  const material = JSON.stringify({ kind: 'visibility', contentId: p.contentId, videoId: p.videoId, channelId: p.channelId, current: p.current, target: p.target });
+  const hex = createHash('sha256').update(material).digest('hex').slice(0, 12).toUpperCase();
+  return `${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
+}
+
+/** Show exactly what would change. Changes nothing. */
+export async function prepareVisibilityChange(api: YouTubeApi, o: VisibilityOptions): Promise<VisibilityPreview> {
+  const now = (o.now ?? (() => new Date()))();
+  const { state } = requireState(o.projectsDir, o.contentId);
+  if (o.publishAt && o.privacy !== 'private') {
+    throw new PublishBlockedError('A scheduled release uses privacy "private" plus a time; YouTube makes it public at that time.');
+  }
+  const publishAt = o.publishAt ? checkPublishAt(o.publishAt, now) : undefined;
+  const video = await api.getVideo(state.videoId);
+  if (!video) throw new PublishBlockedError(`YouTube does not list video ${state.videoId} (removed, or not visible to this login).`);
+  if (video.channelId && video.channelId !== state.channelId) {
+    throw new PublishBlockedError(`Video ${state.videoId} belongs to channel ${video.channelId}, not ${state.channelId}.`);
+  }
+  if (video.uploadStatus !== 'processed' && video.uploadStatus !== 'uploaded') {
+    throw new PublishBlockedError(`Video is not ready (upload status "${video.uploadStatus}").`);
+  }
+  if (publishAt && video.privacyStatus === 'public') {
+    throw new PublishBlockedError('This video is already public. YouTube only allows scheduling videos that have not been published yet.');
+  }
+  const current = { privacyStatus: video.privacyStatus, ...(video.publishAt ? { publishAt: video.publishAt } : {}) };
+  const target = { privacyStatus: o.privacy, ...(publishAt ? { publishAt } : {}) };
+  if (current.privacyStatus === target.privacyStatus && current.publishAt === target.publishAt) {
+    throw new PublishBlockedError(`Video is already ${privacyLabel(target.privacyStatus, target.publishAt)}. Nothing to change.`);
+  }
+  const notes: string[] = [];
+  if (target.privacyStatus === 'public') notes.push('PUBLIC: everyone will be able to see this video immediately.');
+  if (target.publishAt) notes.push(`SCHEDULED: YouTube makes it public automatically at ${describeTime(target.publishAt)}.`);
+  if (video.privacyStatus === 'public' && target.privacyStatus !== 'public') notes.push('This hides a public video; existing views and comments stay.');
+  notes.push('Only visibility changes. Title, description, made-for-kids and the synthetic-content disclosure are re-sent unchanged.');
+  const base = { contentId: o.contentId, videoId: state.videoId, channelId: state.channelId, current, target };
+  return { ...base, url: state.url, title: video.title, approvalCode: computeVisibilityCode(base), notes };
+}
+
+/** Apply a visibility change that the owner approved with the code from prepareVisibilityChange. */
+export async function applyVisibilityChange(api: YouTubeApi, o: VisibilityOptions & { approvalCode: string }): Promise<UploadResult> {
+  const now = o.now ?? (() => new Date());
+  const preview = await prepareVisibilityChange(api, o);
+  const given = o.approvalCode.trim().toUpperCase();
+  if (given !== preview.approvalCode) {
+    throw new PublishBlockedError(
+      `Approval code ${given || '(empty)'} does not match the current visibility preview (${preview.approvalCode}). Show the preview again and re-approve.`,
+    );
+  }
+  const { dir, state, metadata } = requireState(o.projectsDir, o.contentId);
+  await api.setVisibility(state.videoId, {
+    privacyStatus: preview.target.privacyStatus,
+    publishAt: preview.target.publishAt,
+    selfDeclaredMadeForKids: metadata.youtube.madeForKids,
+    containsSyntheticMedia: metadata.youtube.containsSyntheticMedia,
+  });
+  state.visibilityChanges = [
+    ...(state.visibilityChanges ?? []),
+    { at: now().toISOString(), from: preview.current.privacyStatus, to: preview.target.privacyStatus, publishAt: preview.target.publishAt, approvalCode: preview.approvalCode },
+  ];
+  state.requestedPrivacy = preview.target.privacyStatus;
+  writeState(dir, state);
+  return refreshStatus(api, dir, state, now);
+}
+
+export function formatVisibilityPreview(p: VisibilityPreview): string {
+  return [
+    `Visibility change — ${p.contentId}`,
+    `  Video:     ${p.title}`,
+    `  Link:      ${p.url}`,
+    `  Channel:   ${p.channelId}`,
+    `  Now:       ${privacyLabel(p.current.privacyStatus, p.current.publishAt)}`,
+    `  Change to: ${privacyLabel(p.target.privacyStatus, p.target.publishAt)}`,
+    '',
+    ...p.notes.map((n) => `  Note: ${n}`),
+    '',
+    `  Approval code:  ${p.approvalCode}`,
+  ].join('\n');
+}
+
 /** Human-readable preview for the terminal / MCP response. */
 export function formatPreview(p: UploadPreview): string {
   const r = p.request;
@@ -325,10 +473,10 @@ export function formatPreview(p: UploadPreview): string {
     `  Description:    ${r.snippet.description.split('\n').join('\n                  ')}`,
     `  Tags:           ${r.snippet.tags.join(', ') || '(none)'}`,
     `  Category:       ${r.snippet.categoryId}   Language: ${r.snippet.defaultLanguage}`,
-    `  Privacy:        ${r.status.privacyStatus}`,
+    `  Privacy:        ${privacyLabel(r.status.privacyStatus, r.status.publishAt)}`,
     `  Made for kids:  ${r.status.selfDeclaredMadeForKids ? 'yes' : 'no'}`,
     `  Altered/synthetic content disclosure: ${r.status.containsSyntheticMedia ? 'yes' : 'no'}`,
-    `  Notify subscribers: no`,
+    `  Notify subscribers: ${r.status.privacyStatus === 'public' ? 'yes' : 'no'}`,
     '',
     ...p.notes.map((n) => `  Note: ${n}`),
     '',

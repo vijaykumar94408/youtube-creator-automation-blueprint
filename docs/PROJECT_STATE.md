@@ -1,7 +1,7 @@
 # Project state / cross-account handoff
 
 **Last updated:** 2026-12-03
-**Current phase:** Phase 3 — **complete and accepted (2026-12-03)**: first real upload done and verified, merged to `main`. Next: Phase 4 (long-form) or choosing the channel niche (owner decision).
+**Current phase:** Phase 3 + 3b — **complete (2026-12-03)**. Phase 3: first real upload done and verified. Phase 3b: public / visibility / schedule options (D-040 to D-042). Both merged to `main`. Next: choose the channel niche (owner decision), then better Shorts; or Phase 4 (long-form).
 
 **Working mode (D-023):** the owner asked Claude to work autonomously. Stop only for OAuth/account sign-in, credentials, any platform upload/publish/schedule/delete, or paid services.
 
@@ -12,14 +12,14 @@
 | Niche | Undecided (D-001). Neutral test subject only. |
 | Tools on this machine | Node.js 26.14.0 LTS, FFmpeg/ffprobe 9.0.2 Essentials, Git 2.56.0, gh 2.104.0 (logged in as `vijaykumar94408`). |
 | npm packages | zod 4.6.7, commander 15.1.0, remotion / @remotion/* 4.0.548, react / react-dom 19.3.1, @fontsource/inter 5.3.0, **@googleapis/youtube 40.1.0, google-auth-library 11.3.4, @modelcontextprotocol/sdk 1.32.2**; dev: typescript 7.0.2, vitest 5.1.2. Override: ws 8.23.1 (D-029). `npm audit`: 0 vulnerabilities. |
-| Git | Private repo https://github.com/vijaykumar94408/youtube-creator-automation-blueprint. `main` = Phase 2 + owner decisions (86b9545). Phase 3 on branch `phase-3-youtube`. |
-| Creator CLI | `doctor`, `new`, `validate`, `list`, `voices`, `build-short`, `youtube-login`, `youtube-logout`, `youtube-channels`, `youtube-preview`, `youtube-upload`, `youtube-status`, `youtube-captions`, `youtube-thumbnail`. |
-| `creator-publisher` MCP | Built (`src/publisher-mcp/index.ts`, registered in `.mcp.json`). Verified over stdio: starts, lists 7 tools, `youtube_auth_status` answers, bad approval codes rejected. **Not yet connected to YouTube** (no OAuth client). |
-| YouTube OAuth / Google Cloud | **In progress (owner).** Project `creator-publisher` created, YouTube Data API v3 enabled, consent screen External in **Testing** with the owner as test user (Publish app disabled, see risk 2). Desktop client created; owner filled `.env.local`. **Signed in 2026-12-03**: both scopes granted, login stored encrypted (DPAPI). Channel: **LEARNwithVIAN** (`UCILCkgkKE0UvOCqHz_P2UMA`, @learnwithvian), verified with `youtube-channels`. Note: PowerShell blocks `npm.ps1` on this machine; use `npm.cmd run creator -- ...` in the owner's terminal. |
-| Pilot Short | `content/projects/pilot-short-01/render/short.mp4`, 26.87 s, automated checks PASS. Owner accepted the Zira voice terms and kept the synthetic-media disclosure (`true`). Publish gate: **FAIL, 7 owner-only errors** (QA TODOs, reviewer/date, factual, rights, captions, child-safety, final-render confirmations). |
-| Uploads done | **pilot-short-01** → https://www.youtube.com/watch?v=Pr-ZelGvV08 (LEARNwithVIAN, **unlisted**, uploaded 2026-12-03 13:58 UTC, approval code 8213-0746-7412, English caption track serving). **Owner changed it to Public in YouTube Studio** (API shows privacy public, processing succeeded, 27 s; checked 2026-12-03). The API response has no containsSyntheticMedia field, so the AI label cannot be confirmed by API; owner could not find "Altered content" in Studio. Record: `content/projects/pilot-short-01/publish/youtube.json`. |
+| Git | Private repo https://github.com/vijaykumar94408/youtube-creator-automation-blueprint. `main` includes Phases 0–3b (branches `phase-3-youtube` and `phase-3b-public-schedule` merged). |
+| Creator CLI | `doctor`, `new`, `validate`, `list`, `voices`, `build-short`, `youtube-login`, `youtube-logout`, `youtube-channels`, `youtube-preview`, `youtube-upload`, `youtube-status`, `youtube-visibility`, `youtube-captions`, `youtube-thumbnail`. |
+| `creator-publisher` MCP | Built (`src/publisher-mcp/index.ts`, registered in `.mcp.json`). 9 tools (Phase 3b added `youtube_prepare_visibility_change` and `youtube_set_visibility`). Uses the owner's stored login. |
+| YouTube OAuth / Google Cloud | **Done.** Project `creator-publisher` created, YouTube Data API v3 enabled, consent screen External in **Testing** with the owner as test user (Publish app disabled, see risk 2). Desktop client created; owner filled `.env.local`. **Signed in 2026-12-03**: both scopes granted, login stored encrypted (DPAPI). Channel: **LEARNwithVIAN** (`UCILCkgkKE0UvOCqHz_P2UMA`, @learnwithvian), verified with `youtube-channels`. Note: PowerShell blocks `npm.ps1` on this machine; use `npm.cmd run creator -- ...` in the owner's terminal. |
+| Pilot Short | `content/projects/pilot-short-01/render/short.mp4`, 26.87 s, automated checks PASS. Owner accepted the Zira voice terms and kept the synthetic-media disclosure (`true`). Owner review recorded 2026-12-03 (reviewer "Channel owner (LEARNwithVIAN)"); publish gate PASS; `targetChannelId` locked to UCILCkgkKE0UvOCqHz_P2UMA. Owner feedback: "not much interesting" — future videos need stronger hooks and visuals. |
+| Uploads done | **pilot-short-01** → https://www.youtube.com/watch?v=Pr-ZelGvV08 (LEARNwithVIAN, **unlisted**, uploaded 2026-12-03 13:58 UTC, approval code 8213-0746-7412, uploaded English caption track serving; YouTube later added its own automatic [asr] track). **Owner changed it to Public in YouTube Studio** (API shows privacy public, processing succeeded, 27 s; checked 2026-12-03). The API response has no containsSyntheticMedia field, so the AI label cannot be confirmed by API; owner could not find "Altered content" in Studio. Record: `content/projects/pilot-short-01/publish/youtube.json`. |
 | Instagram / Meta | Not configured (Phase 5, optional). |
-| Public publishing / scheduling | Refused in code (D-031). |
+| Public publishing / scheduling | Supported since Phase 3b (D-040), each only with the owner's approval code for that exact video, privacy and time. Live preview checked against the pilot: correctly refuses "already public" and scheduling a published video. Applying a change has been tested only with the fake API so far. |
 
 ## Phase 3 results (2026-12-03)
 
