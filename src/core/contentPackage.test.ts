@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -119,11 +120,32 @@ describe('validatePackage', () => {
     writeFileSync(path.join(dir, 'narration.wav'), 'fake-audio');
     writeFileSync(path.join(dir, 'captions.srt'), '1\n00:00:00,000 --> 00:00:02,000\nHello\n');
     mkdirSync(path.join(dir, 'render'));
-    writeFileSync(path.join(dir, 'render', 'short.mp4'), 'fake-video');
+    // A real 2 s 1080x1920 H.264/AAC clip, so the ffprobe media checks run for real.
+    execFileSync('ffmpeg', [
+      '-hide_banner', '-loglevel', 'error', '-y',
+      '-f', 'lavfi', '-i', 'color=c=navy:s=1080x1920:r=30:d=2',
+      '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000:duration=2',
+      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest',
+      path.join(dir, 'render', 'short.mp4'),
+    ]);
 
     const r = validatePackage(projects, 'complete', 'publish');
     expect(r.ok, messages(r)).toBe(true);
-  });
+
+    // Captions running past the end of the video are rejected.
+    writeFileSync(path.join(dir, 'captions.srt'), '1\n00:00:00,000 --> 00:00:09,000\nToo long\n');
+    expect(messages(validatePackage(projects, 'complete', 'publish'))).toContain('after the video ends');
+
+    // A wrong-size render is rejected.
+    execFileSync('ffmpeg', [
+      '-hide_banner', '-loglevel', 'error', '-y',
+      '-f', 'lavfi', '-i', 'color=c=navy:s=1920x1080:r=30:d=2',
+      '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000:duration=2',
+      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest',
+      path.join(dir, 'render', 'short.mp4'),
+    ]);
+    expect(messages(validatePackage(projects, 'complete', 'publish'))).toContain('expected 1080x1920');
+  }, 30_000);
 });
 
 describe('repository sample package', () => {

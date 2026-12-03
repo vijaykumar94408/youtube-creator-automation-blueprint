@@ -7,6 +7,8 @@ import { createPackage, listPackages, validatePackage, type Stage, type Validati
 import { checkEnvironment } from '../core/environment.js';
 import { createLogger, type Logger } from '../core/logger.js';
 import { REPO_ROOT } from '../core/paths.js';
+import { DEFAULT_VOICE, listWindowsVoices } from '../audio/windowsTts.js';
+import { buildShort } from '../pipeline/buildShort.js';
 import type { VideoFormat } from '../core/schemas/common.js';
 
 const pkg = JSON.parse(readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8')) as { version: string };
@@ -50,7 +52,7 @@ function printReport(report: ValidationReport): void {
 const program = new Command();
 program
   .name('creator')
-  .description('YouTube Creator Automation — local workflow CLI.\nPhase 1: environment check and content packages. Rendering (Phase 2) and uploading (Phase 3) are not built yet.')
+  .description('YouTube Creator Automation — local workflow CLI.\nPhase 2: content packages and local Short rendering. Uploading (Phase 3) is not built yet.')
   .version(pkg.version);
 
 program
@@ -114,6 +116,54 @@ program
       for (const p of packages) {
         console.log(`${p.contentId.padEnd(32)} ${p.format.padEnd(7)} ${p.sample ? 'SAMPLE ' : '       '} ${p.title}`);
       }
+    }),
+  );
+
+program
+  .command('voices')
+  .description('list the built-in Windows voices available for narration')
+  .action(() =>
+    run('voices', async () => {
+      for (const v of await listWindowsVoices()) console.log(`${v.name.padEnd(28)} ${v.culture.padEnd(7)} ${v.gender}`);
+    }),
+  );
+
+program
+  .command('build-short')
+  .description('render a vertical Short from a content package: narration, captions, video, poster, checks (no upload)')
+  .argument('<content-id>')
+  .option('--preview', 'render a fast 540x960 preview instead of the final 1080x1920', false)
+  .option('--voice <name>', 'Windows voice (see: creator voices)', DEFAULT_VOICE)
+  .option('--rate <n>', 'speaking rate, -10 (slow) to 10 (fast)', '0')
+  .option('--concurrency <n>', 'parallel render tabs; keep 1-2 on 8 GB RAM (D-015)', '1')
+  .action((contentId: string, opts: { preview: boolean; voice: string; rate: string; concurrency: string }) =>
+    run('build-short', async ({ config, log }) => {
+      const rate = Number(opts.rate);
+      const concurrency = Number(opts.concurrency);
+      if (!Number.isInteger(rate) || rate < -10 || rate > 10) throw new Error('--rate must be a whole number from -10 to 10');
+      if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 4) throw new Error('--concurrency must be 1 to 4');
+      const started = Date.now();
+      const result = await buildShort({
+        projectsDir: config.projectsDir,
+        contentId,
+        preview: opts.preview,
+        voice: opts.voice,
+        rate,
+        concurrency,
+        log,
+        onProgress: (m) => console.log(`  ${m}`),
+      });
+      console.log(`
+Output:   ${result.output}`);
+      console.log(`Poster:   ${result.poster}`);
+      console.log(`Captions: ${result.captions}`);
+      console.log(`Duration: ${result.durationSec.toFixed(2)} s   Video: ${result.probe.video?.width}x${result.probe.video?.height} ${result.probe.video?.codec}   Audio: ${result.probe.audio?.codec} ${result.probe.audio?.sampleRate} Hz`);
+      console.log(`Loudness: ${result.loudness.integratedLufs.toFixed(1)} LUFS, true peak ${result.loudness.truePeakDb.toFixed(1)} dBTP`);
+      console.log(`Time:     ${((Date.now() - started) / 1000).toFixed(0)} s`);
+      if (result.problems.length) {
+        for (const p of result.problems) console.log(`  PROBLEM  ${p}`);
+        process.exitCode = 1;
+      } else console.log('Automated checks: PASS. Human review is still required before any upload.');
     }),
   );
 

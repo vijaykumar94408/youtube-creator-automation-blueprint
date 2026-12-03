@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "contentId": "pilot-short-01",
+  "format": "short",
+  "sample": false,
+  "youtube": {
+    "title": "Reset your desk in 20 seconds",
+    "description": "Three quick steps to reset your desk and start one task.\n\n1. Clear what doesn't belong\n2. Put back only today's tools\n3. Write one task on a sticky note\n\nNarration uses a synthetic (text-to-speech) voice.",
+    "tags": ["desk reset", "productivity", "tidy desk", "focus"],
+    "categoryId": "22",
+    "defaultLanguage": "en",
+    "privacyStatus": "unlisted",
+    "madeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "captions": { "file": "captions.srt", "language": "en", "name": "", "burnedIn": true }
+}

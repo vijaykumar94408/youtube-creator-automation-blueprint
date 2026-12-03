@@ -6,6 +6,9 @@ import { metadataSchema, type Metadata } from './schemas/metadata.js';
 import { rightsManifestSchema, type RightsManifest } from './schemas/rights.js';
 import { storyboardSchema, totalDuration, type Storyboard } from './schemas/storyboard.js';
 import { templateFiles } from './templates.js';
+import { FORMAT_SIZE } from './timeline.js';
+import { checkCues, parseSrt } from '../captions/captions.js';
+import { checkRender, probeSync } from '../media/ffmpeg.js';
 
 /**
  * A content package is one folder per video: content/projects/<content-id>/.
@@ -143,13 +146,14 @@ export function validatePackage(projectsDir: string, contentId: string, stage: S
     }
   }
 
-  if (stage === 'publish') checkPublishGate(dir, metadata, rights, errors, warnings);
+  if (stage === 'publish') checkPublishGate(dir, metadata, storyboard, rights, errors, warnings);
   return report();
 }
 
 function checkPublishGate(
   dir: string,
   metadata: Metadata | undefined,
+  storyboard: Storyboard | undefined,
   rights: RightsManifest | undefined,
   errors: Issue[],
   warnings: Issue[],
@@ -175,7 +179,32 @@ function checkPublishGate(
       errors.push({ file: metadata.captions.file, message: 'caption file is missing or empty' });
     }
     const render = `render/${metadata.format}.mp4`;
-    if (!nonEmptyFile(path.join(dir, render))) errors.push({ file: render, message: 'final render is missing' });
+    const renderPath = path.join(dir, render);
+    let renderDurationMs: number | undefined;
+    if (!nonEmptyFile(renderPath)) errors.push({ file: render, message: 'final render is missing' });
+    else {
+      // Media checks (ffprobe): codec, size, frame rate, pixel format, audio.
+      try {
+        const p = probeSync(renderPath);
+        renderDurationMs = p.durationSec * 1000;
+        for (const problem of checkRender(p, { ...FORMAT_SIZE[metadata.format], fps: storyboard?.fps ?? 30 })) {
+          errors.push({ file: render, message: problem });
+        }
+      } catch (err) {
+        errors.push({ file: render, message: `could not inspect with ffprobe: ${(err as Error).message.split('\n')[0]}` });
+      }
+    }
+    // Caption timing: numbering, overlaps, nothing after the end of the video.
+    const captionsPath = path.join(dir, metadata.captions.file);
+    if (nonEmptyFile(captionsPath)) {
+      try {
+        for (const problem of checkCues(parseSrt(readFileSync(captionsPath, 'utf8')), renderDurationMs)) {
+          errors.push({ file: metadata.captions.file, message: problem });
+        }
+      } catch (err) {
+        errors.push({ file: metadata.captions.file, message: (err as Error).message });
+      }
+    }
     if (metadata.format === 'long' && !metadata.thumbnail) {
       errors.push({ file: 'metadata.json', message: 'long-form videos need a thumbnail' });
     }
@@ -210,6 +239,28 @@ function checkPublishGate(
       if (!r[check]) errors.push({ file: 'rights-manifest.json', message: `human review: ${check} is not confirmed` });
     }
   }
+}
+
+export interface LoadedPackage {
+  dir: string;
+  metadata: Metadata;
+  storyboard: Storyboard;
+  rights: RightsManifest;
+}
+
+/** Load a package for production. Throws a readable error listing problems if the draft check fails. */
+export function loadPackage(projectsDir: string, contentId: string): LoadedPackage {
+  const report = validatePackage(projectsDir, contentId, 'draft');
+  if (!report.ok) {
+    throw new Error(`Package "${contentId}" fails the draft check:\n${report.errors.map((e) => `  - ${e.file}: ${e.message}`).join('\n')}`);
+  }
+  const errors: Issue[] = [];
+  const dir = report.dir;
+  const metadata = readJson(dir, 'metadata.json', metadataSchema, errors);
+  const storyboard = readJson(dir, 'storyboard.json', storyboardSchema, errors);
+  const rights = readJson(dir, 'rights-manifest.json', rightsManifestSchema, errors);
+  if (!metadata || !storyboard || !rights) throw new Error(`Package "${contentId}" could not be read.`);
+  return { dir, metadata, storyboard, rights };
 }
 
 export interface CreatePackageOptions {

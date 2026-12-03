@@ -1,0 +1,122 @@
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { buildNarrationTrack, buildSoundBed, checkLoudness, measureFileLoudness, muxFinal } from '../audio/mix.js';
+import { synthesize } from '../audio/windowsTts.js';
+import { checkCues, formatSrt, parseSrt } from '../captions/captions.js';
+import { loadPackage } from '../core/contentPackage.js';
+import type { Logger } from '../core/logger.js';
+import { checkRender, probe, type ProbeResult } from '../media/ffmpeg.js';
+import { bundleVideo, prepareBrowser, renderPoster, renderSilentVideo, type Progress } from './render.js';
+import { buildTimeline, type SceneAudio } from './timeline.js';
+
+/**
+ * End-to-end build of one vertical Short from a content package:
+ *   narration (Windows voice) -> timeline -> captions.srt -> sound bed -> Remotion frames
+ *   -> FFmpeg audio mix + mux -> poster -> automated checks.
+ * Writes into the package folder; media outputs are git-ignored. Nothing is uploaded.
+ */
+
+export interface BuildShortOptions {
+  projectsDir: string;
+  contentId: string;
+  /** true = 540x960 preview (render/preview-540p.mp4); false = final 1080x1920 (render/short.mp4). */
+  preview: boolean;
+  voice: string;
+  rate: number;
+  concurrency: number;
+  log: Logger;
+  onProgress: Progress;
+}
+
+export interface BuildShortResult {
+  output: string;
+  poster: string;
+  captions: string;
+  durationSec: number;
+  probe: ProbeResult;
+  loudness: { integratedLufs: number; truePeakDb: number };
+  problems: string[];
+  timingScale: number[];
+}
+
+export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult> {
+  const step = (msg: string) => {
+    o.log.info(msg);
+    o.onProgress(msg);
+  };
+  const pkg = loadPackage(o.projectsDir, o.contentId);
+  if (pkg.metadata.format !== 'short') throw new Error(`"${o.contentId}" is a ${pkg.metadata.format} package; build-short needs format "short".`);
+
+  const audioDir = path.join(pkg.dir, 'audio');
+  const renderDir = path.join(pkg.dir, 'render');
+  mkdirSync(audioDir, { recursive: true });
+  mkdirSync(renderDir, { recursive: true });
+
+  // 1. Narration per scene.
+  const spoken = pkg.storyboard.scenes.filter((s) => s.narration.trim().length > 0);
+  step(`Narration: ${spoken.length} scene(s) with "${o.voice}"`);
+  const clips = await synthesize(
+    spoken.map((s) => ({ id: s.id, text: s.narration })),
+    { voice: o.voice, rate: o.rate, outDir: path.join(audioDir, 'scenes') },
+  );
+  const audio: SceneAudio[] = clips.map((c) => ({ sceneId: c.id, wav: c.wav, durationMs: c.durationMs, words: c.words }));
+
+  // 2. Timeline + captions.
+  const { timeline, placements } = buildTimeline(pkg.storyboard, pkg.metadata, audio);
+  writeFileSync(path.join(renderDir, 'timeline.json'), `${JSON.stringify(timeline, null, 2)}\n`, 'utf8');
+  const captionsFile = path.join(pkg.dir, pkg.metadata.captions.file);
+  writeFileSync(captionsFile, formatSrt(timeline.cues), 'utf8');
+  step(`Timeline: ${(timeline.durationMs / 1000).toFixed(2)} s, ${timeline.scenes.length} scenes, ${timeline.cues.length} caption cues`);
+
+  // 3. Audio tracks.
+  const narrationWav = path.join(pkg.dir, 'narration.wav');
+  await buildNarrationTrack(placements, timeline.durationMs, narrationWav);
+  const bedWav = path.join(audioDir, 'bed.wav');
+  await buildSoundBed(timeline.durationMs, bedWav);
+  step('Audio: narration track and generated sound bed ready');
+
+  // 4. Frames.
+  await prepareBrowser(step);
+  const serveUrl = await bundleVideo(step);
+  const scale = o.preview ? 0.5 : 1;
+  const silent = path.join(renderDir, o.preview ? 'preview-540p.silent.mp4' : 'short.silent.mp4');
+  await renderSilentVideo({ serveUrl, timeline, out: silent, scale, concurrency: o.concurrency, onProgress: step });
+
+  // 5. Mux.
+  const output = path.join(renderDir, o.preview ? 'preview-540p.mp4' : 'short.mp4');
+  await muxFinal(silent, narrationWav, bedWav, output);
+  rmSync(silent, { force: true });
+  step(`Muxed: ${output}`);
+
+  // 6. Poster.
+  const poster = path.join(renderDir, o.preview ? 'poster-preview.png' : 'poster.png');
+  await renderPoster(serveUrl, { title: pkg.metadata.youtube.title, subtitle: '' }, poster, scale);
+
+  // 7. Automated checks.
+  const result = await probe(output);
+  const expected = { width: timeline.width * scale, height: timeline.height * scale, fps: timeline.fps, durationSec: timeline.durationMs / 1000 };
+  const loudness = await measureFileLoudness(output);
+  const problems = [
+    ...checkRender(result, expected),
+    ...checkCues(parseSrt(readFileSync(captionsFile, 'utf8')), result.durationSec * 1000),
+    ...checkLoudness(loudness),
+  ];
+  const report = {
+    contentId: o.contentId,
+    builtAt: new Date().toISOString(),
+    preview: o.preview,
+    output: path.relative(pkg.dir, output),
+    voice: o.voice,
+    timingScale: clips.map((c) => Number(c.scale.toFixed(4))),
+    probe: result,
+    expected,
+    loudness,
+    captionCues: timeline.cues.length,
+    problems,
+  };
+  writeFileSync(path.join(renderDir, o.preview ? 'auto-checks-preview.json' : 'auto-checks.json'), `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+  step(problems.length === 0 ? 'Automated checks: PASS' : `Automated checks: ${problems.length} problem(s)`);
+
+  if (!existsSync(output)) throw new Error('Render finished but the output file is missing.');
+  return { output, poster, captions: captionsFile, durationSec: result.durationSec, probe: result, loudness, problems, timingScale: report.timingScale };
+}

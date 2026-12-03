@@ -1,6 +1,6 @@
 # YouTube Creator Automation — Portable Blueprint
 
-**Status:** Phase 1 — project skeleton, CLI and content-package validation work. There is **no video renderer (Phase 2) or uploader (Phase 3) yet**. Current details: `docs/PROJECT_STATE.md`.
+**Status:** Phase 2 — local Short rendering works (Windows voice, captions, Remotion video, FFmpeg audio, automated checks). There is **no uploader yet (Phase 3)**. Current details: `docs/PROJECT_STATE.md`.
 
 ## Setup on Windows (PowerShell)
 
@@ -16,14 +16,17 @@ npm run creator -- doctor      # checks tools; shows config with credentials mas
 
 Optional local settings: copy `.env.example` to `.env.local` (git-ignored) and fill values on your own machine. Never paste secrets into chat.
 
-## Commands (Phase 1)
+## Commands
 
 | Command | What it does |
 |---|---|
 | `npm run creator -- doctor` | Check Node, FFmpeg, ffprobe, Git; show configuration (secrets masked) |
 | `npm run creator -- new <id> --format short\|long [--sample]` | Create a content package from templates (never overwrites) |
-| `npm run creator -- validate <id> [--stage draft\|publish] [--json]` | Draft check, or the full pre-upload gate |
+| `npm run creator -- validate <id> [--stage draft\|publish] [--json]` | Draft check, or the full pre-upload gate (incl. ffprobe and caption timing) |
 | `npm run creator -- list` | List content packages |
+| `npm run creator -- voices` | List built-in Windows voices |
+| `npm run creator -- build-short <id> [--preview] [--voice ...] [--rate n] [--concurrency n]` | Render a Short: narration, captions, video, poster, automated checks (no upload) |
+| `npm run studio` | Open Remotion Studio to preview the video templates |
 | `npm test` | Unit tests (vitest) |
 | `npm run check:secrets` | Scan files Git would commit for credentials |
 | `npm run verify` | Build + tests + secret scan (run before every commit) |
@@ -34,7 +37,12 @@ Optional local settings: copy `.env.example` to `.env.local` (git-ignored) and f
 src/core/            config, logger, secret redaction, content-package checks, templates
 src/core/schemas/    zod schemas: metadata.json, storyboard.json, rights-manifest.json
 src/cli/             the `creator` command-line tool
-scripts/             helper scripts (secret scan)
+src/audio/           Windows voice narration, sound bed, mixing/loudness
+src/captions/        word timings -> caption cues, SRT write/parse/check
+src/media/           FFmpeg/ffprobe helpers and render checks
+src/pipeline/        timeline building, Remotion rendering, build-short
+src/video/           Remotion compositions (React) — bundled by Remotion, own tsconfig
+scripts/             helper scripts (secret scan, Windows TTS)
 content/projects/    one folder per video (renders/audio are git-ignored)
 .claude/skills/      project skills (status of each is in its SKILL.md)
 .claude/agents/      project subagents

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contentId": "pilot-short-01",
+  "format": "short",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "targetDurationSec": 25,
+  "scenes": [
+    { "id": "hook", "durationSec": 3, "narration": "Messy desk? Give me twenty seconds.", "visual": "Kinetic title text on the animated gradient background", "onScreenText": "Messy desk?", "assetIds": ["bg-gradient", "font-inter"] },
+    { "id": "step-1", "durationSec": 7, "narration": "Step one: clear everything that doesn't belong. Cups, wrappers, old notes.", "visual": "Kinetic title text on the animated gradient background", "onScreenText": "1. Clear it", "assetIds": ["bg-gradient", "font-inter"] },
+    { "id": "step-2", "durationSec": 6, "narration": "Step two: put back only what you'll use today.", "visual": "Kinetic title text on the animated gradient background", "onScreenText": "2. Only today's tools", "assetIds": ["bg-gradient", "font-inter"] },
+    { "id": "step-3", "durationSec": 6, "narration": "Step three: write one task on a sticky note, and put it in front of you.", "visual": "Kinetic title text on the animated gradient background", "onScreenText": "3. One task", "assetIds": ["bg-gradient", "font-inter"] },
+    { "id": "close", "durationSec": 3, "narration": "Done. Now start that one task.", "visual": "Kinetic title text on the animated gradient background", "onScreenText": "Start now", "assetIds": ["bg-gradient", "font-inter"] }
+  ]
+}
