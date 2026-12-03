@@ -1,6 +1,6 @@
 # YouTube Creator Automation — Portable Blueprint
 
-**Status:** Phase 3 — local Short rendering works, and the approval-gated YouTube uploader (`creator-publisher` MCP + CLI, official YouTube Data API v3) is built and tested with a fake API. It has **not yet uploaded anything**: the owner must first do the Google setup in `docs/YOUTUBE_SETUP.md`. Unlisted/private only; public and scheduled release are disabled. Current details: `docs/PROJECT_STATE.md`.
+**Status:** Phase 3 — local Short rendering works, and the approval-gated YouTube uploader (`creator-publisher` MCP + CLI, official YouTube Data API v3) is built and tested with a fake API. First real upload done 2026-12-03 (pilot-short-01). Public, unlisted, private and scheduled release are supported, each only with the owner's approval code for that exact video (D-040). Current details: `docs/PROJECT_STATE.md`.
 
 ## Setup on Windows (PowerShell)
 
@@ -33,7 +33,8 @@ After `npm run build`, Claude Code picks up the `creator-publisher` MCP server f
 | `npm run creator -- youtube-logout` | Delete the stored login |
 | `npm run creator -- youtube-channels` | Show the signed-in account's channel(s) |
 | `npm run creator -- youtube-preview <id>` | Publish gate + exact upload preview + approval code (uploads nothing) |
-| `npm run creator -- youtube-upload <id> --approve <code>` | Upload exactly the previewed package (unlisted/private), then SRT captions, then verify |
+| `npm run creator -- youtube-upload <id> --approve <code>` | Upload exactly the previewed package (privacy/schedule from metadata.json), then SRT captions, then verify |
+| `npm run creator -- youtube-visibility <id> --privacy public|unlisted|private` or `--publish-at <time>` `[--approve <code>]` | Preview, then apply, a visibility change or schedule for an uploaded video |
 | `npm run creator -- youtube-status <id>` | Privacy, processing and caption status of an uploaded package |
 | `npm run creator -- youtube-captions <id>` / `youtube-thumbnail <id>` | Retry captions; set long-form thumbnail |
 | `npm run studio` | Open Remotion Studio to preview the video templates |

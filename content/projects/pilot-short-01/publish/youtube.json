@@ -14,9 +14,9 @@
     "uploadedAt": "2026-12-03T13:59:01.012Z"
   },
   "lastStatus": {
-    "checkedAt": "2026-12-03T13:59:09.605Z",
-    "privacyStatus": "unlisted",
-    "uploadStatus": "uploaded",
-    "processingStatus": "processing"
+    "checkedAt": "2026-12-03T14:26:18.348Z",
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "processingStatus": "succeeded"
   }
 }

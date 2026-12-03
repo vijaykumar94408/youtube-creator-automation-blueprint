@@ -11,7 +11,20 @@ import { DEFAULT_VOICE, listWindowsVoices } from '../audio/windowsTts.js';
 import { buildShort } from '../pipeline/buildShort.js';
 import type { VideoFormat } from '../core/schemas/common.js';
 import { interactiveLogin } from '../youtube/auth.js';
-import { formatPreview, prepareUpload, setThumbnail, uploadApproved, uploadCaptions, videoStatus, type UploadResult } from '../youtube/publish.js';
+import {
+  applyVisibilityChange,
+  formatPreview,
+  formatVisibilityPreview,
+  prepareUpload,
+  prepareVisibilityChange,
+  privacyLabel,
+  setThumbnail,
+  uploadApproved,
+  uploadCaptions,
+  videoStatus,
+  type UploadResult,
+} from '../youtube/publish.js';
+import type { PrivacyStatus } from '../youtube/api.js';
 import { openYouTube } from '../youtube/session.js';
 import { deleteTokens, hasTokens, tokenFile } from '../youtube/tokenStore.js';
 
@@ -178,11 +191,11 @@ function printResult(r: UploadResult): void {
   console.log(`Video:     ${s.url}`);
   console.log(`Channel:   ${s.channelId}`);
   if (r.video) {
-    console.log(`Privacy:   ${r.video.privacyStatus} (requested ${s.requestedPrivacy})`);
+    console.log(`Privacy:   ${privacyLabel(r.video.privacyStatus, r.video.publishAt)} (requested ${s.requestedPrivacy})`);
     console.log(`Upload:    ${r.video.uploadStatus}${r.video.processingStatus ? `, processing ${r.video.processingStatus}` : ''}`);
     console.log(`Synthetic-content disclosure: ${r.video.containsSyntheticMedia === undefined ? 'not reported' : r.video.containsSyntheticMedia ? 'yes' : 'no'}`);
   }
-  console.log(`Captions:  ${r.captions.length ? r.captions.map((c) => `${c.language}${c.name ? ` "${c.name}"` : ''} (${c.status ?? '?'})`).join(', ') : 'none listed'}`);
+  console.log(`Captions:  ${r.captions.length ? r.captions.map((c) => `${c.language}${c.name ? ` "${c.name}"` : ''}${c.kind === 'asr' ? ' [YouTube auto]' : c.kind === 'standard' ? ' [uploaded]' : ''} (${c.status ?? '?'})`).join(', ') : 'none listed'}`);
   for (const w of r.warnings) console.log(`  WARN  ${w}`);
 }
 
@@ -246,7 +259,7 @@ program
 
 program
   .command('youtube-upload')
-  .description('upload a package after owner approval (needs the code from youtube-preview; unlisted/private only)')
+  .description('upload a package after owner approval (needs the code from youtube-preview; privacy/schedule come from metadata.json)')
   .argument('<content-id>')
   .requiredOption('--approve <code>', 'approval code shown by youtube-preview')
   .action((contentId: string, opts: { approve: string }) =>
@@ -279,6 +292,35 @@ program
   .action((contentId: string) =>
     run('youtube-status', async ({ config }) => {
       printResult(await videoStatus(openYouTube(config), config.projectsDir, contentId));
+    }),
+  );
+
+program
+  .command('youtube-visibility')
+  .description('make an uploaded video public, unlisted or private, or schedule it (preview first; apply with --approve)')
+  .argument('<content-id>')
+  .addOption(new Option('--privacy <privacy>', 'new visibility').choices(['public', 'unlisted', 'private']))
+  .option('--publish-at <time>', 'schedule: time with zone, e.g. 2026-12-05T18:00:00+05:30 (sets privacy to private until then)')
+  .option('--approve <code>', 'approval code from the preview; without it nothing changes')
+  .action((contentId: string, opts: { privacy?: PrivacyStatus; publishAt?: string; approve?: string }) =>
+    run('youtube-visibility', async ({ config, log }) => {
+      const privacy: PrivacyStatus | undefined = opts.publishAt ? 'private' : opts.privacy;
+      if (!privacy) throw new Error('Give --privacy public|unlisted|private, or --publish-at <time> to schedule.');
+      if (opts.publishAt && opts.privacy && opts.privacy !== 'private') throw new Error('--publish-at schedules a private video; do not combine it with --privacy public/unlisted.');
+      const api = openYouTube(config);
+      const base = { projectsDir: config.projectsDir, contentId, privacy, publishAt: opts.publishAt };
+      if (!opts.approve) {
+        const preview = await prepareVisibilityChange(api, base);
+        log.info('visibility preview', { contentId, target: preview.target, approvalCode: preview.approvalCode });
+        console.log(formatVisibilityPreview(preview));
+        const flags = opts.publishAt ? `--publish-at ${opts.publishAt}` : `--privacy ${privacy}`;
+        console.log(`\nTo apply exactly this: npm run creator -- youtube-visibility ${contentId} ${flags} --approve ${preview.approvalCode}`);
+        return;
+      }
+      const result = await applyVisibilityChange(api, { ...base, approvalCode: opts.approve });
+      log.info('visibility changed', { contentId, to: privacy, publishAt: opts.publishAt, warnings: result.warnings });
+      printResult(result);
+      console.log(`State saved: content/projects/${contentId}/publish/youtube.json (commit it)`);
     }),
   );
 

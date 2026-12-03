@@ -5,12 +5,16 @@ import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { createPackage } from '../core/contentPackage.js';
 import type { Metadata } from '../core/schemas/metadata.js';
-import type { CaptionInfo, ChannelInfo, VideoInfo, VideoRequest, YouTubeApi } from './api.js';
+import type { CaptionInfo, ChannelInfo, VideoInfo, VideoRequest, VisibilityChange, YouTubeApi } from './api.js';
 import {
+  applyVisibilityChange,
   buildVideoRequest,
+  checkPublishAt,
   computeApprovalCode,
   formatPreview,
+  formatVisibilityPreview,
   prepareUpload,
+  prepareVisibilityChange,
   PublishBlockedError,
   readState,
   selectChannel,
@@ -28,7 +32,15 @@ class FakeYouTube implements YouTubeApi {
   failCaptions = false;
   forcedPrivacy: string | undefined;
   channels: ChannelInfo[] = [CHANNEL];
+  visibility: { privacyStatus: string; publishAt?: string } | undefined;
+  visibilityCalls: VisibilityChange[] = [];
   private captions: CaptionInfo[] = [];
+
+  async setVisibility(_videoId: string, change: VisibilityChange) {
+    this.calls.push('videos.update');
+    this.visibilityCalls.push(change);
+    this.visibility = { privacyStatus: change.privacyStatus, publishAt: change.publishAt };
+  }
 
   async myChannels() {
     this.calls.push('channels.list');
@@ -58,7 +70,8 @@ class FakeYouTube implements YouTubeApi {
       description: body.snippet.description,
       tags: body.snippet.tags,
       channelId: CHANNEL.id,
-      privacyStatus: this.forcedPrivacy ?? body.status.privacyStatus,
+      privacyStatus: this.forcedPrivacy ?? this.visibility?.privacyStatus ?? body.status.privacyStatus,
+      publishAt: this.visibility ? this.visibility.publishAt : body.status.publishAt,
       uploadStatus: 'uploaded',
       containsSyntheticMedia: body.status.containsSyntheticMedia,
       madeForKids: body.status.selfDeclaredMadeForKids,
@@ -157,9 +170,21 @@ describe('buildVideoRequest', () => {
     expect(r.status).toEqual({ privacyStatus: 'unlisted', selfDeclaredMadeForKids: false, containsSyntheticMedia: true, embeddable: true });
   });
 
-  it('refuses public and scheduled uploads', () => {
-    expect(() => buildVideoRequest(meta({ privacyStatus: 'public' }))).toThrow(PublishBlockedError);
-    expect(() => buildVideoRequest(meta({ privacyStatus: 'private', publishAt: '2027-01-01T10:00:00+05:30' }))).toThrow(/publishAt/);
+  it('allows public and scheduled uploads, with a valid future time', () => {
+    const now = new Date('2026-12-03T12:00:00Z');
+    expect(buildVideoRequest(meta({ privacyStatus: 'public' }), now).status.privacyStatus).toBe('public');
+    const scheduled = buildVideoRequest(meta({ privacyStatus: 'private', publishAt: '2026-12-05T18:00:00+05:30' }), now);
+    expect(scheduled.status).toMatchObject({ privacyStatus: 'private', publishAt: '2026-12-05T12:30:00.000Z' });
+    expect(() => buildVideoRequest(meta({ privacyStatus: 'unlisted', publishAt: '2026-12-05T18:00:00+05:30' }), now)).toThrow(PublishBlockedError);
+  });
+
+  it('checks scheduled times', () => {
+    const now = new Date('2026-12-03T12:00:00Z');
+    expect(() => checkPublishAt('2026-12-03T12:10:00Z', now)).toThrow(/15 minutes/);
+    expect(() => checkPublishAt('2026-12-01T12:00:00Z', now)).toThrow(/15 minutes/);
+    expect(() => checkPublishAt('2026-12-05T18:00:00', now)).toThrow(/time zone/);
+    expect(() => checkPublishAt('2028-12-05T18:00:00Z', now)).toThrow(/year/);
+    expect(checkPublishAt('2026-12-03T12:30:00+00:00', now)).toBe('2026-12-03T12:30:00.000Z');
   });
 });
 
@@ -287,12 +312,30 @@ describe('upload workflow (fake YouTube)', () => {
     expect(status.video?.privacyStatus).toBe('private');
   }, 30_000);
 
-  it('refuses a public package before calling YouTube', async () => {
+  it('uploads a public package only with its own code, and says PUBLIC clearly in the preview', async () => {
     const projects = tmp();
     makePublishable(projects, 'public-one', (m) => (m.youtube.privacyStatus = 'public'));
     const yt = new FakeYouTube();
-    await expect(prepareUpload(yt, { projectsDir: projects, contentId: 'public-one' })).rejects.toThrow(/Public upload/);
-    expect(yt.calls).toEqual([]);
+    const preview = await prepareUpload(yt, { projectsDir: projects, contentId: 'public-one' });
+    expect(formatPreview(preview)).toContain('PUBLIC — everyone can see it');
+    expect(formatPreview(preview)).toContain('Notify subscribers: yes');
+    const result = await uploadApproved(yt, { projectsDir: projects, contentId: 'public-one', approvalCode: preview.approvalCode });
+    expect(yt.inserted[0]!.body.status.privacyStatus).toBe('public');
+    expect(result.video?.privacyStatus).toBe('public');
+  }, 30_000);
+
+  it('schedules an upload (private + publishAt)', async () => {
+    const projects = tmp();
+    const now = () => new Date('2026-12-03T12:00:00Z');
+    makePublishable(projects, 'sched', (m) => {
+      m.youtube.privacyStatus = 'private';
+      m.youtube.publishAt = '2026-12-05T18:00:00+05:30';
+    });
+    const yt = new FakeYouTube();
+    const preview = await prepareUpload(yt, { projectsDir: projects, contentId: 'sched', now });
+    expect(formatPreview(preview)).toContain('SCHEDULED');
+    await uploadApproved(yt, { projectsDir: projects, contentId: 'sched', approvalCode: preview.approvalCode, now });
+    expect(yt.inserted[0]!.body.status).toMatchObject({ privacyStatus: 'private', publishAt: '2026-12-05T12:30:00.000Z' });
   }, 30_000);
 
   it('status needs a recorded upload', async () => {
@@ -300,5 +343,64 @@ describe('upload workflow (fake YouTube)', () => {
     makePublishable(projects, 'never');
     await expect(videoStatus(new FakeYouTube(), projects, 'never')).rejects.toThrow(/has not been uploaded/);
     expect(existsSync(path.join(projects, 'never', 'publish'))).toBe(false);
+  }, 30_000);
+});
+
+describe('visibility change of an uploaded package (fake YouTube)', () => {
+  async function uploaded(id: string) {
+    const projects = tmp();
+    const dir = makePublishable(projects, id);
+    const yt = new FakeYouTube();
+    const { approvalCode } = await prepareUpload(yt, { projectsDir: projects, contentId: id });
+    await uploadApproved(yt, { projectsDir: projects, contentId: id, approvalCode });
+    yt.calls = [];
+    return { projects, dir, yt };
+  }
+
+  it('previews without changing anything, then applies only with the matching code', async () => {
+    const { projects, dir, yt } = await uploaded('vis');
+    const preview = await prepareVisibilityChange(yt, { projectsDir: projects, contentId: 'vis', privacy: 'public' });
+    expect(yt.calls).not.toContain('videos.update');
+    expect(formatVisibilityPreview(preview)).toContain('PUBLIC');
+    expect(preview.current.privacyStatus).toBe('unlisted');
+
+    await expect(applyVisibilityChange(yt, { projectsDir: projects, contentId: 'vis', privacy: 'public', approvalCode: '0000-0000-0000' })).rejects.toThrow(
+      /does not match/,
+    );
+    // A code for "public" cannot be used for a different change.
+    await expect(applyVisibilityChange(yt, { projectsDir: projects, contentId: 'vis', privacy: 'private', approvalCode: preview.approvalCode })).rejects.toThrow(
+      /does not match/,
+    );
+    expect(yt.calls).not.toContain('videos.update');
+
+    const result = await applyVisibilityChange(yt, { projectsDir: projects, contentId: 'vis', privacy: 'public', approvalCode: preview.approvalCode });
+    expect(yt.visibilityCalls).toEqual([{ privacyStatus: 'public', publishAt: undefined, selfDeclaredMadeForKids: false, containsSyntheticMedia: false }]);
+    expect(result.video?.privacyStatus).toBe('public');
+    expect(readState(dir)?.visibilityChanges?.[0]).toMatchObject({ from: 'unlisted', to: 'public' });
+
+    // Same change again: nothing to do.
+    await expect(prepareVisibilityChange(yt, { projectsDir: projects, contentId: 'vis', privacy: 'public' })).rejects.toThrow(/already/);
+  }, 30_000);
+
+  it('schedules an unlisted video, but refuses to schedule one that is already public', async () => {
+    const { projects, yt } = await uploaded('vis-sched');
+    const now = () => new Date('2026-12-03T12:00:00Z');
+    const opts = { projectsDir: projects, contentId: 'vis-sched', privacy: 'private' as const, publishAt: '2026-12-04T18:00:00+05:30', now };
+    const preview = await prepareVisibilityChange(yt, opts);
+    expect(preview.target).toEqual({ privacyStatus: 'private', publishAt: '2026-12-04T12:30:00.000Z' });
+    await applyVisibilityChange(yt, { ...opts, approvalCode: preview.approvalCode });
+    expect(yt.visibilityCalls[0]).toMatchObject({ privacyStatus: 'private', publishAt: '2026-12-04T12:30:00.000Z' });
+
+    yt.visibility = { privacyStatus: 'public' };
+    await expect(prepareVisibilityChange(yt, { ...opts, publishAt: '2026-12-06T18:00:00+05:30' })).rejects.toThrow(/already public/);
+    await expect(prepareVisibilityChange(yt, { ...opts, privacy: 'public' as never })).rejects.toThrow(/needs|uses privacy "private"/);
+  }, 30_000);
+
+  it('needs a recorded upload', async () => {
+    const projects = tmp();
+    makePublishable(projects, 'not-up');
+    await expect(prepareVisibilityChange(new FakeYouTube(), { projectsDir: projects, contentId: 'not-up', privacy: 'public' })).rejects.toThrow(
+      /has not been uploaded/,
+    );
   }, 30_000);
 });

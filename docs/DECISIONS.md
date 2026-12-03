@@ -61,3 +61,11 @@
 | D-037 | `creator-publisher` MCP (stdio) exposes 7 tools: auth_status, list_channels, prepare_upload, upload_video, upload_captions, set_thumbnail, get_video_status. No login, delete, public-publish or channel-settings tools. Sign-in only via the owner's terminal. `.mcp.json` committed (no secrets) | Small typed tool set per CLAUDE.md | Accepted |
 | D-038 | Captions: package SRT uploaded as a separate track after the video. A caption failure keeps the video recorded and is retried with `youtube-captions`. Custom thumbnails only for long-form (the API cannot set Shorts thumbnails) | Partial failures must not cause re-uploads | Accepted |
 | D-039 | Unaudited API projects (created after 2020-07-28) get uploads locked to private. The tools report requested vs. actual privacy; the owner may apply for the audit (docs/YOUTUBE_SETUP.md). No workaround is automated | Honest reporting; policy compliance | Accepted |
+
+## Phase 3b decisions (2026-12-03)
+
+| ID | Decision | Reason | Status |
+|---|---|---|---|
+| D-040 | Supersedes D-031. Owner asked for all three release options: upload as **public**, change an uploaded video's **visibility** (public/unlisted/private), and **schedule** (private + `publishAt`, at least 15 minutes ahead, with a time zone). Each still needs its own preview and approval code (D-032), which covers the privacy and the time. `notifySubscribers` is true only for an immediate public upload | Owner request 2026-12-03; CLAUDE.md requires explicit approval of each exact public/schedule action, which the per-video code enforces | Accepted |
+| D-041 | Visibility changes use `videos.update(part=status)` and re-send made-for-kids, synthetic disclosure, embeddable, license and publicStatsViewable, because YouTube resets status fields that are left out. Each change is appended to `publish/youtube.json` (`visibilityChanges`). Scheduling an already-public video is refused (YouTube does not allow it) | Prevent silent loss of the disclosure / made-for-kids settings | Accepted |
+| D-042 | Status output labels caption tracks `[uploaded]` (standard) vs `[YouTube auto]` (asr), and distinguishes "locked private" from "changed in YouTube Studio" | First real upload showed both cases | Accepted |

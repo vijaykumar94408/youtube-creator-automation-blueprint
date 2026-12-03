@@ -5,7 +5,7 @@ description: Upload a fully reviewed content package to YouTube through the crea
 
 # Publish to YouTube
 
-Status: **built in Phase 3** (unlisted/private uploads only; public and scheduled release are disabled in code, D-031).
+Status: **built and used** (first upload 2026-12-03). Public, unlisted, private and scheduled release are supported (D-040), each only with the approval code of a preview that shows the privacy and time.
 Owner setup: `docs/YOUTUBE_SETUP.md`. Never upload through a browser instead.
 
 ## Before anything
@@ -29,8 +29,15 @@ Owner setup: `docs/YOUTUBE_SETUP.md`. Never upload through a browser instead.
 - `youtube_upload_captions` / `youtube-captions <id>` — only if the caption upload failed (needs owner confirmation).
 - `youtube_set_thumbnail` / `youtube-thumbnail <id>` — long-form only; the API cannot set Shorts thumbnails.
 
+## Make public / schedule
+
+- At upload: set `youtube.privacyStatus` (`public`/`unlisted`/`private`) and optionally `youtube.publishAt` (with `private`, time zone required, e.g. `2026-12-05T18:00:00+05:30`) in metadata.json, then the normal preview → approval → upload.
+- Later: MCP `youtube_prepare_visibility_change` → show preview → owner approves → `youtube_set_visibility` (or CLI `youtube-visibility <id> --privacy public` then add `--approve <code>`; schedule with `--publish-at <time>`).
+- An already-public video cannot be scheduled.
+
 ## Never
 
-- Public release, scheduling, deleting videos or changing channel settings (not implemented; needs a new phase and separate approval).
+- Making public or scheduling without showing the visibility preview and getting approval of that exact change. A standing "make everything public" does not replace per-video approval.
+- Deleting videos or changing channel settings (not implemented).
 - Retrying an upload by deleting `publish/youtube.json`.
 - Changing privacy in YouTube Studio on the owner's behalf.

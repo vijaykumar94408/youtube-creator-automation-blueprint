@@ -8,7 +8,18 @@ import { loadConfig, type AppConfig } from '../core/config.js';
 import { createLogger } from '../core/logger.js';
 import { REPO_ROOT } from '../core/paths.js';
 import { contentIdSchema } from '../core/schemas/common.js';
-import { formatPreview, prepareUpload, setThumbnail, uploadApproved, uploadCaptions, videoStatus, type UploadResult } from '../youtube/publish.js';
+import {
+  applyVisibilityChange,
+  formatPreview,
+  formatVisibilityPreview,
+  prepareUpload,
+  prepareVisibilityChange,
+  setThumbnail,
+  uploadApproved,
+  uploadCaptions,
+  videoStatus,
+  type UploadResult,
+} from '../youtube/publish.js';
 import { openYouTube } from '../youtube/session.js';
 import { hasTokens, tokenFile } from '../youtube/tokenStore.js';
 
@@ -47,6 +58,7 @@ function describeResult(r: UploadResult): string {
       channelId: r.state.channelId,
       requestedPrivacy: r.state.requestedPrivacy,
       privacyStatus: r.video?.privacyStatus,
+      publishAt: r.video?.publishAt,
       uploadStatus: r.video?.uploadStatus,
       processingStatus: r.video?.processingStatus,
       containsSyntheticMedia: r.video?.containsSyntheticMedia,
@@ -116,7 +128,7 @@ server.registerTool(
   {
     title: 'Upload video (owner-approved)',
     description:
-      'Uploads a package exactly as previewed (unlisted or private only; never public or scheduled), then its SRT captions, then verifies. ' +
+      'Uploads a package exactly as previewed (privacy and any schedule come from metadata.json and are shown in the preview), then its SRT captions, then verifies. ' +
       'Requires the approval code from youtube_prepare_upload AND the owner’s explicit confirmation in this conversation. Refuses duplicates.',
     inputSchema: { contentId, approvalCode: z.string().regex(/^[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}$/).describe('code from youtube_prepare_upload') },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
@@ -126,6 +138,44 @@ server.registerTool(
       describeResult(
         await uploadApproved(openYouTube(config), { projectsDir: config.projectsDir, contentId: id, configuredChannelId: config.youtube.channelId, approvalCode }),
       ),
+    ),
+);
+
+const privacy = z.enum(['public', 'unlisted', 'private']).describe('new visibility; use "private" together with publishAt to schedule');
+const publishAt = z
+  .string()
+  .optional()
+  .describe('optional schedule time with zone, e.g. 2026-12-05T18:00:00+05:30; YouTube makes the video public then (privacy must be "private")');
+
+server.registerTool(
+  'youtube_prepare_visibility_change',
+  {
+    title: 'Prepare visibility change (preview only)',
+    description:
+      'For an uploaded package: preview making it public, unlisted or private, or scheduling it (private + publishAt). Changes nothing. ' +
+      'Show the preview to the owner and wait for explicit approval of this exact change before calling youtube_set_visibility.',
+    inputSchema: { contentId, privacy, publishAt },
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  ({ contentId: id, privacy: p, publishAt: at }) =>
+    guarded('youtube_prepare_visibility_change', { contentId: id, privacy: p, publishAt: at }, async () => {
+      const preview = await prepareVisibilityChange(openYouTube(config), { projectsDir: config.projectsDir, contentId: id, privacy: p, publishAt: at });
+      return `${formatVisibilityPreview(preview)}\n\nThe owner must explicitly approve this exact change. Then call youtube_set_visibility with the same arguments and approvalCode ${preview.approvalCode}.`;
+    }),
+);
+
+server.registerTool(
+  'youtube_set_visibility',
+  {
+    title: 'Change visibility (owner-approved)',
+    description:
+      'Applies exactly the change previewed by youtube_prepare_visibility_change (same contentId, privacy, publishAt). Requires its approval code AND the owner’s explicit confirmation in this conversation.',
+    inputSchema: { contentId, privacy, publishAt, approvalCode: z.string().regex(/^[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}$/) },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+  },
+  ({ contentId: id, privacy: p, publishAt: at, approvalCode }) =>
+    guarded('youtube_set_visibility', { contentId: id, privacy: p, publishAt: at, approvalCode }, async () =>
+      describeResult(await applyVisibilityChange(openYouTube(config), { projectsDir: config.projectsDir, contentId: id, privacy: p, publishAt: at, approvalCode })),
     ),
 );
 
