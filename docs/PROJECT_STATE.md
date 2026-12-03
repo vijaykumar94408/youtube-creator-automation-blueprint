@@ -1,7 +1,7 @@
 # Project state / cross-account handoff
 
 **Last updated:** 2026-12-03
-**Current phase:** Phase 2 — **built and automatically verified; waiting for the owner's human review of the pilot video** (branch `phase-2-pilot-short`). Phases 0 and 1 complete and merged to `main`. Phase 3 (YouTube upload) not started.
+**Current phase:** Phase 3 — **complete and accepted (2026-12-03)**: first real upload done and verified, merged to `main`. Next: Phase 4 (long-form) or choosing the channel niche (owner decision).
 
 **Working mode (D-023):** the owner asked Claude to work autonomously. Stop only for OAuth/account sign-in, credentials, any platform upload/publish/schedule/delete, or paid services.
 
@@ -11,41 +11,55 @@
 |---|---|
 | Niche | Undecided (D-001). Neutral test subject only. |
 | Tools on this machine | Node.js 26.14.0 LTS, FFmpeg/ffprobe 9.0.2 Essentials, Git 2.56.0, gh 2.104.0 (logged in as `vijaykumar94408`). |
-| npm packages | zod 4.6.7, commander 15.1.0, remotion / @remotion/renderer / @remotion/bundler / @remotion/cli 4.0.548, react / react-dom 19.3.1, @fontsource/inter 5.3.0; dev: typescript 7.0.2, vitest 5.1.2, @types/node, @types/react. Override: ws 8.23.1 (D-029). `npm audit`: 0 vulnerabilities. |
-| Remotion browser | Chrome Headless Shell 158 downloaded into `node_modules` on first render (one-time). |
-| Git | Private repo https://github.com/vijaykumar94408/youtube-creator-automation-blueprint. `main` = Phase 1. Phase 2 on branch `phase-2-pilot-short` (pushed). |
-| Creator CLI | `doctor`, `new`, `validate`, `list`, `voices`, `build-short`. |
-| Pilot Short | `content/projects/pilot-short-01` rendered: `render/short.mp4`, 26.87 s, all automated checks PASS. **Human review pending.** |
-| YouTube OAuth / Google Cloud | Not configured. No credentials entered. |
-| `creator-publisher` MCP | Not built (Phase 3). |
+| npm packages | zod 4.6.7, commander 15.1.0, remotion / @remotion/* 4.0.548, react / react-dom 19.3.1, @fontsource/inter 5.3.0, **@googleapis/youtube 40.1.0, google-auth-library 11.3.4, @modelcontextprotocol/sdk 1.32.2**; dev: typescript 7.0.2, vitest 5.1.2. Override: ws 8.23.1 (D-029). `npm audit`: 0 vulnerabilities. |
+| Git | Private repo https://github.com/vijaykumar94408/youtube-creator-automation-blueprint. `main` = Phase 2 + owner decisions (86b9545). Phase 3 on branch `phase-3-youtube`. |
+| Creator CLI | `doctor`, `new`, `validate`, `list`, `voices`, `build-short`, `youtube-login`, `youtube-logout`, `youtube-channels`, `youtube-preview`, `youtube-upload`, `youtube-status`, `youtube-captions`, `youtube-thumbnail`. |
+| `creator-publisher` MCP | Built (`src/publisher-mcp/index.ts`, registered in `.mcp.json`). Verified over stdio: starts, lists 7 tools, `youtube_auth_status` answers, bad approval codes rejected. **Not yet connected to YouTube** (no OAuth client). |
+| YouTube OAuth / Google Cloud | **In progress (owner).** Project `creator-publisher` created, YouTube Data API v3 enabled, consent screen External in **Testing** with the owner as test user (Publish app disabled, see risk 2). Desktop client created; owner filled `.env.local`. **Signed in 2026-12-03**: both scopes granted, login stored encrypted (DPAPI). Channel: **LEARNwithVIAN** (`UCILCkgkKE0UvOCqHz_P2UMA`, @learnwithvian), verified with `youtube-channels`. Note: PowerShell blocks `npm.ps1` on this machine; use `npm.cmd run creator -- ...` in the owner's terminal. |
+| Pilot Short | `content/projects/pilot-short-01/render/short.mp4`, 26.87 s, automated checks PASS. Owner accepted the Zira voice terms and kept the synthetic-media disclosure (`true`). Publish gate: **FAIL, 7 owner-only errors** (QA TODOs, reviewer/date, factual, rights, captions, child-safety, final-render confirmations). |
+| Uploads done | **pilot-short-01** → https://www.youtube.com/watch?v=Pr-ZelGvV08 (LEARNwithVIAN, **unlisted**, uploaded 2026-12-03 13:58 UTC, approval code 8213-0746-7412, English caption track serving). Record: `content/projects/pilot-short-01/publish/youtube.json`. |
 | Instagram / Meta | Not configured (Phase 5, optional). |
-| Public publishing | Disabled by policy until explicit owner approval. |
+| Public publishing / scheduling | Refused in code (D-031). |
 
-## Phase 2 results (2026-12-03)
+## Phase 3 results (2026-12-03)
 
-Pipeline (`npm run creator -- build-short <id>`): Windows voice per scene (Zira, D-024) → word timings calibrated per clip (D-025) → timeline sized to the narration (D-030) → `captions.srt` + burned-in captions with the spoken word highlighted → generated sine-tone sound bed → Remotion frames, muted, `bt709` (D-026) → FFmpeg compression + two-pass loudness and mux (D-027) → poster still → automated checks written to `render/auto-checks.json`.
+**Research re-checked (YouTube Data API v3, Dec 2026):**
+- Projects created after 28 July 2020 that have not passed an API compliance audit get uploads locked to **private** (D-039).
+- Quota per call: videos.insert 1,600, captions.insert 400, thumbnails.set 50; default 10,000 units/day.
+- `status.containsSyntheticMedia` can be set on insert.
+- While the OAuth consent screen is in Testing mode, refresh tokens expire after 7 days.
+- `captions.insert` requires the `youtube.force-ssl` scope.
 
-**Phase 2 acceptance test — pilot-short-01:**
+**Built:**
+
+| Piece | File | Notes |
+|---|---|---|
+| Token encryption | `scripts/dpapi.ps1`, `src/youtube/tokenStore.ts` | DPAPI CurrentUser + entropy; stdin/stdout only (D-035) |
+| OAuth | `src/youtube/auth.ts` | Desktop client, 127.0.0.1 loopback, PKCE S256, state, offline access, scope check, refreshed tokens re-saved, clear message on `invalid_grant` (D-034) |
+| API wrapper | `src/youtube/api.ts` | `YouTubeApi` interface: channels.list, videos.insert (resumable media, notifySubscribers=false), captions.insert, thumbnails.set, videos.list, captions.list |
+| Publish workflow | `src/youtube/publish.ts` | Publish gate → channel check → preview + approval code (D-032) → insert → state file (D-033) → captions → thumbnail (long only) → verify, reporting requested vs. actual privacy |
+| Session helper | `src/youtube/session.ts` | Wraps API calls with auth error explanations |
+| MCP server | `src/publisher-mcp/index.ts`, `.mcp.json` | 7 tools (D-037); logs to `logs/`, never stdout |
+| Owner guide | `docs/YOUTUBE_SETUP.md` | Google Cloud, consent screen, Desktop client, `.env.local`, sign-in, private lock + audit form, quota, troubleshooting |
+
+**Tests:**
 
 | Check | Result |
 |---|---|
-| MP4 1080×1920, H.264, yuv420p (TV range), 30 fps | PASS (ffprobe) |
-| Audio AAC 48 kHz stereo | PASS |
-| Duration | 26.87 s |
-| Loudness | −14.0 LUFS integrated, −1.5 dBTP true peak (PASS; first attempt was −15.8, fixed by D-027) |
-| Captions | 18 cues; SRT valid; every speech onset in `narration.wav` within ~40 ms of a cue start (silencedetect) |
-| Rights manifest complete | Yes. Background and sound bed are generated by code; Inter font under OFL; narration is Windows Zira (permission **not yet confirmed** by owner) |
-| `validate pilot-short-01 --stage publish` | FAIL with 9 expected errors — all owner-only items: QA sign-off, narration permission, human review fields |
-| Render time on this laptop | Final 1080×1920: ~90 s with concurrency 1. Preview 540×960: ~110 s on first run (includes the one-time browser download) |
-| Unit tests | 53 passed in 6 files |
-| Secret scan | Passed |
-| **MP4 plays on Windows / owner approves** | **Pending owner** |
+| Unit tests | **69 passed** in 8 files. 15 are new: request mapping, public/schedule refusal, channel selection, approval-code sensitivity, gate refusal without API calls, preview → wrong code refused → correct code uploads once, duplicate refused, changed file invalidates code, caption failure recorded + retry, private-lock warning, status needs upload, DPAPI round trip (ciphertext does not contain the token) |
+| Build + secret scan | PASS (`npm run verify`) |
+| MCP stdio smoke test | PASS (initialize, tools/list = 7 tools, auth_status, input validation) |
+| CLI without credentials | Clear messages: "OAuth client is not configured … see docs/YOUTUBE_SETUP.md"; "Not signed in" |
+| **Real upload to YouTube (acceptance test)** | **PASS** 2026-12-03. Read back via API: channel UCILCkgkKE0UvOCqHz_P2UMA, title/description/all 4 tags match, privacy **unlisted** (no private lock happened), madeForKids false, caption track `en` serving. `containsSyntheticMedia` is not echoed by videos.list, so the disclosure must be confirmed by eye in YouTube Studio |
 
-## Owner actions pending
+## Owner actions pending (in order)
 
-1. Watch `content/projects/pilot-short-01/render/short.mp4` (with sound).
-2. Decide: accept Microsoft's terms for using the built-in Zira voice in published video? Keep the synthetic-media disclosure as `true`?
-3. If happy: complete the human-review checklist in `content/projects/pilot-short-01/qa-report.md` and the `review` block in `rights-manifest.json` (or tell Claude the answers and it will record them), then approve merging `phase-2-pilot-short` into `main`.
+Google setup, sign-in, pilot review and the first upload were all completed on 2026-12-03.
+
+1. In YouTube Studio, open the pilot video → **Details → Show more → Altered content** and confirm it says **Yes**. The API does not echo this flag back.
+2. Decide whether to make the pilot Public. Do this yourself in YouTube Studio; Claude's tools cannot do it.
+3. Choose the channel niche (D-001). The owner showed interest in study-motivation Shorts for students, but **no niche has been decided**.
+4. Every 7 days, run `npm.cmd run creator -- youtube-login` (Testing mode).
 
 ## Machine (inspected 2026-12-02)
 
@@ -53,62 +67,90 @@ Pipeline (`npm run creator -- build-short <id>`): Windows voice per scene (Zira,
 |---|---|---|
 | OS | Windows 11 Pro 10.0.26300 (64-bit) | Primary target. |
 | CPU / GPU | Intel Core i5-10310U, 4 cores / 8 threads; Intel UHD integrated | Rendering is CPU-bound. |
-| RAM | 7.8 GB | Main constraint; render with concurrency 1–2 (D-015). |
+| RAM | 7.8 GB | Render with concurrency 1–2 (D-015). |
 | Disk C: | ~122 GB free | Enough. |
-| Power | Laptop with battery | Keep on mains power for renders. |
-| PowerShell | Windows PowerShell 5.1 | Enough. |
-| Node.js | `C:\Program Files\nodejs` | Single install on PATH. |
+| PowerShell | Windows PowerShell 5.1 | Also used for TTS and DPAPI helpers. |
 | FFmpeg | `%LOCALAPPDATA%\Microsoft\WinGet\Packages\Gyan.FFmpeg.Essentials_*` | Terminals opened before the install need restarting to see it. |
-| Python | Not installed (Store alias stub only) | Not needed (D-013). |
-| Voices | SAPI: Microsoft David Desktop, Microsoft Zira Desktop | OneCore voices (Mark, Heera, Ravi) are not reachable through System.Speech. |
+| Python | Not installed | Not needed (D-013). |
+| Voices | SAPI: Microsoft David Desktop, Microsoft Zira Desktop | OneCore voices not reachable through System.Speech. |
 
 ## Known problems and risks
 
-1. **Low RAM (7.8 GB).** Short renders are fine at concurrency 1. Long-form 1080p (Phase 4) will be slower.
-2. **Windows voice licence.** Using built-in Microsoft voices in published or monetised video is not confirmed; `narration.permissionConfirmed` stays false until the owner confirms. Alternative: owner's own recording.
-3. **YouTube API audit restriction (verify in Phase 3).** Uploads from unaudited API projects created after 28 July 2020 may be locked to private until a compliance audit.
-4. **OAuth "Testing" mode** refresh tokens expire after about 7 days (verify in Phase 3).
-5. **Quota figures** in `docs/RESEARCH_AND_LIMITATIONS.md` need re-checking in Phase 3.
-6. **Shorts thumbnails** cannot be reliably set through the API; `render/poster.png` is for review only.
-7. **Renders are git-ignored.** Another account must re-run `build-short` (deterministic: same voice and script give the same timings).
-8. **Visuals are simple** (kinetic text on a gradient). Storyboard `visual` text is descriptive only. Richer scene templates are future work.
-9. **Fresh-clone render not yet verified (2026-12-03).** A fresh clone from GitHub installed, built, passed all tests and reproduced byte-identical `captions.srt`, but its render failed twice: the one-time Chrome Headless Shell download from `remotion.media` hit DNS failures (`ENOTFOUND`) after long stalls, likely while the laptop slept. The download error surfaces as an uncaught crash, so the 15-minute timeout added in `src/pipeline/render.ts` does not cover every case. The original working copy renders fine (browser already downloaded). Retry the clone test on a stable connection with sleep disabled.
-10. **Line endings:** `.gitattributes` uses `text=auto`, so files are CRLF on Windows checkouts. Exact-text scripted edits must allow for `\r\n`.
+1. **Private lock on uploads (D-039).** Did NOT happen for the first upload (stayed unlisted). Keep watching: Google may still apply it to later uploads until the project is audited.
+2. **7-day login expiry — the app stays in "Testing" (owner decision 2026-12-03).** The "Publish app" button stayed disabled even with Branding filled, so the owner kept Testing mode. The owner's Gmail is added as the test user. **Every 7 days the owner runs `npm run creator -- youtube-login` again** (the tools say "login has expired" when it is due). Retry "Publish app" later if this becomes annoying.
+3. **Token store is Windows-only** (DPAPI). Another OS or Windows user must run `youtube-login` itself. This is intended: logins never move between machines or accounts.
+4. **Real API behaviour is untested.** All upload tests use a fake API. The first real upload is the acceptance test. Particular points to watch:
+   - the resumable upload progress callback;
+   - caption processing time;
+   - `containsSyntheticMedia` being echoed by `videos.list`.
+5. **Shorts thumbnails** cannot be set through the API; `render/poster.png` is for review only.
+6. **Low RAM (7.8 GB)** — long-form 1080p (Phase 4) will be slow.
+7. **Renders are git-ignored.** Another account must re-run `build-short`. Note that the approval code includes the video hash, so a re-rendered file needs a new preview.
+8. **Fresh-clone render not yet verified.** The one-time Chrome Headless Shell download hit DNS failures, probably while the laptop slept. The download error is an uncaught crash, outside the 15-minute timeout. Retry on a stable connection with sleep disabled.
+9. **Line endings:** `.gitattributes` uses `text=auto` (CRLF on Windows checkouts). Scripted exact-text edits must allow for `\r\n`.
+10. **Visuals are simple** (kinetic text on a gradient). Richer templates are future work.
 
 ## Completed and tested
 
 ### Phase 0 (2026-12-02 / 03)
 - Read-only machine inspection; D-011 to D-016 approved. FFmpeg and Node LTS installed and verified. Private GitHub repo created.
 
-### Phase 1 (2026-12-03) — merged to `main`
-- TypeScript single package (D-017); `creator` CLI; zod schemas for metadata, storyboard and rights manifest; draft and publish gates (D-019); sample packages blocked (D-020); masked config, redacting logs; secret scan (D-022); 8 skills and 4 subagents. 36 tests; clean-clone install, build and test verified.
+### Phase 1 (2026-12-03) — merged
+- TypeScript single package; `creator` CLI; zod schemas; draft and publish gates; sample packages blocked; masked config; redacting logs; secret scan; skills and subagents.
 
-### Phase 2 (2026-12-03) — branch `phase-2-pilot-short`
-- See "Phase 2 results" above. New modules: `scripts/tts-windows.ps1`, `src/audio/` (windowsTts, mix), `src/captions/`, `src/media/ffmpeg.ts`, `src/pipeline/` (timeline, render, buildShort), `src/video/` (Remotion compositions, own tsconfig), `src/core/timeline.ts`.
-- Publish gate now also runs ffprobe media checks and SRT timing checks.
+### Phase 2 (2026-12-03) — merged
+- Local Short pipeline: Windows voice, calibrated word timings, captions (SRT + burned-in), Remotion video, FFmpeg sound bed / compression / two-pass loudness, poster, automated checks.
+- Pilot: 1080×1920, 26.87 s, −14.0 LUFS / −1.5 dBTP, 18 cues.
+- Owner decisions recorded: Zira terms accepted, synthetic-media disclosure kept.
 
-## Files changed in Phase 2
+### Phase 3 (2026-12-03) — branch `phase-3-youtube`
+- See "Phase 3 results" above.
 
-New: `scripts/tts-windows.ps1`, `src/audio/*`, `src/captions/*`, `src/media/ffmpeg.ts`, `src/pipeline/*`, `src/video/*`, `src/core/timeline.ts`, `content/projects/pilot-short-01/*` (planning files, `captions.srt`, `qa-report.md`).
-Updated: `package.json` / `package-lock.json` (Remotion, React, Inter, ws override, build/typecheck/studio scripts), `tsconfig.json` (excludes `src/video`), `src/cli/index.ts` (voices, build-short), `src/core/contentPackage.ts` (`loadPackage`, media and caption checks in the publish gate), `src/core/contentPackage.test.ts`, `.claude/skills/create-short`, `.claude/skills/render-review`, `.claude/skills/README.md`, `README.md`, `docs/DECISIONS.md` (D-023 to D-030), this file.
+## Files changed in Phase 3
+
+New:
+- `scripts/dpapi.ps1`
+- `src/youtube/` (tokenStore, auth, api, session, publish, and tests)
+- `src/publisher-mcp/index.ts`
+- `.mcp.json`
+- `docs/YOUTUBE_SETUP.md`
+
+Updated:
+- `package.json` / `package-lock.json` (3 dependencies)
+- `src/cli/index.ts` (8 YouTube commands)
+- `.claude/skills/publish-youtube/SKILL.md`
+- `.claude/agents/publisher-operator.md`
+- `README.md`
+- `docs/DECISIONS.md` (D-031 to D-039)
+- this file
 
 ## Setup state for the next session (no secrets)
 
-- After cloning: `npm install`, `npm run build`, `npm run creator -- doctor`, then `npm run creator -- build-short pilot-short-01` to regenerate media.
-- `.env.local`: does not exist (not needed until Phase 3).
+- After cloning, run:
+  1. `npm install`
+  2. `npm run build`
+  3. `npm run creator -- doctor`
+  4. `npm run creator -- build-short pilot-short-01` (renders are not in Git)
+- `.env.local` does not exist yet. The owner creates it (see `docs/YOUTUBE_SETUP.md`).
+- Stored YouTube login: none (`%LOCALAPPDATA%\creator-publisher\youtube-oauth.bin` absent).
+- Claude Code asks to approve the project MCP server `creator-publisher` from `.mcp.json`. It needs `dist/` built first.
 
 ## Next step
 
-**Owner:** review the pilot (see "Owner actions pending").
+Phase 3 is done. Choose one of these next:
 
-**Then Phase 3 — YouTube API upload test (needs owner sign-in; Claude cannot do this part alone):**
-1. Claude re-checks current YouTube API docs: audit/private-lock policy, quota, OAuth testing-mode limits, `containsSyntheticMedia` field.
-2. Owner creates a Google Cloud project, enables YouTube Data API v3, configures the OAuth consent screen and a Desktop OAuth client, and saves the client ID/secret into `.env.local` themselves (Claude provides exact steps; never paste secrets into chat).
-3. Claude builds the `creator-publisher` MCP (`youtube_list_channels`, `youtube_upload_video`, `youtube_upload_captions`, `youtube_get_video_status`) using `googleapis`, with tokens stored only in git-ignored local storage.
-4. Owner signs in through the local browser OAuth flow.
-5. Claude shows the exact upload preview; owner approves; upload as **unlisted**; verify via the API.
+- **Owner picks a niche.** Then make a batch of better Shorts using the same pipeline. Upload them one at a time, each with its own preview and approval.
+- **Phase 4 (long-form 16:9 video)** from `BUILD_ROADMAP.md`.
 
-**Phase 3 acceptance test:** correct channel ID; uploaded video ID/URL; title, description, privacy and caption track verified through the API; no public release.
+Improvement wanted by the owner: the pilot "was not much interesting". Future videos need stronger hooks and visuals than kinetic text on a gradient.
+
+**Phase 3 acceptance test (PASSED 2026-12-03, except the disclosure flag, which must be checked by eye in Studio):**
+- Correct channel ID.
+- Video ID and URL returned.
+- Title, description, tags, made-for-kids and synthetic-media flags match the preview when read back through the API.
+- An English caption track is listed.
+- Privacy is `unlisted`, or `private` because of the documented audit lock.
+- No public release.
 
 ## Notes
 

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "creator-publisher": {
+      "command": "node",
+      "args": ["./dist/publisher-mcp/index.js"]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "platform": "youtube",
+  "contentId": "pilot-short-01",
+  "videoId": "Pr-ZelGvV08",
+  "channelId": "UCILCkgkKE0UvOCqHz_P2UMA",
+  "url": "https://www.youtube.com/watch?v=Pr-ZelGvV08",
+  "approvalCode": "8213-0746-7412",
+  "videoSha256": "88223ad5cef8166624a45954fb04411c5dae078eecdc7963a79b4b31ade93829",
+  "requestedPrivacy": "unlisted",
+  "uploadedAt": "2026-12-03T13:58:59.283Z",
+  "captions": {
+    "id": "AUieDaZsNh-tsPKw3zfrb23VdiAHXI6s2eyLxu00b7-z",
+    "language": "en",
+    "uploadedAt": "2026-12-03T13:59:01.012Z"
+  },
+  "lastStatus": {
+    "checkedAt": "2026-12-03T13:59:09.605Z",
+    "privacyStatus": "unlisted",
+    "uploadStatus": "uploaded",
+    "processingStatus": "processing"
+  }
+}

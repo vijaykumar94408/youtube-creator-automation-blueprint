@@ -11,7 +11,8 @@
     "defaultLanguage": "en",
     "privacyStatus": "unlisted",
     "madeForKids": false,
-    "containsSyntheticMedia": true
+    "containsSyntheticMedia": true,
+    "targetChannelId": "UCILCkgkKE0UvOCqHz_P2UMA"
   },
   "captions": { "file": "captions.srt", "language": "en", "name": "", "burnedIn": true }
 }

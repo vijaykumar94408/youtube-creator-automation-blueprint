@@ -17,15 +17,17 @@ Final render: `render/short.mp4` (git-ignored; rebuild with `npm run creator -- 
 
 Watch `render/short.mp4` on Windows (with sound) and check:
 
-- [ ] TODO: video plays; audio is clear and the background bed is not distracting
-- [ ] TODO: captions are readable and match what is spoken
-- [ ] TODO: on-screen text and captions sit clear of the YouTube Shorts buttons/title area
-- [ ] TODO: title/description are accurate and not misleading
+- [x] Video plays; audio is clear and the background bed is not distracting (owner, 2026-12-03)
+- [x] Captions are readable and match what is spoken (owner, 2026-12-03)
+- [x] On-screen text and captions sit clear of the YouTube Shorts buttons/title area (owner, 2026-12-03)
+- [x] Title/description are accurate and not misleading (owner, 2026-12-03)
+- [x] Tips are correct, nothing copied, safe for all ages (owner, 2026-12-03)
 - [x] Synthetic-voice disclosure kept: containsSyntheticMedia = true, also stated in the description (owner, 2026-12-03)
 - [x] Owner accepts Microsoft's terms for using the built-in Zira voice in published video (2026-12-03)
 
-When all are confirmed, fill `review` in `rights-manifest.json` (reviewer, reviewedOn, all checks true), replace the TODO markers above, and run:
+All confirmed: `review` in `rights-manifest.json` is filled (reviewer, reviewedOn, all checks true). Check with:
 `npm run creator -- validate pilot-short-01 --stage publish`
 
-Reviewer: TODO
-Date: TODO
+Reviewer: Channel owner (LEARNwithVIAN), confirmed in Claude Code session
+Date: 2026-12-03
+Target: YouTube channel LEARNwithVIAN (UCILCkgkKE0UvOCqHz_P2UMA), privacy unlisted (owner choice)
