@@ -7,7 +7,7 @@ import { createPackage, listPackages, validatePackage, type Stage, type Validati
 import { checkEnvironment } from '../core/environment.js';
 import { createLogger, type Logger } from '../core/logger.js';
 import { REPO_ROOT } from '../core/paths.js';
-import { DEFAULT_VOICE, listWindowsVoices } from '../audio/windowsTts.js';
+import { VOICES } from '../audio/narrator.js';
 import { buildShort } from '../pipeline/buildShort.js';
 import type { VideoFormat } from '../core/schemas/common.js';
 import { interactiveLogin } from '../youtube/auth.js';
@@ -140,10 +140,10 @@ program
 
 program
   .command('voices')
-  .description('list the built-in Windows voices available for narration')
+  .description('list the approved narration voices (English, Hindi, Telugu) with licence notes')
   .action(() =>
     run('voices', async () => {
-      for (const v of await listWindowsVoices()) console.log(`${v.name.padEnd(28)} ${v.culture.padEnd(7)} ${v.gender}`);
+      for (const v of VOICES) console.log(`${v.id.padEnd(34)} ${v.language.padEnd(6)} ${v.gender.padEnd(7)} ${v.credit ? 'credit required' : ''}`);
     }),
   );
 
@@ -152,10 +152,10 @@ program
   .description('render a vertical Short from a content package: narration, captions, video, poster, checks (no upload)')
   .argument('<content-id>')
   .option('--preview', 'render a fast 540x960 preview instead of the final 1080x1920', false)
-  .option('--voice <name>', 'Windows voice (see: creator voices)', DEFAULT_VOICE)
+  .option('--voice <id>', 'voice id from: creator voices (default: by package language)')
   .option('--rate <n>', 'speaking rate, -10 (slow) to 10 (fast)', '0')
   .option('--concurrency <n>', 'parallel render tabs; keep 1-2 on 8 GB RAM (D-015)', '1')
-  .action((contentId: string, opts: { preview: boolean; voice: string; rate: string; concurrency: string }) =>
+  .action((contentId: string, opts: { preview: boolean; voice?: string; rate: string; concurrency: string }) =>
     run('build-short', async ({ config, log }) => {
       const rate = Number(opts.rate);
       const concurrency = Number(opts.concurrency);
@@ -174,6 +174,7 @@ program
       });
       console.log(`
 Output:   ${result.output}`);
+      console.log(`Voice:    ${result.voice}${result.voiceCredit ? `  (description must credit: ${result.voiceCredit})` : ''}`);
       console.log(`Poster:   ${result.poster}`);
       console.log(`Captions: ${result.captions}`);
       console.log(`Duration: ${result.durationSec.toFixed(2)} s   Video: ${result.probe.video?.width}x${result.probe.video?.height} ${result.probe.video?.codec}   Audio: ${result.probe.audio?.codec} ${result.probe.audio?.sampleRate} Hz`);

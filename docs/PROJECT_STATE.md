@@ -1,7 +1,7 @@
 # Project state / cross-account handoff
 
 **Last updated:** 2026-12-03
-**Current phase:** Phase 3 + 3b — **complete (2026-12-03)**. Phase 3: first real upload done and verified. Phase 3b: public / visibility / schedule options (D-040 to D-042). Both merged to `main`. **Now: Phase 4 "test & learn"** (D-047, branch `phase-4-test-and-learn`): multi-language Shorts, better visuals, batch review, analytics reports. Waiting on owner actions in `docs/GROWTH_TEST_PLAN.md` (Hindi voice, Telugu voice approval, YouTube Analytics API).
+**Current phase:** Phase 3 + 3b — **complete (2026-12-03)**. Phase 3: first real upload done and verified. Phase 3b: public / visibility / schedule options (D-040 to D-042). Both merged to `main`. **Now: Phase 4 "test & learn"** (D-047, branch `phase-4-test-and-learn`): multi-language Shorts, better visuals, batch review, analytics reports. **Done so far (2026-12-03):** Hindi voices installed; Piper and the Telugu voices installed; multi-language narrator (`src/audio/narrator.ts`); Devanagari and Telugu fonts; voice-credit check; Telugu sample render (`sample-te-short`) passes all checks and the glyphs were checked by eye; 81 tests. **Still waiting on the owner:** enable the YouTube Analytics API, and download Audio Library music. **Next for Claude:** better visuals and hooks, the batch flow, music mixing, the analytics report, then the round-1 batch of Shorts.
 
 **Working mode (D-023):** the owner asked Claude to work autonomously. Stop only for OAuth/account sign-in, credentials, any platform upload/publish/schedule/delete, or paid services.
 

@@ -60,8 +60,8 @@ Each round's report goes in `docs/reports/`.
 | Language | Voice | Licence / terms | Status |
 |---|---|---|---|
 | English | Windows: Mark, Zira, David (US); Heera, Ravi (Indian English) | Microsoft built-in. Owner accepted the Windows voice terms on 2026-12-03 | Installed |
-| Hindi | Windows: Kalpana (female), Hemant (male) | Microsoft built-in (same terms) | **Owner must install the Hindi speech pack** |
-| Telugu | Piper `te_IN-padmavathi-medium` (female), `te_IN-venkatesh-medium` (male) | **CC BY 4.0** (dataset AI4Bharat IndicVoices-R): commercial use allowed **with attribution in the description** | **Needs owner approval + download (~64 MB each)** |
+| Hindi | Windows: Kalpana (female), Hemant (male) | Microsoft built-in (same terms) | **Installed 2026-12-03** |
+| Telugu | Piper `te_IN-padmavathi-medium` (female), `te_IN-venkatesh-medium` (male) | **CC BY 4.0** (dataset AI4Bharat IndicVoices-R): commercial use allowed **with attribution in the description** | **Approved (owner delegated) and installed 2026-12-03** via `scripts/setup-piper.ps1`; first Telugu test render passed |
 | Not used | Piper `hi_IN-pratham`, `hi_IN-priyamvada` | CC BY-NC-SA 4.0 = **non-commercial** | Rejected |
 | Not used | Piper `te_IN-maya`, `hi_IN-rohan` | IIT Madras IndicTTS licence PDF, not reviewed | Not used unless reviewed |
 
@@ -83,6 +83,7 @@ Every video with a synthetic voice keeps `containsSyntheticMedia: true` plus a l
 
 ## Owner actions
 
-1. Install the Hindi voice on Windows.
-2. Approve the Telugu voices (CC BY 4.0 credit line).
-3. Enable the **YouTube Analytics API** in the Google Cloud project, then run `youtube-login` once more when Claude adds the analytics permission.
+1. ~~Install the Hindi voice on Windows~~ (done 2026-12-03).
+2. ~~Approve the Telugu voices~~ (done 2026-12-03).
+3. Download 10–15 YouTube Audio Library tracks marked "attribution not required" into `assets/music/youtube-audio-library/` (D-048).
+4. Enable the **YouTube Analytics API** in the Google Cloud project, then run `youtube-login` once more when Claude adds the analytics permission.

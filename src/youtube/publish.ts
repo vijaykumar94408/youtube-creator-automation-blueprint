@@ -135,6 +135,17 @@ export function computeApprovalCode(p: Omit<UploadPreview, 'approvalCode' | 'not
   return `${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
 }
 
+/** Voice credit recorded by the last final build (render/auto-checks.json), if the voice needs one. */
+export function voiceCreditOf(dir: string): string | null {
+  const file = path.join(dir, 'render', 'auto-checks.json');
+  if (!existsSync(file)) return null;
+  try {
+    return (JSON.parse(readFileSync(file, 'utf8').replace(/^﻿/, '')) as { voiceCredit?: string | null }).voiceCredit ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export function statePath(dir: string): string {
   return path.join(dir, STATE_FILE);
 }
@@ -191,6 +202,10 @@ export async function prepareUpload(api: YouTubeApi, o: PrepareOptions & { now?:
     );
   }
   const request = buildVideoRequest(metadata, (o.now ?? (() => new Date()))());
+  const credit = voiceCreditOf(dir);
+  if (credit && !metadata.youtube.description.includes(credit)) {
+    throw new PublishBlockedError(`The narration voice requires this credit in youtube.description: "${credit}"`);
+  }
   const channel = selectChannel(await api.myChannels(), metadata, o.configuredChannelId);
   const video = fileRef(dir, `render/${metadata.format}.mp4`);
   const captions = existsSync(path.join(dir, metadata.captions.file))

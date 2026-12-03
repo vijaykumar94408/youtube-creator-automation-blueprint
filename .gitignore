@@ -38,3 +38,6 @@ Thumbs.db
 assets/music/**/*.mp3
 assets/music/**/*.wav
 assets/music/**/*.m4a
+
+# Downloaded tools and voice models (re-download: docs/GROWTH_TEST_PLAN.md -> Voices)
+tools/

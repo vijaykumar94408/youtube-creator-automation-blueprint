@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { buildNarrationTrack, buildSoundBed, checkLoudness, measureFileLoudness, muxFinal } from '../audio/mix.js';
-import { synthesize } from '../audio/windowsTts.js';
+import { defaultVoiceFor, narrate } from '../audio/narrator.js';
 import { checkCues, formatSrt, parseSrt } from '../captions/captions.js';
 import { loadPackage } from '../core/contentPackage.js';
 import type { Logger } from '../core/logger.js';
@@ -21,7 +21,8 @@ export interface BuildShortOptions {
   contentId: string;
   /** true = 540x960 preview (render/preview-540p.mp4); false = final 1080x1920 (render/short.mp4). */
   preview: boolean;
-  voice: string;
+  /** Voice id (see src/audio/narrator.ts VOICES); default = the package language's default voice. */
+  voice?: string;
   rate: number;
   concurrency: number;
   log: Logger;
@@ -37,6 +38,8 @@ export interface BuildShortResult {
   loudness: { integratedLufs: number; truePeakDb: number };
   problems: string[];
   timingScale: number[];
+  voice: string;
+  voiceCredit: string | null;
 }
 
 export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult> {
@@ -54,10 +57,11 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
 
   // 1. Narration per scene.
   const spoken = pkg.storyboard.scenes.filter((s) => s.narration.trim().length > 0);
-  step(`Narration: ${spoken.length} scene(s) with "${o.voice}"`);
-  const clips = await synthesize(
+  const voiceSpec = o.voice ?? defaultVoiceFor(pkg.metadata.captions.language);
+  step(`Narration: ${spoken.length} scene(s) with "${voiceSpec}"`);
+  const { voice, clips } = await narrate(
     spoken.map((s) => ({ id: s.id, text: s.narration })),
-    { voice: o.voice, rate: o.rate, outDir: path.join(audioDir, 'scenes') },
+    { voice: voiceSpec, rate: o.rate, outDir: path.join(audioDir, 'scenes') },
   );
   const audio: SceneAudio[] = clips.map((c) => ({ sceneId: c.id, wav: c.wav, durationMs: c.durationMs, words: c.words }));
 
@@ -100,13 +104,19 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
     ...checkRender(result, expected),
     ...checkCues(parseSrt(readFileSync(captionsFile, 'utf8')), result.durationSec * 1000),
     ...checkLoudness(loudness),
+    ...(voice.credit && !pkg.metadata.youtube.description.includes(voice.credit)
+      ? [`metadata.json: youtube.description must include the voice credit: "${voice.credit}"`]
+      : []),
   ];
   const report = {
     contentId: o.contentId,
     builtAt: new Date().toISOString(),
     preview: o.preview,
     output: path.relative(pkg.dir, output),
-    voice: o.voice,
+    voice: voice.id,
+    voiceLanguage: voice.language,
+    voiceLicence: voice.licence,
+    voiceCredit: voice.credit,
     timingScale: clips.map((c) => Number(c.scale.toFixed(4))),
     probe: result,
     expected,
@@ -118,5 +128,5 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
   step(problems.length === 0 ? 'Automated checks: PASS' : `Automated checks: ${problems.length} problem(s)`);
 
   if (!existsSync(output)) throw new Error('Render finished but the output file is missing.');
-  return { output, poster, captions: captionsFile, durationSec: result.durationSec, probe: result, loudness, problems, timingScale: report.timingScale };
+  return { output, poster, captions: captionsFile, durationSec: result.durationSec, probe: result, loudness, problems, timingScale: report.timingScale, voice: voice.id, voiceCredit: voice.credit };
 }

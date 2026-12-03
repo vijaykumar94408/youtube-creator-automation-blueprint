@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "contentId": "sample-te-short",
+  "script": {
+    "origin": "original",
+    "author": "TODO: author name"
+  },
+  "narration": {
+    "method": "owner-recording",
+    "permissionConfirmed": false
+  },
+  "assets": [],
+  "disclosure": {
+    "containsSyntheticMedia": false,
+    "rationale": "TODO: explain the synthetic/altered media decision"
+  },
+  "review": {
+    "reviewer": null,
+    "reviewedOn": null,
+    "factualClaimsChecked": false,
+    "rightsChecked": false,
+    "captionsChecked": false,
+    "disclosureChecked": false,
+    "childSafetyChecked": false,
+    "finalRenderChecked": false
+  }
+}

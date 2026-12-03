@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "contentId": "sample-te-short",
+  "format": "short",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "targetDurationSec": 10,
+  "scenes": [
+    {
+      "id": "s1",
+      "durationSec": 5,
+      "narration": "నమస్కారం! ఈ రోజు మనం ఒక కొత్త విషయం నేర్చుకుందాం.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "నమస్కారం!",
+      "assetIds": []
+    },
+    {
+      "id": "s2",
+      "durationSec": 5,
+      "narration": "ప్రతి రోజు, ఒక చిన్న విషయం నేర్చుకోండి.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "రోజుకు ఒక విషయం",
+      "assetIds": []
+    }
+  ]
+}

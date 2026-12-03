@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "contentId": "sample-te-short",
+  "format": "short",
+  "sample": true,
+  "youtube": {
+    "title": "తెలుగు పరీక్ష (sample)",
+    "description": "Sample render test only.\n\nTelugu voice: Piper TTS, trained on AI4Bharat IndicVoices-R (CC BY 4.0).",
+    "tags": [],
+    "categoryId": "22",
+    "defaultLanguage": "te",
+    "privacyStatus": "unlisted",
+    "madeForKids": false,
+    "containsSyntheticMedia": false
+  },
+  "captions": {
+    "file": "captions.srt",
+    "language": "te",
+    "name": "",
+    "burnedIn": true
+  }
+}
