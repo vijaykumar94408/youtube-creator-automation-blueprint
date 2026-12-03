@@ -169,3 +169,89 @@ Do not add PostOnce to the zero-cost baseline. It offers a hosted MCP and conven
 - No copying viral videos or copyrighted characters/music.
 - No guarantee of views, subscribers, YPP approval or earnings.
 - No multi-channel network, paid SaaS scheduler or paid text-to-video dependency in the first pilot.
+
+## 9. Daily content engine (added 2026-12-03, D-051 to D-055)
+
+The owner's goal is to publish **several Shorts and one longer "trending information" video every day**. The engine below does that with free sources, free voices and owner approval of every upload.
+
+```text
+           DAILY TREND SCAN (free, official or public sources)
+  YouTube Data API videos.list chart=mostPopular (IN, by category; 1 unit/page)
+  Google Trends "Trending now" RSS (geo=IN; public feed)
+  Public news RSS headlines (topic discovery only — never copied)
+                          |
+                          v
+              TOPIC SELECTOR (Claude + rules)
+   safe-topic filter: no tragedies, elections, medical advice, rumours
+   fact check: >= 2 reputable sources per claim -> research.md
+                          |
+        +-----------------+------------------+
+        v                 v                  v
+   SHORT FORMATS      DAILY LONG VIDEO    LANGUAGE x VOICE
+   facts / myth vs    16:9, 3-6 min       en: Kokoro (natural) / Windows
+   truth / how it     "Today's top        hi: Windows Kalpana/Hemant
+   works / quote +    trends explained"   te: Piper Padmavathi/Venkatesh
+   meaning / lists    chapters + thumb    (free + licensed only, D-046/D-053)
+        \                 |                  /
+         v                v                 v
+        RENDER: Remotion visuals + FFmpeg mix (voice + Audio Library music, D-048)
+                          |
+                          v
+        QUALITY GATE + OWNER BATCH REVIEW (once a day)
+                          |
+                          v
+        creator-publisher: upload private + publishAt slots (approval code per video)
+                          |
+                          v
+        ANALYTICS (YouTube Analytics API) -> weekly report -> next round's plan
+```
+
+### Daily schedule and quota (D-052)
+
+The free API quota is 10,000 units per day:
+
+| Item | Units |
+|---|---|
+| Long video: upload + SRT + thumbnail | 2,050 |
+| Short: upload + SRT | 2,000 |
+| Short: upload without SRT (captions are already burned in; YouTube adds automatic captions) | 1,600 |
+| Trend scan + status checks | about 50 |
+
+That allows two plans:
+
+- **1 long video + 4 Shorts without SRT**: about 8,500 units.
+- **1 long video + 3 Shorts with SRT**: about 8,100 units.
+
+More uploads need the free quota-increase or audit request.
+
+Release times are spread with `publishAt`, for example 12:00, 17:00, 19:30 and 21:00 IST. Videos are uploaded once in the morning after the owner approves the batch.
+
+### Content rules for trend-based videos (D-054)
+
+- **Use** trends as *topics*. **Never** reuse other creators' footage, clips, songs, thumbnails or scripts. Visuals are our own: kinetic text, generated shapes and charts, licensed icons.
+- **Facts:**
+  - Every factual claim has 2 reputable sources, saved in `research.md` and listed in the description.
+  - Avoid breaking tragedies, crimes, elections and politics, medical, legal and financial advice, and rumours. These are the riskiest areas for misinformation policy and ad suitability.
+  - Never invent quotes or statistics.
+- **Quote Shorts** are allowed only with added value:
+  - the quote,
+  - who said it and its context,
+  - how to apply it (a 10–20 second explanation).
+  - Quotes must be verified, because misattribution is common.
+  - Prefer public-domain authors (India: author dead for more than 60 years) or the owner's own lines.
+  - A bare "quote over background + music" template is exactly the "generic / repetitive content" YouTube demonetises, so it is not allowed.
+- **No repetitive templates:** each video has its own script, hook and visual variation. Series formats are fine when every episode is distinct.
+
+### Voices (D-053)
+
+The popular "viral narrator" voices (ElevenLabs, TikTok voices) are paid or not licensed for reuse, so they are not used. Celebrity or voice cloning is never used.
+
+Free options:
+
+| Language | Voice |
+|---|---|
+| English | **Kokoro-82M** (Apache-2.0; 28 natural US/UK voices, for example `af_heart`, `am_michael`) — run as an isolated tool, see D-053. Windows Mark/Ravi as fallback. |
+| Hindi | Windows Kalpana/Hemant |
+| Telugu | Piper Padmavathi/Venkatesh (CC BY 4.0, credit required) |
+
+Which voice works best is measured, not guessed: voice is a test variable in the analytics report.

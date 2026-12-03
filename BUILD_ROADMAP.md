@@ -39,6 +39,27 @@
 
 **Acceptance:** correct channel ID, uploaded video ID/URL, title, description, privacy, caption track and thumbnail verified. No public release.
 
+## Status (2026-12-03)
+
+Phases 0–3b are done (scheduling and public release were delivered in 3b). The owner re-prioritised the next phases (D-047, D-051):
+
+- **Phase 4 — test & learn + daily engine:**
+  - multi-language narration (done);
+  - better visuals and hooks;
+  - music mixing;
+  - Short formats (facts, myth vs truth, how it works, quote + meaning, lists);
+  - batch build and review;
+  - trend scan;
+  - analytics report.
+- **Phase 5 — daily long video:**
+  - 16:9 render profile;
+  - "today's trends explained" (3–6 min);
+  - chapters, thumbnail and scheduling.
+- **Phase 6 — Instagram Reels** (optional; previously Phase 5).
+- **Phase 7 — analytics automation and reliability** (previously Phase 6).
+
+The original phase text follows for reference.
+
 ## Phase 4 — long-form profile and scheduling
 
 - Implement 16:9 render profile and long-form story structure.

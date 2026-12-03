@@ -21,6 +21,18 @@ Languages: **English, Hindi and Telugu** (D-044). Each language version is writt
 
 Round 1 has 3 ideas per series, giving 12 ideas. Make them in each language, so up to 36 Shorts. Upload them over about 2 weeks, mixing series and languages each day.
 
+## Formats to test (added 2026-12-03, D-054)
+
+Each format is applied to the 4 series:
+
+1. **Rapid facts / countdown** ("3 things you didn't know about…")
+2. **Myth vs truth** ("Everyone says X. Actually…")
+3. **How it works** (question hook, then the answer)
+4. **Quote + meaning:** a verified quote, who said it, and how to use it today, with soft Audio Library music. Never a bare quote-on-background template.
+5. **Trend explainer:** today's trending topic in 30–50 s, using safe topics only.
+
+A daily long video, "Today's trends explained" (3–6 min, 16:9), arrives in Phase 5.
+
 ## Decision rule after each round
 
 Score each video **7 days after upload** on:
