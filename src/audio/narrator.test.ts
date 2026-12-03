@@ -12,7 +12,7 @@ describe('voice catalogue', () => {
   it('picks a default voice per language', () => {
     expect(defaultVoiceFor('hi')).toBe('onecore:Microsoft Kalpana');
     expect(defaultVoiceFor('te-IN')).toBe('piper:te_IN-padmavathi-medium');
-    expect(defaultVoiceFor('en')).toBe('onecore:Microsoft Mark');
+    expect(defaultVoiceFor('en')).toBe('kokoro:af_heart');
   });
 
   it('requires a credit exactly for the CC BY voices', () => {

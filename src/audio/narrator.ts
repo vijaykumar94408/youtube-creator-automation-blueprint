@@ -12,12 +12,13 @@ import { synthesize as synthesizeSapi, type NarrationClip } from './windowsTts.j
  *   sapi:<name>     classic Windows voices (English US)          — scripts/tts-windows.ps1, calibrated timings
  *   onecore:<name>  modern Windows voices (Hindi, Indian English) — scripts/tts-onecore.ps1, exact timings
  *   piper:<model>   Piper open-source voices (Telugu)             — tools/piper, timings estimated from pauses
+ *   kokoro:<voice>  Kokoro-82M natural English voices (D-053)    — tools/kokoro (isolated), timings estimated from pauses
  * A bare name (e.g. "Microsoft Zira Desktop") means sapi, for backwards compatibility.
  */
 
 const execFileAsync = promisify(execFile);
 
-export type Engine = 'sapi' | 'onecore' | 'piper';
+export type Engine = 'sapi' | 'onecore' | 'piper' | 'kokoro';
 
 export interface VoiceInfo {
   id: string;
@@ -32,10 +33,17 @@ export interface VoiceInfo {
 }
 
 const MS_TERMS = 'Microsoft Windows built-in voice; owner accepted use in published video (2026-12-03, D-024/D-046)';
+const KOKORO_LICENCE = 'Kokoro-82M weights Apache-2.0; kokoro-js Apache-2.0 (isolated tool, D-053). Owner chose it 2026-12-03';
 const PIPER_TE_CREDIT = 'Telugu voice: Piper TTS, trained on AI4Bharat IndicVoices-R (CC BY 4.0).';
 
 /** Voices approved for published videos. Anything else must be added here deliberately, with its licence. */
 export const VOICES: readonly VoiceInfo[] = [
+  { id: 'kokoro:af_heart', engine: 'kokoro', name: 'af_heart', language: 'en-US', gender: 'female', licence: KOKORO_LICENCE, credit: null },
+  { id: 'kokoro:af_bella', engine: 'kokoro', name: 'af_bella', language: 'en-US', gender: 'female', licence: KOKORO_LICENCE, credit: null },
+  { id: 'kokoro:am_michael', engine: 'kokoro', name: 'am_michael', language: 'en-US', gender: 'male', licence: KOKORO_LICENCE, credit: null },
+  { id: 'kokoro:am_puck', engine: 'kokoro', name: 'am_puck', language: 'en-US', gender: 'male', licence: KOKORO_LICENCE, credit: null },
+  { id: 'kokoro:bf_emma', engine: 'kokoro', name: 'bf_emma', language: 'en-GB', gender: 'female', licence: KOKORO_LICENCE, credit: null },
+  { id: 'kokoro:bm_george', engine: 'kokoro', name: 'bm_george', language: 'en-GB', gender: 'male', licence: KOKORO_LICENCE, credit: null },
   { id: 'sapi:Microsoft Zira Desktop', engine: 'sapi', name: 'Microsoft Zira Desktop', language: 'en-US', gender: 'female', licence: MS_TERMS, credit: null },
   { id: 'sapi:Microsoft David Desktop', engine: 'sapi', name: 'Microsoft David Desktop', language: 'en-US', gender: 'male', licence: MS_TERMS, credit: null },
   { id: 'onecore:Microsoft Mark', engine: 'onecore', name: 'Microsoft Mark', language: 'en-US', gender: 'male', licence: MS_TERMS, credit: null },
@@ -65,7 +73,7 @@ export const VOICES: readonly VoiceInfo[] = [
 
 /** Default voice per caption/metadata language. */
 export const DEFAULT_VOICE_BY_LANGUAGE: Record<string, string> = {
-  en: 'onecore:Microsoft Mark',
+  en: 'kokoro:af_heart',
   hi: 'onecore:Microsoft Kalpana',
   te: 'piper:te_IN-padmavathi-medium',
 };
@@ -78,7 +86,7 @@ export function resolveVoice(spec: string): VoiceInfo {
 }
 
 export function defaultVoiceFor(language: string): string {
-  return DEFAULT_VOICE_BY_LANGUAGE[language.split('-')[0]!.toLowerCase()] ?? 'onecore:Microsoft Mark';
+  return DEFAULT_VOICE_BY_LANGUAGE[language.split('-')[0]!.toLowerCase()] ?? 'kokoro:af_heart';
 }
 
 // ---------------------------------------------------------------------------
@@ -203,18 +211,44 @@ function runPiper(model: string, text: string, wav: string, lengthScale: number)
   });
 }
 
+/** Measure a generated WAV and estimate its word timings from pauses (engines without word events). */
+async function estimatedClip(id: string, wav: string, text: string, outDir: string): Promise<NarrationClip> {
+  const durationMs = Math.round((await probe(wav)).durationSec * 1000);
+  const log = await runFfmpegCapture(['-i', wav, '-af', 'silencedetect=noise=-38dB:d=0.12', '-f', 'null', '-']);
+  const words = estimateWordTimings(text, speechSegments(log, durationMs));
+  writeFileSync(path.join(outDir, `${id}.words.json`), JSON.stringify({ estimated: true, words }), 'utf8');
+  return { id, wav, durationMs, words, scale: 1 };
+}
+
 async function synthesizePiper(items: { id: string; text: string }[], voice: VoiceInfo, rate: number, outDir: string): Promise<NarrationClip[]> {
   const clips: NarrationClip[] = [];
   const lengthScale = 1 / Math.pow(2, rate / 10); // rate +10 -> 2x faster
   for (const item of items) {
     const wav = path.join(outDir, `${item.id}.wav`);
     await runPiper(voice.name, item.text, wav, lengthScale);
-    const durationMs = Math.round((await probe(wav)).durationSec * 1000);
-    const log = await runFfmpegCapture(['-i', wav, '-af', 'silencedetect=noise=-38dB:d=0.12', '-f', 'null', '-']);
-    const words = estimateWordTimings(item.text, speechSegments(log, durationMs));
-    writeFileSync(path.join(outDir, `${item.id}.words.json`), JSON.stringify({ estimated: true, words }), 'utf8');
-    clips.push({ id: item.id, wav, durationMs, words, scale: 1 });
+    clips.push(await estimatedClip(item.id, wav, item.text, outDir));
   }
+  return clips;
+}
+
+export const KOKORO_DIR = path.join(REPO_ROOT, 'tools', 'kokoro');
+
+/** Kokoro runs in its own process and node_modules (tools/kokoro), never imported here (D-053). */
+async function synthesizeKokoro(items: { id: string; text: string }[], voice: VoiceInfo, rate: number, outDir: string): Promise<NarrationClip[]> {
+  const runner = path.join(KOKORO_DIR, 'kokoro-runner.mjs');
+  if (!existsSync(runner) || !existsSync(path.join(KOKORO_DIR, 'node_modules', 'kokoro-js'))) {
+    throw new Error('Kokoro is not installed. Run: powershell -ExecutionPolicy Bypass -File scripts/setup-kokoro.ps1');
+  }
+  const requestFile = path.join(outDir, 'kokoro-request.json');
+  writeFileSync(requestFile, JSON.stringify({ voice: voice.name, speed: Math.pow(2, rate / 10), items }), 'utf8');
+  try {
+    await execFileAsync(process.execPath, [runner, requestFile, outDir], { cwd: KOKORO_DIR, windowsHide: true, maxBuffer: 16 * 1024 * 1024, timeout: 20 * 60_000 });
+  } catch (err) {
+    const e = err as { stderr?: string; message: string };
+    throw new Error(`Kokoro text-to-speech failed: ${(e.stderr || e.message).trim().split(/\r?\n/).slice(-3).join(' ')}`);
+  }
+  const clips: NarrationClip[] = [];
+  for (const item of items) clips.push(await estimatedClip(item.id, path.join(outDir, `${item.id}.wav`), item.text, outDir));
   return clips;
 }
 
@@ -249,5 +283,6 @@ export async function narrate(items: { id: string; text: string }[], o: { voice:
   mkdirSync(o.outDir, { recursive: true });
   if (voice.engine === 'sapi') return { voice, clips: await synthesizeSapi(items, { voice: voice.name, rate: o.rate, outDir: o.outDir }) };
   if (voice.engine === 'onecore') return { voice, clips: await synthesizeOneCore(items, voice, o.rate, o.outDir) };
+  if (voice.engine === 'kokoro') return { voice, clips: await synthesizeKokoro(items, voice, o.rate, o.outDir) };
   return { voice, clips: await synthesizePiper(items, voice, o.rate, o.outDir) };
 }
