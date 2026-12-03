@@ -130,19 +130,40 @@ Updated:
   1. `npm install`
   2. `npm run build`
   3. `npm run creator -- doctor`
-  4. `npm run creator -- build-short pilot-short-01` (renders are not in Git)
-- `.env.local` does not exist yet. The owner creates it (see `docs/YOUTUBE_SETUP.md`).
-- Stored YouTube login: none (`%LOCALAPPDATA%\creator-publisher\youtube-oauth.bin` absent).
+  4. Voice engines (git-ignored `tools/`, install once per machine):
+     - Telugu: `powershell -ExecutionPolicy Bypass -File scripts\setup-piper.ps1`
+     - English (Kokoro): `powershell -ExecutionPolicy Bypass -File scripts\setup-kokoro.ps1`
+     - Hindi: the Windows hi-IN speech capability (needs an elevated install; see D-049)
+  5. `npm run creator -- build-short pilot-short-01` (renders are not in Git)
+- `.env.local` exists on the owner's machine only (not in Git). On a new machine the owner recreates it (see `docs/YOUTUBE_SETUP.md`).
+- The YouTube login is stored encrypted at `%LOCALAPPDATA%\creator-publisher\youtube-oauth.bin` on the owner's machine. The app is in Testing mode, so the owner runs `npm.cmd run creator -- youtube-login` again every 7 days.
 - Claude Code asks to approve the project MCP server `creator-publisher` from `.mcp.json`. It needs `dist/` built first.
+
+## Phase 4 progress (branch `phase-4-test-and-learn`)
+
+Done and tested (2026-12-03):
+- Voices:
+  - Kokoro-82M is the default English voice (`kokoro:af_heart`, D-053). Commit c65ebc7. The English preview of `sample-pilot-short` was rendered with it and the automated checks passed.
+  - Windows OneCore Hindi voices are in use.
+  - Piper Telugu voices are in use, with a required description credit (D-050).
+- Noto Sans Devanagari and Noto Sans Telugu caption fonts.
+- 81 tests pass.
 
 ## Next step
 
-Phase 3 is done. Choose one of these next:
+Continue the Phase 4 daily engine (see `docs/GROWTH_TEST_PLAN.md` and ARCHITECTURE §9):
+1. Background music mixed under the voice, using `assets/music/tracks.json`.
+2. Stronger hooks and visuals: a hook in the first 2 s, moving shapes and icons, and faster cuts.
+3. The five Short formats.
+4. A daily trend-scan command, using `mostPopular` for India plus the Google Trends RSS.
+5. Batch build and morning batch review, with `publishAt` slots. Shorts upload without the SRT track (D-052).
+6. Round-1 Shorts in English, Hindi and Telugu.
 
-- **Owner picks a niche.** Then make a batch of better Shorts using the same pipeline. Upload them one at a time, each with its own preview and approval.
-- **Phase 4 (long-form 16:9 video)** from `BUILD_ROADMAP.md`.
+The owner said the pilot "was not much interesting", so the hooks and visuals in item 2 matter.
 
-Improvement wanted by the owner: the pilot "was not much interesting". Future videos need stronger hooks and visuals than kinetic text on a gradient.
+Owner actions:
+- Enable the YouTube Analytics API.
+- Download 10–15 Audio Library tracks marked "attribution not required".
 
 **Phase 3 acceptance test (PASSED 2026-12-03, except the disclosure flag, which must be checked by eye in Studio):**
 - Correct channel ID.
