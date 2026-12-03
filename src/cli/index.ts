@@ -10,6 +10,10 @@ import { REPO_ROOT } from '../core/paths.js';
 import { DEFAULT_VOICE, listWindowsVoices } from '../audio/windowsTts.js';
 import { buildShort } from '../pipeline/buildShort.js';
 import type { VideoFormat } from '../core/schemas/common.js';
+import { interactiveLogin } from '../youtube/auth.js';
+import { formatPreview, prepareUpload, setThumbnail, uploadApproved, uploadCaptions, videoStatus, type UploadResult } from '../youtube/publish.js';
+import { openYouTube } from '../youtube/session.js';
+import { deleteTokens, hasTokens, tokenFile } from '../youtube/tokenStore.js';
 
 const pkg = JSON.parse(readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8')) as { version: string };
 
@@ -52,7 +56,9 @@ function printReport(report: ValidationReport): void {
 const program = new Command();
 program
   .name('creator')
-  .description('YouTube Creator Automation — local workflow CLI.\nPhase 2: content packages and local Short rendering. Uploading (Phase 3) is not built yet.')
+  .description(
+    'YouTube Creator Automation — local workflow CLI.\nContent packages, local Short rendering, and approval-gated YouTube upload (unlisted/private only).',
+  )
   .version(pkg.version);
 
 program
@@ -164,6 +170,139 @@ Output:   ${result.output}`);
         for (const p of result.problems) console.log(`  PROBLEM  ${p}`);
         process.exitCode = 1;
       } else console.log('Automated checks: PASS. Human review is still required before any upload.');
+    }),
+  );
+
+function printResult(r: UploadResult): void {
+  const s = r.state;
+  console.log(`Video:     ${s.url}`);
+  console.log(`Channel:   ${s.channelId}`);
+  if (r.video) {
+    console.log(`Privacy:   ${r.video.privacyStatus} (requested ${s.requestedPrivacy})`);
+    console.log(`Upload:    ${r.video.uploadStatus}${r.video.processingStatus ? `, processing ${r.video.processingStatus}` : ''}`);
+    console.log(`Synthetic-content disclosure: ${r.video.containsSyntheticMedia === undefined ? 'not reported' : r.video.containsSyntheticMedia ? 'yes' : 'no'}`);
+  }
+  console.log(`Captions:  ${r.captions.length ? r.captions.map((c) => `${c.language}${c.name ? ` "${c.name}"` : ''} (${c.status ?? '?'})`).join(', ') : 'none listed'}`);
+  for (const w of r.warnings) console.log(`  WARN  ${w}`);
+}
+
+program
+  .command('youtube-login')
+  .description('sign in to YouTube in your browser (tokens are stored encrypted for this Windows user, never in the repo)')
+  .option('--no-browser', 'print the sign-in URL instead of opening the browser')
+  .action((opts: { browser: boolean }) =>
+    run('youtube-login', async ({ config, log }) => {
+      console.log('Opening Google sign-in. Choose the account that owns the target channel and allow the requested access.');
+      const { scopes } = await interactiveLogin(config, {
+        openBrowser: opts.browser,
+        onUrl: (url) => {
+          if (!opts.browser) console.log(`Open this URL in your browser:\n${url}`);
+        },
+      });
+      log.info('youtube login stored', { scopes });
+      console.log(`Signed in. Granted: ${scopes.join(' ')}`);
+      console.log(`Login stored encrypted at ${tokenFile()}`);
+      const channels = await openYouTube(config).myChannels();
+      for (const c of channels) console.log(`Channel: ${c.title} (${c.id})${c.customUrl ? ` ${c.customUrl}` : ''}`);
+    }),
+  );
+
+program
+  .command('youtube-logout')
+  .description('delete the stored YouTube login from this computer')
+  .action(() =>
+    run('youtube-logout', () => {
+      console.log(deleteTokens() ? `Deleted ${tokenFile()}` : 'No stored YouTube login.');
+      console.log('To revoke access completely, also remove the app at https://myaccount.google.com/permissions');
+    }),
+  );
+
+program
+  .command('youtube-channels')
+  .description('show sign-in state and the channel(s) of the signed-in account')
+  .action(() =>
+    run('youtube-channels', async ({ config }) => {
+      if (!hasTokens()) {
+        console.log('Not signed in. Run: npm run creator -- youtube-login');
+        process.exitCode = 1;
+        return;
+      }
+      for (const c of await openYouTube(config).myChannels()) console.log(`${c.title} (${c.id})${c.customUrl ? ` ${c.customUrl}` : ''}`);
+    }),
+  );
+
+program
+  .command('youtube-preview')
+  .description('show exactly what would be uploaded, and the approval code needed to upload it (uploads nothing)')
+  .argument('<content-id>')
+  .action((contentId: string) =>
+    run('youtube-preview', async ({ config, log }) => {
+      const preview = await prepareUpload(openYouTube(config), { projectsDir: config.projectsDir, contentId, configuredChannelId: config.youtube.channelId });
+      log.info('upload preview', { contentId, channel: preview.channel.id, approvalCode: preview.approvalCode });
+      console.log(formatPreview(preview));
+      console.log(`\nTo upload exactly this: npm run creator -- youtube-upload ${contentId} --approve ${preview.approvalCode}`);
+    }),
+  );
+
+program
+  .command('youtube-upload')
+  .description('upload a package after owner approval (needs the code from youtube-preview; unlisted/private only)')
+  .argument('<content-id>')
+  .requiredOption('--approve <code>', 'approval code shown by youtube-preview')
+  .action((contentId: string, opts: { approve: string }) =>
+    run('youtube-upload', async ({ config, log }) => {
+      let last = -1;
+      const result = await uploadApproved(openYouTube(config), {
+        projectsDir: config.projectsDir,
+        contentId,
+        configuredChannelId: config.youtube.channelId,
+        approvalCode: opts.approve,
+        onProgress: (f) => {
+          const pct = Math.floor(f * 10) * 10;
+          if (pct > last) {
+            last = pct;
+            console.log(`  uploading ${pct}%`);
+          }
+        },
+      });
+      log.info('youtube upload finished', { contentId, videoId: result.state.videoId, warnings: result.warnings });
+      printResult(result);
+      console.log(`State saved: content/projects/${contentId}/publish/youtube.json (commit it so other sessions know this was uploaded)`);
+      if (result.warnings.length) process.exitCode = 2;
+    }),
+  );
+
+program
+  .command('youtube-status')
+  .description('check an uploaded package on YouTube (privacy, processing, captions)')
+  .argument('<content-id>')
+  .action((contentId: string) =>
+    run('youtube-status', async ({ config }) => {
+      printResult(await videoStatus(openYouTube(config), config.projectsDir, contentId));
+    }),
+  );
+
+program
+  .command('youtube-captions')
+  .description('retry the SRT caption upload for an already-uploaded package')
+  .argument('<content-id>')
+  .action((contentId: string) =>
+    run('youtube-captions', async ({ config, log }) => {
+      const state = await uploadCaptions(openYouTube(config), config.projectsDir, contentId);
+      log.info('captions uploaded', { contentId, captions: state.captions });
+      console.log(`Captions uploaded for ${state.url}`);
+    }),
+  );
+
+program
+  .command('youtube-thumbnail')
+  .description('set the custom thumbnail for an already-uploaded long-form package')
+  .argument('<content-id>')
+  .action((contentId: string) =>
+    run('youtube-thumbnail', async ({ config, log }) => {
+      const state = await setThumbnail(openYouTube(config), config.projectsDir, contentId);
+      log.info('thumbnail set', { contentId });
+      console.log(`Thumbnail set for ${state.url}`);
     }),
   );
 

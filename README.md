@@ -1,6 +1,6 @@
 # YouTube Creator Automation — Portable Blueprint
 
-**Status:** Phase 2 — local Short rendering works (Windows voice, captions, Remotion video, FFmpeg audio, automated checks). There is **no uploader yet (Phase 3)**. Current details: `docs/PROJECT_STATE.md`.
+**Status:** Phase 3 — local Short rendering works, and the approval-gated YouTube uploader (`creator-publisher` MCP + CLI, official YouTube Data API v3) is built and tested with a fake API. It has **not yet uploaded anything**: the owner must first do the Google setup in `docs/YOUTUBE_SETUP.md`. Unlisted/private only; public and scheduled release are disabled. Current details: `docs/PROJECT_STATE.md`.
 
 ## Setup on Windows (PowerShell)
 
@@ -16,6 +16,9 @@ npm run creator -- doctor      # checks tools; shows config with credentials mas
 
 Optional local settings: copy `.env.example` to `.env.local` (git-ignored) and fill values on your own machine. Never paste secrets into chat.
 
+YouTube upload setup (Google Cloud project, OAuth client, sign-in, the private-upload lock, quota): `docs/YOUTUBE_SETUP.md`.
+After `npm run build`, Claude Code picks up the `creator-publisher` MCP server from `.mcp.json` (approve it when prompted).
+
 ## Commands
 
 | Command | What it does |
@@ -26,6 +29,13 @@ Optional local settings: copy `.env.example` to `.env.local` (git-ignored) and f
 | `npm run creator -- list` | List content packages |
 | `npm run creator -- voices` | List built-in Windows voices |
 | `npm run creator -- build-short <id> [--preview] [--voice ...] [--rate n] [--concurrency n]` | Render a Short: narration, captions, video, poster, automated checks (no upload) |
+| `npm run creator -- youtube-login [--no-browser]` | Sign in to YouTube in your browser; login stored encrypted (DPAPI) outside the repo |
+| `npm run creator -- youtube-logout` | Delete the stored login |
+| `npm run creator -- youtube-channels` | Show the signed-in account's channel(s) |
+| `npm run creator -- youtube-preview <id>` | Publish gate + exact upload preview + approval code (uploads nothing) |
+| `npm run creator -- youtube-upload <id> --approve <code>` | Upload exactly the previewed package (unlisted/private), then SRT captions, then verify |
+| `npm run creator -- youtube-status <id>` | Privacy, processing and caption status of an uploaded package |
+| `npm run creator -- youtube-captions <id>` / `youtube-thumbnail <id>` | Retry captions; set long-form thumbnail |
 | `npm run studio` | Open Remotion Studio to preview the video templates |
 | `npm test` | Unit tests (vitest) |
 | `npm run check:secrets` | Scan files Git would commit for credentials |
@@ -42,7 +52,9 @@ src/captions/        word timings -> caption cues, SRT write/parse/check
 src/media/           FFmpeg/ffprobe helpers and render checks
 src/pipeline/        timeline building, Remotion rendering, build-short
 src/video/           Remotion compositions (React) — bundled by Remotion, own tsconfig
-scripts/             helper scripts (secret scan, Windows TTS)
+src/youtube/         OAuth (loopback + PKCE), encrypted token store, API wrapper, approval-gated publish workflow
+src/publisher-mcp/   the `creator-publisher` MCP server (stdio), registered in .mcp.json
+scripts/             helper scripts (secret scan, Windows TTS, DPAPI token encryption)
 content/projects/    one folder per video (renders/audio are git-ignored)
 .claude/skills/      project skills (status of each is in its SKILL.md)
 .claude/agents/      project subagents

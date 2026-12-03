@@ -47,3 +47,17 @@
 | D-028 | On-screen font: Inter via `@fontsource/inter` (SIL OFL 1.1), bundled locally | Clear commercial-use licence; no network at render time | Accepted |
 | D-029 | Remotion 4.0.548 pinned; npm `overrides` forces `ws` 8.23.1 (fixes GHSA-37g9-w4hg-h9qr in Remotion's pinned 8.21.0). Remotion downloads Chrome Headless Shell into `node_modules` on first render | `npm audit` clean; same-major patch | Accepted |
 | D-030 | Scene length follows the real narration (150 ms lead-in + speech + 450 ms tail); storyboard `durationSec` is only the estimate for silent scenes | Keeps captions, visuals and audio in sync | Accepted |
+
+## Phase 3 decisions (2026-12-03)
+
+| ID | Decision | Reason | Status |
+|---|---|---|---|
+| D-031 | Phase 3 uploads are `unlisted` or `private` only. `public` privacy and `publishAt` scheduling are refused in code (`buildVideoRequest`), not just in docs. `notifySubscribers=false` | CLAUDE.md approval rules; public release needs a later phase and separate approval | Accepted |
+| D-032 | Every upload needs an approval code: a hash of channel id, video/caption/thumbnail sha256, and the full request body (title, description, tags, category, language, privacy, made-for-kids, synthetic disclosure). Any change → new code → new preview and approval | Owner approves the exact action, account, asset and metadata | Accepted |
+| D-033 | Duplicate guard: `content/projects/<id>/publish/youtube.json` is written immediately after `videos.insert` and committed. A package with this file cannot be uploaded again | Retries or other sessions can't double-upload | Accepted |
+| D-034 | OAuth: Google "Desktop app" client, loopback redirect on 127.0.0.1 (random port), PKCE S256 + `state`, `access_type=offline`. Scopes `youtube.upload` + `youtube.force-ssl` (captions.insert requires force-ssl) | Google's recommended flow for installed apps; no secret in the URL; minimal scopes for the feature set | Accepted |
+| D-035 | Tokens stored outside the repo at `%LOCALAPPDATA%\creator-publisher\youtube-oauth.bin`, encrypted with Windows DPAPI (CurrentUser + app entropy) via `scripts/dpapi.ps1`; secret passed on stdin, never on a command line. Refreshed tokens are re-saved | OS credential protection without a native npm module; only this Windows user can decrypt | Accepted |
+| D-036 | Dependencies: `@googleapis/youtube` 40.1.0 (official per-API client), `google-auth-library` 11.3.4, `@modelcontextprotocol/sdk` 1.32.2. `npm audit`: 0 vulnerabilities | Official clients; per-API package is much smaller than `googleapis` | Accepted |
+| D-037 | `creator-publisher` MCP (stdio) exposes 7 tools: auth_status, list_channels, prepare_upload, upload_video, upload_captions, set_thumbnail, get_video_status. No login, delete, public-publish or channel-settings tools. Sign-in only via the owner's terminal. `.mcp.json` committed (no secrets) | Small typed tool set per CLAUDE.md | Accepted |
+| D-038 | Captions: package SRT uploaded as a separate track after the video. A caption failure keeps the video recorded and is retried with `youtube-captions`. Custom thumbnails only for long-form (the API cannot set Shorts thumbnails) | Partial failures must not cause re-uploads | Accepted |
+| D-039 | Unaudited API projects (created after 2020-07-28) get uploads locked to private. The tools report requested vs. actual privacy; the owner may apply for the audit (docs/YOUTUBE_SETUP.md). No workaround is automated | Honest reporting; policy compliance | Accepted |

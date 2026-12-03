@@ -5,12 +5,32 @@ description: Upload a fully reviewed content package to YouTube through the crea
 
 # Publish to YouTube
 
-Status: **NOT BUILT YET — Phase 3.** There is no uploader yet. Never upload through a browser instead.
+Status: **built in Phase 3** (unlisted/private uploads only; public and scheduled release are disabled in code, D-031).
+Owner setup: `docs/YOUTUBE_SETUP.md`. Never upload through a browser instead.
 
-Rules that must hold when it is built:
-1. `npm run creator -- validate <content-id> --stage publish` must pass.
-2. Show the exact preview: channel, file, size, duration, aspect ratio, title, description, tags, caption file and language, thumbnail, privacy, scheduled time, made-for-kids and synthetic-media flags.
-3. Wait for the owner's explicit yes to that exact package.
-4. The first upload is `unlisted`. Public release or scheduling needs a separate explicit approval.
-5. Verify the result through the API (video id, privacy, caption track) before saying it is uploaded.
-6. Unaudited YouTube API projects may force uploads to private — check the current policy in Phase 3.
+## Before anything
+
+1. `npm run creator -- doctor` must show the OAuth client as configured (masked). If not, point the owner to `docs/YOUTUBE_SETUP.md` steps 1–5. **Never ask for the client secret or tokens in chat.**
+2. Sign-in is done by the owner in a terminal: `npm run creator -- youtube-login`. Do not run it for them unless they ask; it opens their browser.
+3. `npm run creator -- validate <content-id> --stage publish` must pass. If it fails, list the errors and stop. Human-review fields in `rights-manifest.json` are filled by the owner, not by Claude.
+
+## Upload flow
+
+1. **Preview** — MCP `youtube_prepare_upload` (or `npm run creator -- youtube-preview <id>`). It uploads nothing.
+2. **Show the whole preview** to the owner verbatim: channel name and ID, video file and size, captions file and language, thumbnail, title, description, tags, category, privacy, made-for-kids, synthetic-content disclosure, the notes (private lock, quota) and the approval code.
+3. **Wait for explicit approval of that exact upload** in this conversation (e.g. "yes, upload pilot-short-01 unlisted with code ABCD-…"). A general "go ahead" from earlier does not count.
+4. **Upload** — MCP `youtube_upload_video` with the content id and approval code (or `youtube-upload <id> --approve <code>`). If the code does not match, something changed: show a new preview and ask again.
+5. **Report only what the API confirmed**: URL, actual privacy (may be `private` because of the unaudited-project lock), upload/processing status, caption tracks, warnings.
+6. Commit `content/projects/<id>/publish/youtube.json` so other sessions know it was uploaded.
+
+## Follow-up tools
+
+- `youtube_get_video_status` / `youtube-status <id>` — read-only check.
+- `youtube_upload_captions` / `youtube-captions <id>` — only if the caption upload failed (needs owner confirmation).
+- `youtube_set_thumbnail` / `youtube-thumbnail <id>` — long-form only; the API cannot set Shorts thumbnails.
+
+## Never
+
+- Public release, scheduling, deleting videos or changing channel settings (not implemented; needs a new phase and separate approval).
+- Retrying an upload by deleting `publish/youtube.json`.
+- Changing privacy in YouTube Studio on the owner's behalf.
