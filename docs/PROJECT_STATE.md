@@ -72,7 +72,8 @@ Pipeline (`npm run creator -- build-short <id>`): Windows voice per scene (Zira,
 6. **Shorts thumbnails** cannot be reliably set through the API; `render/poster.png` is for review only.
 7. **Renders are git-ignored.** Another account must re-run `build-short` (deterministic: same voice and script give the same timings).
 8. **Visuals are simple** (kinetic text on a gradient). Storyboard `visual` text is descriptive only. Richer scene templates are future work.
-9. **Line endings:** `.gitattributes` uses `text=auto`, so files are CRLF on Windows checkouts. Exact-text scripted edits must allow for `\r\n`.
+9. **Fresh-clone render not yet verified (2026-12-03).** A fresh clone from GitHub installed, built, passed all tests and reproduced byte-identical `captions.srt`, but its render failed twice: the one-time Chrome Headless Shell download from `remotion.media` hit DNS failures (`ENOTFOUND`) after long stalls, likely while the laptop slept. The download error surfaces as an uncaught crash, so the 15-minute timeout added in `src/pipeline/render.ts` does not cover every case. The original working copy renders fine (browser already downloaded). Retry the clone test on a stable connection with sleep disabled.
+10. **Line endings:** `.gitattributes` uses `text=auto`, so files are CRLF on Windows checkouts. Exact-text scripted edits must allow for `\r\n`.
 
 ## Completed and tested
 
