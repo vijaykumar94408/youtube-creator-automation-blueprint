@@ -87,7 +87,13 @@ export function createYouTubeApi(auth: OAuth2Client): YouTubeApi {
     },
 
     async getVideo(videoId) {
-      const res = await yt.videos.list({ part: ['snippet', 'status', 'processingDetails'], id: [videoId] });
+      // processingDetails is owner-only; if YouTube refuses it, read the public parts instead of failing.
+      const res = await yt.videos
+        .list({ part: ['snippet', 'status', 'processingDetails'], id: [videoId] })
+        .catch((err: { status?: number }) => {
+          if (err?.status === 403) return yt.videos.list({ part: ['snippet', 'status'], id: [videoId] });
+          throw err;
+        });
       const v = res.data.items?.[0];
       if (!v) return null;
       const status = v.status as (typeof v.status & { containsSyntheticMedia?: boolean }) | undefined;
