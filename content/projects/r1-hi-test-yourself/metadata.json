@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r1-hi-test-yourself",
+  "format": "short",
+  "sample": false,
+  "youtube": {
+    "title": "पढ़ा हुआ भूल जाते हो? ये ट्रिक आज़माओ 🧠 #shorts",
+    "description": "सिर्फ़ बार-बार पढ़ने के बजाय, किताब बंद करके खुद का टेस्ट लो: जो याद है वो लिखो या बोलो, फिर किताब खोलकर देखो क्या छूट गया।\n\n2006 की एक रिसर्च (Roediger और Karpicke) में, जिन छात्रों ने पढ़ने के बाद याद करके लिखा, उन्हें 2 दिन और 1 हफ़्ते बाद, सिर्फ़ दोबारा पढ़ने वालों से ज़्यादा याद रहा।\n\nInstead of only re-reading, test yourself (retrieval practice).\n\nSources:\n- Roediger & Karpicke (2006), \"Test-Enhanced Learning\", Psychological Science 17(3):249-255. https://pubmed.ncbi.nlm.nih.gov/16507066/\n\nNarration uses a synthetic (text-to-speech) voice.\n\nMusic: \"The Swan\" by The Soundlings (YouTube Audio Library).",
+    "tags": [
+      "study tips",
+      "study tips hindi",
+      "padhai kaise kare",
+      "yaad kaise kare",
+      "retrieval practice"
+    ],
+    "categoryId": "27",
+    "defaultLanguage": "hi",
+    "privacyStatus": "unlisted",
+    "madeForKids": false,
+    "containsSyntheticMedia": true,
+    "targetChannelId": "UCILCkgkKE0UvOCqHz_P2UMA"
+  },
+  "captions": {
+    "file": "captions.srt",
+    "language": "hi",
+    "name": "",
+    "burnedIn": true
+  }
+}

@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { buildNarrationTrack, buildSoundBed, checkLoudness, measureFileLoudness, muxFinal } from '../audio/mix.js';
+import { buildMusicBed, findTrack, musicProblems } from '../audio/music.js';
 import { defaultVoiceFor, narrate } from '../audio/narrator.js';
 import { checkCues, formatSrt, parseSrt } from '../captions/captions.js';
 import { loadPackage } from '../core/contentPackage.js';
@@ -76,8 +77,14 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
   const narrationWav = path.join(pkg.dir, 'narration.wav');
   await buildNarrationTrack(placements, timeline.durationMs, narrationWav);
   const bedWav = path.join(audioDir, 'bed.wav');
-  await buildSoundBed(timeline.durationMs, bedWav);
-  step('Audio: narration track and generated sound bed ready');
+  const music = pkg.storyboard.music ? { ...findTrack(pkg.storyboard.music.trackId), startSec: pkg.storyboard.music.startSec } : undefined;
+  if (music) {
+    await buildMusicBed(music.file, music.startSec, timeline.durationMs, bedWav);
+    step(`Audio: narration track and music bed ready ("${music.track.title}" by ${music.track.artist})`);
+  } else {
+    await buildSoundBed(timeline.durationMs, bedWav);
+    step('Audio: narration track and generated sound bed ready');
+  }
 
   // 4. Frames.
   await prepareBrowser(step);
@@ -88,7 +95,7 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
 
   // 5. Mux.
   const output = path.join(renderDir, o.preview ? 'preview-540p.mp4' : 'short.mp4');
-  await muxFinal(silent, narrationWav, bedWav, output);
+  await muxFinal(silent, narrationWav, bedWav, output, music ? 1 : undefined);
   rmSync(silent, { force: true });
   step(`Muxed: ${output}`);
 
@@ -107,6 +114,10 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
     ...(voice.credit && !pkg.metadata.youtube.description.includes(voice.credit)
       ? [`metadata.json: youtube.description must include the voice credit: "${voice.credit}"`]
       : []),
+    ...(music ? musicProblems(music.track, pkg.metadata.youtube.description) : []),
+    ...(music && !pkg.rights.assets.some((a) => a.id === music.track.id)
+      ? [`rights-manifest.json: add the music track "${music.track.id}" as an asset`]
+      : []),
   ];
   const report = {
     contentId: o.contentId,
@@ -117,6 +128,7 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
     voiceLanguage: voice.language,
     voiceLicence: voice.licence,
     voiceCredit: voice.credit,
+    music: music ? { id: music.track.id, title: music.track.title, artist: music.track.artist, licence: music.track.licence } : null,
     timingScale: clips.map((c) => Number(c.scale.toFixed(4))),
     probe: result,
     expected,

@@ -27,6 +27,17 @@ export const storyboardSchema = z
     fps: z.union([z.literal(24), z.literal(25), z.literal(30), z.literal(60)]).default(30),
     targetDurationSec: z.number().positive(),
     scenes: z.array(sceneSchema).min(1),
+    /**
+     * Optional background music from assets/music/tracks.json (D-057). The same id must also be an asset in
+     * rights-manifest.json. Without it, the build uses the generated sine-tone bed.
+     */
+    music: z
+      .object({
+        trackId: z.string().min(1),
+        /** Seconds into the track to start (to skip a quiet intro). */
+        startSec: z.number().min(0).default(0),
+      })
+      .optional(),
   })
   .superRefine((s, ctx) => {
     if (s.aspectRatio !== ASPECT_RATIO[s.format]) {

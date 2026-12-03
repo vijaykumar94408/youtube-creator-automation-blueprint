@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r1-te-two-minute-rule",
+  "script": {
+    "origin": "original",
+    "author": "Project owner (written with Claude Code)"
+  },
+  "narration": {
+    "method": "piper-tts",
+    "voiceName": "Piper te_IN-padmavathi-medium (CC BY 4.0)",
+    "notes": "Telugu voice approved by the owner (delegated, 2026-12-03, D-050); the credit is in the description.",
+    "permissionConfirmed": true
+  },
+  "assets": [
+    {
+      "id": "bg-gradient",
+      "type": "image",
+      "description": "Animated colour gradient background drawn by Remotion code (src/video/components.tsx)",
+      "origin": "generated-by-code",
+      "creator": "This project",
+      "licence": "Original work created in this project",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "aiGenerated": false
+    },
+    {
+      "id": "font-inter",
+      "type": "font",
+      "description": "Inter typeface via @fontsource/inter 5.3.0",
+      "origin": "licensed",
+      "creator": "Rasmus Andersson",
+      "licence": "SIL Open Font License 1.1",
+      "licenceUrl": "https://openfontlicense.org/",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "aiGenerated": false
+    },
+    {
+      "id": "font-noto-telugu",
+      "type": "font",
+      "description": "Noto Sans Telugu via @fontsource/noto-sans-telugu 5.3.0",
+      "origin": "licensed",
+      "creator": "Google / Noto project",
+      "licence": "SIL Open Font License 1.1",
+      "licenceUrl": "https://openfontlicense.org/",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "aiGenerated": false
+    },
+    {
+      "id": "down-east-ives",
+      "type": "music",
+      "description": "\"Down East Ives\" by half.cool, background music (assets/music/tracks.json)",
+      "origin": "licensed",
+      "creator": "half.cool",
+      "licence": "YouTube Audio Library - Attribution not required",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "aiGenerated": false
+    }
+  ],
+  "disclosure": {
+    "containsSyntheticMedia": true,
+    "rationale": "Narration is a synthetic text-to-speech voice, also stated in the description."
+  },
+  "review": {
+    "reviewer": null,
+    "reviewedOn": null,
+    "factualClaimsChecked": false,
+    "rightsChecked": false,
+    "captionsChecked": false,
+    "disclosureChecked": false,
+    "childSafetyChecked": false,
+    "finalRenderChecked": false
+  }
+}

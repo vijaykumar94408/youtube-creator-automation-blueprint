@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r1-en-octopus-hearts",
+  "format": "short",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "targetDurationSec": 26,
+  "music": {
+    "trackId": "humoresque",
+    "startSec": 0
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "durationSec": 3,
+      "narration": "This animal has three hearts, and blue blood.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "3 hearts. Blue blood.",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ]
+    },
+    {
+      "id": "reveal",
+      "durationSec": 2,
+      "narration": "Meet the octopus.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "Meet the octopus",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ]
+    },
+    {
+      "id": "gill-hearts",
+      "durationSec": 6,
+      "narration": "Two small hearts pump blood through its gills, where it picks up oxygen.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "2 hearts: gills",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ]
+    },
+    {
+      "id": "body-heart",
+      "durationSec": 5,
+      "narration": "The third heart pushes that blood around the rest of its body.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "1 heart: body",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ]
+    },
+    {
+      "id": "blue-blood",
+      "durationSec": 7,
+      "narration": "And the blood is blue, because it carries oxygen with copper, not iron like ours.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "Copper = blue blood",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ]
+    },
+    {
+      "id": "close",
+      "durationSec": 3,
+      "narration": "Follow for one surprising fact every day.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "Did you know?",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ]
+    }
+  ]
+}

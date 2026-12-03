@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r1-te-two-minute-rule",
+  "format": "short",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "targetDurationSec": 25,
+  "music": {
+    "trackId": "down-east-ives",
+    "startSec": 0
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "durationSec": 3,
+      "narration": "చిన్న పనులు వాయిదా వేస్తున్నారా?",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "చిన్న పనులు వాయిదా?",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-telugu"
+      ]
+    },
+    {
+      "id": "rule",
+      "durationSec": 3,
+      "narration": "అయితే రెండు నిమిషాల నియమం ప్రయత్నించండి.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "2 నిమిషాల నియమం",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-telugu"
+      ]
+    },
+    {
+      "id": "what",
+      "durationSec": 6,
+      "narration": "ఒక పని రెండు నిమిషాల కంటే తక్కువ సమయం పడితే, దాన్ని వెంటనే చేసేయండి.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "2 నిమిషాల లోపు? వెంటనే!",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-telugu"
+      ]
+    },
+    {
+      "id": "example",
+      "durationSec": 5,
+      "narration": "ఉదాహరణకు, ఒక మెసేజ్ కి జవాబు ఇవ్వడం, లేదా ఒక గిన్నె కడగడం.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "మెసేజ్ జవాబు, గిన్నె కడగడం",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-telugu"
+      ]
+    },
+    {
+      "id": "source",
+      "durationSec": 5,
+      "narration": "ఈ ఆలోచన డేవిడ్ అలెన్ రాసిన గెట్టింగ్ థింగ్స్ డన్ పుస్తకం నుండి వచ్చింది.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "Getting Things Done",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-telugu"
+      ]
+    },
+    {
+      "id": "close",
+      "durationSec": 3,
+      "narration": "ఈ రోజే ప్రయత్నించండి.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "ఈ రోజే ప్రయత్నించండి!",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-telugu"
+      ]
+    }
+  ]
+}

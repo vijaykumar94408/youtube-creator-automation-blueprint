@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r1-hi-test-yourself",
+  "format": "short",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "targetDurationSec": 28,
+  "music": {
+    "trackId": "the-swan",
+    "startSec": 0
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "durationSec": 3,
+      "narration": "पढ़ा हुआ भूल जाते हो? ये गलती मत करो।",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "पढ़ा हुआ भूल जाते हो?",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-devanagari"
+      ]
+    },
+    {
+      "id": "mistake",
+      "durationSec": 4,
+      "narration": "ज़्यादातर लोग एक ही चैप्टर बार-बार पढ़ते रहते हैं।",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "सिर्फ़ दोबारा पढ़ना",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-devanagari"
+      ]
+    },
+    {
+      "id": "research",
+      "durationSec": 8,
+      "narration": "दो हज़ार छह की एक रिसर्च में, जिन छात्रों ने पढ़ने के बाद खुद का टेस्ट लिया, उन्हें एक हफ़्ते बाद ज़्यादा याद रहा।",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "खुद का टेस्ट लो",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-devanagari"
+      ]
+    },
+    {
+      "id": "how",
+      "durationSec": 6,
+      "narration": "तरीका आसान है। किताब बंद करो, और जो याद है, वो लिखो या बोलो।",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "किताब बंद करो, लिखो",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-devanagari"
+      ]
+    },
+    {
+      "id": "check",
+      "durationSec": 4,
+      "narration": "फिर किताब खोलकर देखो, क्या छूट गया।",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "जो छूटा, वो देखो",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-devanagari"
+      ]
+    },
+    {
+      "id": "close",
+      "durationSec": 3,
+      "narration": "आज रात ही ट्राई करो।",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "आज ही ट्राई करो!",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-devanagari"
+      ]
+    }
+  ]
+}

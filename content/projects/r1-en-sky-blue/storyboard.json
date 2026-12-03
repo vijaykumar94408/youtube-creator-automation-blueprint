@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r1-en-sky-blue",
+  "format": "short",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "targetDurationSec": 29,
+  "music": {
+    "trackId": "snowfall",
+    "startSec": 0
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "durationSec": 3,
+      "narration": "Why is the sky blue, and not purple?",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "Why is the sky BLUE?",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ]
+    },
+    {
+      "id": "white-light",
+      "durationSec": 4,
+      "narration": "Sunlight looks white, but it is a mix of every colour.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "White light = all colours",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ]
+    },
+    {
+      "id": "scatter",
+      "durationSec": 7,
+      "narration": "When it hits tiny gas molecules in the air, short blue waves bounce all over the sky, far more than red.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "Blue scatters the most",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ]
+    },
+    {
+      "id": "violet",
+      "durationSec": 6,
+      "narration": "Violet scatters even more, but our eyes are more sensitive to blue. So we see a blue sky.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "Why not violet? Our eyes",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ]
+    },
+    {
+      "id": "sunset",
+      "durationSec": 6,
+      "narration": "At sunset, light travels through much more air. The blue scatters away, and reds and oranges reach you.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "Sunset = more air",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ]
+    },
+    {
+      "id": "close",
+      "durationSec": 3,
+      "narration": "Now you know. Follow for one useful thing every day.",
+      "visual": "Kinetic title text on the animated gradient background",
+      "onScreenText": "Now you know!",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ]
+    }
+  ]
+}

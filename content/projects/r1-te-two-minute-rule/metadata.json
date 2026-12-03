@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r1-te-two-minute-rule",
+  "format": "short",
+  "sample": false,
+  "youtube": {
+    "title": "చిన్న పనులు వాయిదా వేస్తున్నారా? 2 నిమిషాల నియమం ⏱️ #shorts",
+    "description": "రెండు నిమిషాల నియమం: ఒక పని రెండు నిమిషాల కంటే తక్కువ సమయం పడితే, దాన్ని వెంటనే చేసేయండి. ఈ ఆలోచన డేవిడ్ అలెన్ (David Allen) పుస్తకం \"Getting Things Done\" నుండి వచ్చింది.\n\nThe two-minute rule: if a task takes less than two minutes, do it now.\n\nSources:\n- Todoist, \"The Two-Minute Rule\" https://www.todoist.com/inspiration/two-minute-rule ; World Economic Forum, \"The email rule that will make you more productive at work\" https://www.weforum.org/stories/2015/04/the-email-rule-that-will-make-you-more-productive-at-work\n\nNarration uses a synthetic (text-to-speech) voice.\nTelugu voice: Piper TTS, trained on AI4Bharat IndicVoices-R (CC BY 4.0).\n\nMusic: \"Down East Ives\" by half.cool (YouTube Audio Library).",
+    "tags": [
+      "telugu tips",
+      "productivity telugu",
+      "two minute rule",
+      "life skills",
+      "procrastination"
+    ],
+    "categoryId": "27",
+    "defaultLanguage": "te",
+    "privacyStatus": "unlisted",
+    "madeForKids": false,
+    "containsSyntheticMedia": true,
+    "targetChannelId": "UCILCkgkKE0UvOCqHz_P2UMA"
+  },
+  "captions": {
+    "file": "captions.srt",
+    "language": "te",
+    "name": "",
+    "burnedIn": true
+  }
+}
