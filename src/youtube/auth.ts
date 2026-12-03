@@ -13,10 +13,12 @@ import { loadTokens, saveTokens, type StoredTokens } from './tokenStore.js';
 /**
  * youtube.upload  -> videos.insert, thumbnails.set
  * youtube.force-ssl -> captions.insert (required), channels/videos/captions list
+ * yt-analytics.readonly -> YouTube Analytics reports (read-only; views, watch time; D-056)
  */
 export const YOUTUBE_SCOPES = [
   'https://www.googleapis.com/auth/youtube.upload',
   'https://www.googleapis.com/auth/youtube.force-ssl',
+  'https://www.googleapis.com/auth/yt-analytics.readonly',
 ];
 
 export const SETUP_DOC = 'docs/YOUTUBE_SETUP.md';
