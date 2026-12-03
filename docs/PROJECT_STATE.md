@@ -1,7 +1,7 @@
 # Project state / cross-account handoff
 
-**Last updated:** 2026-12-02
-**Current phase:** Phase 0 — inspection report delivered; **waiting for owner approval** before any install or Phase 1 work.
+**Last updated:** 2026-12-03
+**Current phase:** Phase 0 — **complete** (owner approved D-011 to D-016 on 2026-12-03). Phase 1 not started; it needs owner approval.
 
 ## Current status
 
@@ -9,8 +9,8 @@
 |---|---|
 | Niche | Undecided (D-001). Use a neutral test subject only. |
 | Machine inspection | Done 2026-12-02 (see below). |
-| Dependencies installed by this project | None. Nothing has been installed. |
-| Git repository | **Not initialised.** Folder is a plain directory. |
+| Dependencies installed by this project | FFmpeg 9.0.2 Essentials and Node.js 26.14.0 LTS (via winget, 2026-12-03). No npm packages yet. |
+| Git repository | Local repo initialised on branch `main` (2026-12-03). **No GitHub remote yet**: `gh` is not logged in. |
 | YouTube OAuth / Google Cloud project | Not configured. No credentials entered. |
 | Instagram / Meta app | Not configured (Phase 5, optional). |
 | Creator engine (TypeScript CLI) | Not built. |
@@ -34,12 +34,13 @@ Inspected read-only with PowerShell. No software installed, no services register
 | Execution policy | Bypass | Scripts can run. |
 | Long paths | Enabled | Good for `node_modules`. |
 | Git | 2.56.0 | Installed. Global user name configured. |
-| GitHub CLI | gh 2.104.0 | Installed. Login state not checked. |
-| Node.js | **v20.20.0** | Installed. Node 20 is past end-of-life; upgrade to the current LTS (winget lists 26.14.0) before Phase 1. |
+| GitHub CLI | gh 2.104.0 | Installed. **Not logged in** (checked 2026-12-03). |
+| Node.js | v20.20.0 at inspection → **v26.14.0 LTS** after upgrade (2026-12-03) | Upgraded per D-011. Single `node.exe` on PATH: `C:Program Files
+odejs`. |
 | npm | 11.10.1 | Installed. |
 | TypeScript (global) | not installed | Not needed globally; will be a project dev dependency. |
 | pnpm / yarn / bun | not installed | Not needed; use npm. |
-| **FFmpeg / ffprobe** | **not installed** | **Required.** Available via winget as `Gyan.FFmpeg` (9.1) or `Gyan.FFmpeg.Essentials`. |
+| FFmpeg / ffprobe | not installed at inspection → **9.0.2 Essentials** installed 2026-12-03 | Installed per D-012 under `%LOCALAPPDATA%MicrosoftWinGetPackagesGyan.FFmpeg.Essentials_*`. winget adds `ffmpeg`/`ffprobe` aliases. Open a **new** terminal (or restart VS Code) to see the updated PATH. |
 | Python | **not installed** | `python.exe` on PATH is only the Microsoft Store alias stub. Not needed if we use Node-only tools. |
 | Chrome / Edge | Both installed | Remotion downloads its own Chrome Headless Shell into `node_modules`. |
 | Java | Temurin 17 | Not needed by this project. |
@@ -51,7 +52,7 @@ Inspected read-only with PowerShell. No software installed, no services register
 | Local TTS voices | SAPI: David, Zira (en-US). OneCore: David, Mark, Zira (en-US), Heera, Ravi (en-IN) | Zero-install narration fallback. Robotic quality; usage rights must be confirmed. |
 | ImageMagick, Piper, whisper | not installed | Optional; see proposed toolchain. |
 
-## Proposed zero-subscription toolchain (NOT installed; needs owner approval)
+## Zero-subscription toolchain (approved 2026-12-03; npm packages are installed in Phase 1)
 
 | Need | Proposed free option | Install route | Cost / licence note |
 |---|---|---|---|
@@ -71,9 +72,9 @@ Inspected read-only with PowerShell. No software installed, no services register
 ## Known problems and risks found in Phase 0
 
 1. **Low RAM (7.8 GB).** Remotion renders through headless Chrome. Plan: render with concurrency 1–2, close Chrome/VS Code during renders, render previews at 540p, and expect long-form 1080p renders to be slow.
-2. **FFmpeg/ffprobe missing.** This blocks Phase 2.
-3. **Node 20 is end-of-life.** Upgrade to the current LTS before creating `package.json`.
-4. **The project is not a Git repo.** Cross-account portability expects a private Git repository. Needs owner approval (`git init` plus a private GitHub repository via `gh`).
+2. ~~FFmpeg/ffprobe missing.~~ Resolved 2026-12-03.
+3. ~~Node 20 end-of-life.~~ Resolved 2026-12-03 (Node 26.14.0 LTS).
+4. **No GitHub remote yet.** Local Git repo exists. Creating the private GitHub repository needs the owner to run `gh auth login` in their own terminal first.
 5. **YouTube API audit restriction (must verify in Phase 3).** Google's YouTube API Services policy says videos uploaded by unaudited API projects created after 28 July 2020 are locked to **private**. If that still applies, the planned "unlisted" pilot upload would become private until the project passes a compliance audit. Phase 3 must check the current policy and plan the audit request.
 6. **OAuth "Testing" mode.** An OAuth consent screen left in Testing status issues refresh tokens that expire after about 7 days. Expect to re-authorise, or move the app to production. Verify in Phase 3.
 7. **Quota figures need re-verification.** `docs/RESEARCH_AND_LIMITATIONS.md` describes a separate 100/day `videos.insert` bucket. Re-check the live quota page in Phase 3.
@@ -85,22 +86,25 @@ Inspected read-only with PowerShell. No software installed, no services register
 ## Completed and tested
 
 - Architecture blueprint documented (`ARCHITECTURE.md`, `BUILD_ROADMAP.md`, `docs/*`).
-- Phase 0 read-only inspection completed (this file).
+- Phase 0 read-only inspection completed (2026-12-02).
+- Phase 0 decisions D-011 to D-016 approved by the owner (2026-12-03).
+- Local Git repo initialised on `main`; `.gitattributes` added (line endings, media as binary). Verified `.env.local`, `content/**/render/` and `.claude/settings.local.json` are ignored.
+- FFmpeg 9.0.2 Essentials installed and verified: `ffmpeg -version` and `ffprobe -version` OK.
+- Node.js 26.14.0 LTS installed and verified; npm 11.10.1.
+- Smoke test passed: FFmpeg rendered a 2 s 1080×1920 H.264/AAC 30 fps test clip (outside the repo); ffprobe reported h264 1080×1920 30/1, aac, duration 2.000000; Node spawned ffprobe successfully.
 
-## Files changed this session
+## Files changed
 
-- `docs/PROJECT_STATE.md`: rewritten with the Phase 0 report. The earlier placeholder's status and notes are preserved above.
-- `docs/DECISIONS.md`: added proposed decisions D-011 to D-016 (status **Proposed**, not accepted).
+- 2026-12-02: `docs/PROJECT_STATE.md` (Phase 0 report), `docs/DECISIONS.md` (D-011 to D-016 proposed).
+- 2026-12-03: `.gitattributes` (new), `docs/DECISIONS.md` (D-011 to D-016 accepted), `docs/PROJECT_STATE.md` (this update).
 
-## Next step (needs owner approval)
+## Next step
 
-The owner reviews this report and approves or edits the proposed decisions D-011 to D-016. After approval:
+**Owner action (optional, for cross-account handoff):** in your own PowerShell window run `gh auth login`, sign in in the browser, then tell Claude to create the private GitHub repository and push.
 
-1. Initialise Git and (optionally) create a private GitHub repository.
-2. Install FFmpeg (winget) and upgrade Node to the current LTS.
-3. Verify with `ffmpeg -version`, `ffprobe -version`, `node --version`.
+**Then Phase 1 (needs owner approval to start):** create the TypeScript workspace and CLI shell, content schema with validation, logger, project skills/subagents.
 
-**Phase 0 acceptance test:** the machine-readiness report and exact dependency list exist (above), and no credentials were entered. Status: **met, pending owner sign-off.**
+**Phase 1 acceptance test:** `npm install` and `npm run build` are clean, `creator --help` works, a sample content package passes schema validation, and no secrets are in Git.
 
 ## Notes
 

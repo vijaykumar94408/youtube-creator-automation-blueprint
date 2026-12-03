@@ -13,13 +13,13 @@
 | D-009 | Postiz/n8n evaluated only after the YouTube MVP | Avoid extra server complexity before the core workflow works | Accepted |
 | D-010 | Human approval before public publishing | Protects channel from errors, copyright and accidental posts | Accepted |
 
-## Proposed in Phase 0 (2026-12-02) — awaiting owner approval
+## Phase 0 decisions (proposed 2026-12-02, approved by owner 2026-12-03)
 
 | ID | Proposal | Reason | Status |
 |---|---|---|---|
-| D-011 | Upgrade Node.js 20 → current LTS via winget before Phase 1 | Node 20 is end-of-life; Remotion and the MCP SDK track current LTS | Proposed |
-| D-012 | Install FFmpeg via `winget install Gyan.FFmpeg.Essentials` | Required for encode/probe; free; no Python/WSL needed | Proposed |
-| D-013 | Keep the toolchain Node-only (no Python): whisper.cpp via `@remotion/install-whisper-cpp`, thumbnails via Remotion `renderStill` | Fewer installs; Python is absent on this machine | Proposed |
-| D-014 | Narration order: owner recording → Windows built-in voices → Piper (per-voice licence approval) | Zero cost; avoid non-commercial voice licences | Proposed |
-| D-015 | Render profile for 8 GB RAM: concurrency 1–2, 540p previews, final 1080p | Machine has 7.8 GB RAM and an integrated GPU | Proposed |
-| D-016 | `git init` + private GitHub repo (via `gh`) as the portability mechanism | Cross-account handoff requires a shared repo; folder is not a repo yet | Proposed |
+| D-011 | Upgrade Node.js 20 → current LTS via winget before Phase 1 | Node 20 is end-of-life; Remotion and the MCP SDK track current LTS | Accepted |
+| D-012 | Install FFmpeg via `winget install Gyan.FFmpeg.Essentials` | Required for encode/probe; free; no Python/WSL needed | Accepted |
+| D-013 | Keep the toolchain Node-only (no Python): whisper.cpp via `@remotion/install-whisper-cpp`, thumbnails via Remotion `renderStill` | Fewer installs; Python is absent on this machine | Accepted |
+| D-014 | Narration order: owner recording → Windows built-in voices → Piper (per-voice licence approval) | Zero cost; avoid non-commercial voice licences | Accepted |
+| D-015 | Render profile for 8 GB RAM: concurrency 1–2, 540p previews, final 1080p | Machine has 7.8 GB RAM and an integrated GPU | Accepted |
+| D-016 | `git init` + private GitHub repo (via `gh`) as the portability mechanism | Cross-account handoff requires a shared repo | Accepted — local repo done; GitHub repo pending owner `gh auth login` |
