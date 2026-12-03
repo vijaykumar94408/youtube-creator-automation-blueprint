@@ -142,9 +142,9 @@ Full details: [docs/ARCHITECTURE_UPGRADE_2026-12.md](docs/ARCHITECTURE_UPGRADE_2
 
 ### Updated pipeline
 ```
-trend-scout -> idea brief -> human insight (required) -> script-writer -> production
-  -> packaging-agent (3 variants) -> compliance-gate -> publisher-yt / publisher-ig
-  -> community-agent -> analytics-agent (48h, 7d, 28d) -> feedback into trend-scout
+trend-scout (planned) -> idea brief -> human insight (required) -> script-writer (planned) -> production
+  -> packaging-agent (3 variants) -> compliance-gate -> publisher-operator / publisher-ig
+  -> community-agent (planned) -> analytics-agent (48h, 7d, 28d) -> feedback into trend-scout (planned)
 ```
 
 ### Human-in-the-loop checkpoints (do not remove)
