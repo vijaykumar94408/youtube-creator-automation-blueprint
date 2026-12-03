@@ -13,14 +13,33 @@ const ENTRY = path.join(REPO_ROOT, 'src', 'video', 'index.ts');
 
 export type Progress = (message: string) => void;
 
-/** Download Chrome Headless Shell on first use (one-time, into node_modules). */
-export async function prepareBrowser(onProgress: Progress): Promise<void> {
-  await ensureBrowser({
-    onBrowserDownload: () => {
-      onProgress('Downloading Chrome Headless Shell for Remotion (one-time)...');
-      return { version: null, onProgress: () => undefined };
-    },
+/** Reject if `promise` takes longer than `ms`, with a readable message instead of hanging forever. */
+export function withTimeout<T>(promise: Promise<T>, ms: number, message: string): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(message)), ms);
   });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+export const BROWSER_DOWNLOAD_TIMEOUT_MS = 15 * 60 * 1000;
+
+/**
+ * Download Chrome Headless Shell on first use (one-time, about 100 MB into node_modules).
+ * Without a time limit a dropped connection made this hang for hours (seen 2026-12-03).
+ */
+export async function prepareBrowser(onProgress: Progress, timeoutMs = BROWSER_DOWNLOAD_TIMEOUT_MS): Promise<void> {
+  await withTimeout(
+    ensureBrowser({
+      onBrowserDownload: () => {
+        onProgress('Downloading Chrome Headless Shell for Remotion (one-time, ~100 MB)...');
+        return { version: null, onProgress: () => undefined };
+      },
+    }),
+    timeoutMs,
+    `Chrome Headless Shell download did not finish within ${Math.round(timeoutMs / 60000)} minutes. ` +
+      'Check the internet connection (it downloads from remotion.media) and run the command again.',
+  );
 }
 
 export async function bundleVideo(onProgress: Progress): Promise<string> {

@@ -4,6 +4,7 @@ import { calibrateWords } from '../audio/windowsTts.js';
 import { metadataSchema } from '../core/schemas/metadata.js';
 import { storyboardSchema } from '../core/schemas/storyboard.js';
 import { checkRender, parseProbe } from '../media/ffmpeg.js';
+import { withTimeout } from './render.js';
 import { buildTimeline, LEAD_IN_MS, TAIL_MS } from './timeline.js';
 
 describe('calibrateWords', () => {
@@ -63,6 +64,13 @@ describe('buildTimeline', () => {
     expect(timeline.cues[0]!.words[0]!.startMs).toBe(LEAD_IN_MS + 50);
     expect(timeline.cues[1]!.startMs).toBe(cStart + 30);
     expect(timeline.cues[1]!.endMs).toBeLessThanOrEqual(timeline.durationMs);
+  });
+});
+
+describe('withTimeout', () => {
+  it('passes through a fast result and rejects a slow one with the given message', async () => {
+    await expect(withTimeout(Promise.resolve(7), 1000, 'slow')).resolves.toBe(7);
+    await expect(withTimeout(new Promise(() => undefined), 20, 'download stalled')).rejects.toThrow('download stalled');
   });
 });
 
