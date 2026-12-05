@@ -1,0 +1,53 @@
+"""Indic Parler-TTS runner (D-066): natural Hindi / Telugu narration on the CPU.
+
+Usage: python indic_parler_runner.py <request.json> <out-dir>
+request.json = {"description": "...", "items": [{"id": "...", "text": "..."}]}
+Writes <out-dir>/<id>.wav for every item. Loads the model from tools/indic-tts/model (downloaded once by
+scripts/setup-indic-tts.ps1), so no network or token is needed here. Licence: model Apache-2.0 (AI4Bharat).
+"""
+import json
+import os
+import sys
+import time
+
+import soundfile as sf
+import torch
+from parler_tts import ParlerTTSForConditionalGeneration
+from transformers import AutoTokenizer
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.join(HERE, "..", "tools", "indic-tts")
+MODEL = os.path.join(BASE, "model")
+DESC_TOKENIZER = os.path.join(BASE, "desc-tokenizer")
+
+
+def main() -> None:
+    request_file, out_dir = sys.argv[1], sys.argv[2]
+    with open(request_file, encoding="utf-8") as f:
+        req = json.load(f)
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    torch.set_num_threads(max(1, os.cpu_count() or 4))
+    t0 = time.time()
+    model = ParlerTTSForConditionalGeneration.from_pretrained(MODEL).eval()
+    tok = AutoTokenizer.from_pretrained(MODEL)
+    desc_tok = AutoTokenizer.from_pretrained(DESC_TOKENIZER)
+    print(f"model loaded in {time.time() - t0:.0f}s", file=sys.stderr, flush=True)
+    desc = desc_tok(req["description"], return_tensors="pt")
+    for item in req["items"]:
+        t1 = time.time()
+        prompt = tok(item["text"], return_tensors="pt")
+        torch.manual_seed(int(req.get("seed", 7)))  # same text -> same voice take
+        with torch.inference_mode():
+            audio = model.generate(
+                input_ids=desc.input_ids,
+                attention_mask=desc.attention_mask,
+                prompt_input_ids=prompt.input_ids,
+                prompt_attention_mask=prompt.attention_mask,
+            )
+        wav = audio.cpu().numpy().squeeze()
+        sf.write(os.path.join(out_dir, f"{item['id']}.wav"), wav, model.config.sampling_rate)
+        print(f"{item['id']}: {len(wav) / model.config.sampling_rate:.1f}s audio in {time.time() - t1:.0f}s", file=sys.stderr, flush=True)
+
+
+if __name__ == "__main__":
+    main()

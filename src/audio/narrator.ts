@@ -13,12 +13,13 @@ import { synthesize as synthesizeSapi, type NarrationClip } from './windowsTts.j
  *   onecore:<name>  modern Windows voices (Hindi, Indian English) — scripts/tts-onecore.ps1, exact timings
  *   piper:<model>   Piper open-source voices (Telugu)             — tools/piper, timings estimated from pauses
  *   kokoro:<voice>  Kokoro-82M natural English voices (D-053)    — tools/kokoro (isolated), timings estimated from pauses
+ *   parler:<name>   AI4Bharat Indic Parler-TTS hi/te voices (D-066) — tools/indic-tts (isolated Python), timings estimated
  * A bare name (e.g. "Microsoft Zira Desktop") means sapi, for backwards compatibility.
  */
 
 const execFileAsync = promisify(execFile);
 
-export type Engine = 'sapi' | 'onecore' | 'piper' | 'kokoro';
+export type Engine = 'sapi' | 'onecore' | 'piper' | 'kokoro' | 'parler';
 
 export interface VoiceInfo {
   id: string;
@@ -37,7 +38,12 @@ const KOKORO_LICENCE = 'Kokoro-82M weights Apache-2.0; kokoro-js Apache-2.0 (iso
 const PIPER_TE_CREDIT = 'Telugu voice: Piper TTS, trained on AI4Bharat IndicVoices-R (CC BY 4.0).';
 
 /** Voices approved for published videos. Anything else must be added here deliberately, with its licence. */
+const PARLER_LICENCE = 'AI4Bharat Indic Parler-TTS, Apache-2.0 (isolated Python tool, D-066). Owner chose free local voices 2026-12-05';
 export const VOICES: readonly VoiceInfo[] = [
+  { id: 'parler:Divya', engine: 'parler', name: 'Divya', language: 'hi-IN', gender: 'female', licence: PARLER_LICENCE, credit: null },
+  { id: 'parler:Rohit', engine: 'parler', name: 'Rohit', language: 'hi-IN', gender: 'male', licence: PARLER_LICENCE, credit: null },
+  { id: 'parler:Lalitha', engine: 'parler', name: 'Lalitha', language: 'te-IN', gender: 'female', licence: PARLER_LICENCE, credit: null },
+  { id: 'parler:Prakash', engine: 'parler', name: 'Prakash', language: 'te-IN', gender: 'male', licence: PARLER_LICENCE, credit: null },
   { id: 'kokoro:af_heart', engine: 'kokoro', name: 'af_heart', language: 'en-US', gender: 'female', licence: KOKORO_LICENCE, credit: null },
   { id: 'kokoro:af_bella', engine: 'kokoro', name: 'af_bella', language: 'en-US', gender: 'female', licence: KOKORO_LICENCE, credit: null },
   { id: 'kokoro:am_michael', engine: 'kokoro', name: 'am_michael', language: 'en-US', gender: 'male', licence: KOKORO_LICENCE, credit: null },
@@ -276,6 +282,33 @@ async function synthesizeOneCore(items: { id: string; text: string }[], voice: V
   return clips;
 }
 
+export const INDIC_TTS_DIR = path.join(REPO_ROOT, 'tools', 'indic-tts');
+
+/** Speaker description for Indic Parler-TTS: named speaker, pace from the rate, studio-quality recording. */
+export function parlerDescription(speaker: string, rate: number): string {
+  const pace = rate >= 4 ? 'fast' : rate >= 1 ? 'slightly fast' : rate <= -3 ? 'slow' : 'moderate';
+  return `${speaker} speaks at a ${pace} pace with a clear, expressive and friendly tone, like a storyteller explaining an interesting fact. The recording is of very high quality, with the speaker's voice sounding clear and very close up, with no background noise.`;
+}
+
+/** Indic Parler-TTS runs in its own Python process (tools/indic-tts), never imported here (D-066). */
+async function synthesizeParler(items: { id: string; text: string }[], voice: VoiceInfo, rate: number, outDir: string): Promise<NarrationClip[]> {
+  const py = path.join(INDIC_TTS_DIR, 'venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
+  if (!existsSync(py) || !existsSync(path.join(INDIC_TTS_DIR, 'model', 'config.json'))) {
+    throw new Error('Indic Parler-TTS is not installed. Run: powershell -ExecutionPolicy Bypass -File scripts/setup-indic-tts.ps1');
+  }
+  const requestFile = path.join(outDir, 'parler-request.json');
+  writeFileSync(requestFile, JSON.stringify({ description: parlerDescription(voice.name, rate), items }), 'utf8');
+  try {
+    await execFileAsync(py, [path.join(REPO_ROOT, 'scripts', 'indic_parler_runner.py'), requestFile, outDir], { windowsHide: true, maxBuffer: 16 * 1024 * 1024, timeout: 60 * 60_000 });
+  } catch (err) {
+    const e = err as { stderr?: string; message: string };
+    throw new Error(`Indic Parler-TTS failed: ${(e.stderr || e.message).trim().split(/\r?\n/).slice(-3).join(' ')}`);
+  }
+  const clips: NarrationClip[] = [];
+  for (const item of items) clips.push(await estimatedClip(item.id, path.join(outDir, `${item.id}.wav`), item.text, outDir));
+  return clips;
+}
+
 /** Narrate every item with the given voice (any engine). */
 export async function narrate(items: { id: string; text: string }[], o: { voice: string; rate: number; outDir: string }): Promise<{ voice: VoiceInfo; clips: NarrationClip[] }> {
   const voice = resolveVoice(o.voice);
@@ -284,5 +317,6 @@ export async function narrate(items: { id: string; text: string }[], o: { voice:
   if (voice.engine === 'sapi') return { voice, clips: await synthesizeSapi(items, { voice: voice.name, rate: o.rate, outDir: o.outDir }) };
   if (voice.engine === 'onecore') return { voice, clips: await synthesizeOneCore(items, voice, o.rate, o.outDir) };
   if (voice.engine === 'kokoro') return { voice, clips: await synthesizeKokoro(items, voice, o.rate, o.outDir) };
+  if (voice.engine === 'parler') return { voice, clips: await synthesizeParler(items, voice, o.rate, o.outDir) };
   return { voice, clips: await synthesizePiper(items, voice, o.rate, o.outDir) };
 }

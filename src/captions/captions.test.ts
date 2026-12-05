@@ -51,8 +51,8 @@ describe('buildCues', () => {
       [tw('Messy', 0, 400), tw('desk?', 400, 900), tw('Give', 1500, 1700), tw('me', 1700, 1900), tw('twenty', 1900, 2300), tw('seconds.', 2300, 2900)],
       [tw('Next', 4000, 4300)],
     ]);
-    expect(cues.map((c) => c.text)).toEqual(['Messy desk?', 'Give me twenty seconds.', 'Next']);
-    expect(cues.map((c) => c.index)).toEqual([1, 2, 3]);
+    expect(cues.map((c) => c.text)).toEqual(['Messy desk?', 'Give me twenty', 'seconds.', 'Next']);
+    expect(cues.map((c) => c.index)).toEqual([1, 2, 3, 4]);
   });
 
   it('holds a cue into a gap but never overlaps the next cue', () => {
@@ -64,7 +64,7 @@ describe('buildCues', () => {
   it('limits cue length', () => {
     const words = ['one', 'two', 'three', 'four', 'five', 'six', 'seven'].map((w, i) => tw(w, i * 200, i * 200 + 200));
     const cues = buildCues([words]);
-    expect(cues.every((c) => c.words.length <= 5 && c.text.length <= 28)).toBe(true);
+    expect(cues.every((c) => c.words.length <= 3 && c.text.length <= 22)).toBe(true);
   });
 });
 

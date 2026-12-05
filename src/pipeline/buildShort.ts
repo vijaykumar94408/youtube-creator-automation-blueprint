@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { writeSfxTrack } from '../audio/sfx.js';
 import { buildNarrationTrack, buildSoundBed, checkLoudness, measureFileLoudness, muxFinal } from '../audio/mix.js';
 import { buildMusicBed, findTrack, musicProblems } from '../audio/music.js';
 import type { AppConfig } from '../core/config.js';
@@ -99,6 +100,11 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
     step('Audio: narration track and generated sound bed ready');
   }
 
+  // Whoosh at every scene change (not at the very start), D-066.
+  const sfxWav = path.join(audioDir, 'sfx.wav');
+  const cutsMs = timeline.scenes.slice(1).map((sc) => Math.round((sc.startFrame / timeline.fps) * 1000));
+  writeSfxTrack(cutsMs, timeline.durationMs, sfxWav);
+
   // 4. Frames.
   await prepareBrowser(step);
   const serveUrl = await bundleVideo(step, sceneImages.length ? path.join(pkg.dir, IMAGES_DIR) : undefined);
@@ -108,7 +114,7 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
 
   // 5. Mux.
   const output = path.join(renderDir, o.preview ? 'preview-540p.mp4' : 'short.mp4');
-  await muxFinal(silent, narrationWav, bedWav, output, music ? 1 : undefined);
+  await muxFinal(silent, narrationWav, bedWav, output, music ? 1 : undefined, { duck: true, sfxFile: sfxWav });
   rmSync(silent, { force: true });
   step(`Muxed: ${output}`);
 

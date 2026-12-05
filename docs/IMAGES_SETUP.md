@@ -29,6 +29,17 @@ Every scene can show a picture behind the text, moving slowly with zoom and pan.
    `CLOUDFLARE_API_TOKEN=` followed by the token.
 7. Save the file.
 
+## 3. Hugging Face (about 5 minutes): natural Hindi/Telugu voice and free AI video clips (D-066)
+
+1. Open https://huggingface.co/join and create a free account. **Do not** add a payment card. Confirm your email (open the mail from Hugging Face and click the link).
+2. Open https://huggingface.co/ai4bharat/indic-parler-tts and click **Agree and access repository** (the voice model; free, Apache-2.0 licence).
+3. Open https://huggingface.co/settings/tokens, click **Create new token**, choose **Read**, name it `creator-laptop`, and click **Create token**. Copy it (it starts with `hf_`).
+4. In `.env.local` add:
+   `HF_TOKEN=` followed by the token.
+5. Save the file.
+
+Free limits: the voice runs on your laptop (no limit). AI video clips use Hugging Face's free "ZeroGPU" time, about 5 GPU-minutes a day (roughly 2–5 short clips); when it runs out, the pipeline uses moving AI pictures instead.
+
 Never paste these keys into the chat, a screenshot or Git. `.env.local` is git-ignored.
 
 Check that it worked (shows only "set (hidden)"):

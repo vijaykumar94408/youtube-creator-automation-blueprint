@@ -59,7 +59,8 @@ export interface CueOptions {
   holdMs: number;
 }
 
-export const SHORT_CUE_OPTIONS: CueOptions = { maxChars: 28, maxWords: 5, maxDurationMs: 2500, holdMs: 400 };
+/** Short, punchy cues: 2-3 words at a time (2026-12-05 trend research, D-066). */
+export const SHORT_CUE_OPTIONS: CueOptions = { maxChars: 22, maxWords: 3, maxDurationMs: 1800, holdMs: 250 };
 
 const BREAK_AFTER = /[.,!?;:—–]["')\]]?$/;
 

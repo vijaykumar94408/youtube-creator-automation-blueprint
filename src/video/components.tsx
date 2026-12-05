@@ -126,36 +126,49 @@ export const SceneTitle: React.FC<{ text: string; durationInFrames: number; with
 };
 
 /** Burned-in captions: the active cue, with the word being spoken highlighted. */
+/** A thick black outline made of shadows (renders reliably in headless Chrome), plus a soft drop shadow. */
+const OUTLINE = [
+  ...Array.from({ length: 16 }, (_, i) => {
+    const a = (i / 16) * 2 * Math.PI;
+    return `${(7 * Math.cos(a)).toFixed(1)}px ${(7 * Math.sin(a)).toFixed(1)}px 0 #000`;
+  }),
+  '0 10px 28px rgba(0,0,0,0.6)',
+].join(', ');
+
 export const Captions: React.FC<{ cues: CaptionCue[]; accent?: string }> = ({ cues, accent = DEFAULT_THEME.accent }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ms = (frame / fps) * 1000;
   const cue = cues.find((c) => ms >= c.startMs && ms < c.endMs);
   if (!cue) return null;
-  const appear = interpolate(ms - cue.startMs, [0, 120], [0, 1], { extrapolateRight: 'clamp' });
+  // Trend style (D-066): heavy white words with a black outline, no box; the spoken word pops in the accent colour.
+  const appear = interpolate(ms - cue.startMs, [0, 90], [0, 1], { extrapolateRight: 'clamp' });
   return (
-    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'flex-start', paddingTop: 1180 }}>
+    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'flex-start', paddingTop: 1150 }}>
       <div
         style={{
-          maxWidth: 900,
-          padding: '22px 36px',
-          borderRadius: 28,
-          background: 'rgba(2,6,23,0.72)',
+          maxWidth: 920,
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          columnGap: 26,
           textAlign: 'center',
-          fontWeight: 600,
-          fontSize: 66,
-          lineHeight: 1.25,
+          fontWeight: 900,
+          fontSize: 104,
+          lineHeight: 1.12,
+          letterSpacing: -1,
+          textTransform: 'uppercase',
           opacity: appear,
-          transform: `scale(${0.96 + 0.04 * appear})`,
+          transform: `scale(${0.85 + 0.15 * appear})`,
+          textShadow: OUTLINE,
         }}
       >
         {cue.words.map((w, i) => {
           const active = ms >= w.startMs && ms < w.endMs;
-          const spoken = ms >= w.startMs;
+          const pop = active ? interpolate(ms - w.startMs, [0, 80, 160], [1, 1.14, 1.08], { extrapolateRight: 'clamp' }) : 1;
           return (
-            <span key={i} style={{ color: active ? accent : spoken ? 'white' : 'rgba(255,255,255,0.75)' }}>
+            <span key={i} style={{ display: 'inline-block', color: active ? accent : 'white', transform: `scale(${pop})` }}>
               {w.display}
-              {i < cue.words.length - 1 ? ' ' : ''}
             </span>
           );
         })}
