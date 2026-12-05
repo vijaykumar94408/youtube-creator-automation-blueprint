@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r2-sat-bounce-03",
+  "format": "short",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "targetDurationSec": 31,
+  "loop": {
+    "kind": "bounce",
+    "hook": "Strong gravity. Watch how fast it fills!",
+    "finish": "Full in under 30 seconds!",
+    "hueStart": 280,
+    "durationSec": 31,
+    "growPerBounce": 5,
+    "gravity": 2000,
+    "ballVx": -380,
+    "ballRadius": 20
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "durationSec": 3,
+      "narration": "",
+      "visual": "Question \"Strong gravity. Watch how fast it fills!\"",
+      "onScreenText": "Strong gravity. Watch how fast it fills!",
+      "assetIds": [
+        "bounce-sim"
+      ]
+    },
+    {
+      "id": "bounces",
+      "durationSec": 24,
+      "narration": "",
+      "visual": "Ball bounces and grows, rainbow trail, plink per bounce, counter",
+      "assetIds": [
+        "bounce-sim",
+        "plinks"
+      ]
+    },
+    {
+      "id": "finish",
+      "durationSec": 4,
+      "narration": "",
+      "visual": "Flash, \"It filled the circle!\"",
+      "onScreenText": "Full in under 30 seconds!",
+      "assetIds": [
+        "bounce-sim"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r2-sat-bounce-02",
+  "format": "short",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "targetDurationSec": 42,
+  "loop": {
+    "kind": "bounce",
+    "hook": "Guess the number of bounces!",
+    "finish": "Did you guess right?",
+    "hueStart": 20,
+    "durationSec": 42,
+    "growPerBounce": 4.5,
+    "gravity": 1100,
+    "ballVx": 340,
+    "ballRadius": 18
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "durationSec": 3,
+      "narration": "",
+      "visual": "Question \"Guess the number of bounces!\"",
+      "onScreenText": "Guess the number of bounces!",
+      "assetIds": [
+        "bounce-sim"
+      ]
+    },
+    {
+      "id": "bounces",
+      "durationSec": 35,
+      "narration": "",
+      "visual": "Ball bounces and grows, rainbow trail, plink per bounce, counter",
+      "assetIds": [
+        "bounce-sim",
+        "plinks"
+      ]
+    },
+    {
+      "id": "finish",
+      "durationSec": 4,
+      "narration": "",
+      "visual": "Flash, \"It filled the circle!\"",
+      "onScreenText": "Did you guess right?",
+      "assetIds": [
+        "bounce-sim"
+      ]
+    }
+  ]
+}

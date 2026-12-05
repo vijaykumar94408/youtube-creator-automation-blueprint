@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r2-sat-bounce-02",
+  "script": {
+    "origin": "original",
+    "author": "Project owner (written with Claude Code)"
+  },
+  "narration": {
+    "method": "none",
+    "permissionConfirmed": true
+  },
+  "assets": [
+    {
+      "id": "bounce-sim",
+      "type": "video",
+      "description": "Ball-in-circle physics animation drawn by Remotion code (src/core/bounce.ts, src/video/BounceLoop.tsx)",
+      "origin": "generated-by-code",
+      "creator": "This project",
+      "licence": "Original work created in this project",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "aiGenerated": false
+    },
+    {
+      "id": "plinks",
+      "type": "sfx",
+      "description": "Bounce tones synthesised in code (src/audio/plinks.ts)",
+      "origin": "generated-by-code",
+      "creator": "This project",
+      "licence": "Original work created in this project",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "aiGenerated": false
+    },
+    {
+      "id": "font-inter",
+      "type": "font",
+      "description": "Inter typeface via @fontsource/inter 5.3.0",
+      "origin": "licensed",
+      "creator": "Rasmus Andersson",
+      "licence": "SIL Open Font License 1.1",
+      "licenceUrl": "https://openfontlicense.org/",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "aiGenerated": false
+    }
+  ],
+  "disclosure": {
+    "containsSyntheticMedia": false,
+    "rationale": "A clearly animated, code-drawn physics simulation with no AI voice or realistic synthetic imagery."
+  },
+  "review": {
+    "reviewer": null,
+    "reviewedOn": null,
+    "factualClaimsChecked": false,
+    "rightsChecked": false,
+    "captionsChecked": false,
+    "disclosureChecked": false,
+    "childSafetyChecked": false,
+    "finalRenderChecked": false
+  }
+}

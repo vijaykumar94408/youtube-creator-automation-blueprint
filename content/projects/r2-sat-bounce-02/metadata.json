@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r2-sat-bounce-02",
+  "format": "short",
+  "sample": false,
+  "youtube": {
+    "title": "Guess how many bounces until it fills the circle 🟠 #satisfying #shorts",
+    "description": "Low gravity, a slow and floaty ball, and a new note on every bounce. Guess the number of bounces before it fills the circle, then check the counter at the end.\n\nLower gravity means the ball falls more slowly, so the bounces are longer and gentler. The animation and sounds are made with code by LEARNwithVIAN; nothing is filmed or copied.\n\n#satisfying #physics #oddlysatisfying",
+    "tags": [
+      "satisfying",
+      "oddly satisfying",
+      "bouncing ball",
+      "physics simulation",
+      "satisfying video",
+      "asmr",
+      "relaxing"
+    ],
+    "categoryId": "27",
+    "defaultLanguage": "en",
+    "privacyStatus": "public",
+    "madeForKids": false,
+    "containsSyntheticMedia": false,
+    "targetChannelId": "UCILCkgkKE0UvOCqHz_P2UMA"
+  },
+  "captions": {
+    "file": "captions.srt",
+    "language": "en",
+    "name": "",
+    "burnedIn": true
+  }
+}

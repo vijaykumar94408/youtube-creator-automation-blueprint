@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r2-sat-bounce-03",
+  "format": "short",
+  "sample": false,
+  "youtube": {
+    "title": "Strong gravity makes it fill the circle FAST 🟣 #satisfying #shorts",
+    "description": "Same ball-in-a-circle game, but with stronger gravity: the ball hits the wall harder and more often, so it grows faster. Each bounce plays the next note of a scale.\n\nThe animation and sounds are made with code by LEARNwithVIAN; nothing is filmed or copied.\n\n#satisfying #physics #oddlysatisfying",
+    "tags": [
+      "satisfying",
+      "oddly satisfying",
+      "bouncing ball",
+      "physics simulation",
+      "satisfying video",
+      "asmr",
+      "relaxing"
+    ],
+    "categoryId": "27",
+    "defaultLanguage": "en",
+    "privacyStatus": "public",
+    "madeForKids": false,
+    "containsSyntheticMedia": false,
+    "targetChannelId": "UCILCkgkKE0UvOCqHz_P2UMA"
+  },
+  "captions": {
+    "file": "captions.srt",
+    "language": "en",
+    "name": "",
+    "burnedIn": true
+  }
+}
