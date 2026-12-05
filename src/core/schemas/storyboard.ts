@@ -39,6 +39,23 @@ export const storyboardSchema = z
     fps: z.union([z.literal(24), z.literal(25), z.literal(30), z.literal(60)]).default(30),
     targetDurationSec: z.number().positive(),
     scenes: z.array(sceneSchema).min(1),
+    /**
+     * Code-made satisfying loop instead of narrated scenes (D-064). Built with `build-loop`, not `build-short`.
+     * The scenes still describe the video for review; the simulation decides the real length.
+     */
+    loop: z
+      .object({
+        kind: z.literal('bounce'),
+        hook: z.string().min(1),
+        finish: z.string().min(1),
+        hueStart: z.number().min(0).max(360).default(200),
+        durationSec: z.number().min(10).max(60).default(40),
+        growPerBounce: z.number().min(0.5).max(20).default(4),
+        gravity: z.number().min(200).max(5000).default(1500),
+        ballVx: z.number().min(-2000).max(2000).default(260),
+        ballRadius: z.number().min(5).max(120).default(22),
+      })
+      .optional(),
     /** Colour theme name (src/core/timeline.ts THEMES); default = picked from the content id. */
     theme: z.enum(['indigo', 'ocean', 'forest', 'sunset', 'violet', 'teal']).optional(),
     /**

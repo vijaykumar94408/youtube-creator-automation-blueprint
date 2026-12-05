@@ -9,6 +9,7 @@ import { createLogger, type Logger } from '../core/logger.js';
 import { REPO_ROOT } from '../core/paths.js';
 import { VOICES } from '../audio/narrator.js';
 import { buildShort } from '../pipeline/buildShort.js';
+import { buildLoop } from '../pipeline/buildLoop.js';
 import type { VideoFormat } from '../core/schemas/common.js';
 import { explainAuthError, getAuthorizedClient, interactiveLogin } from '../youtube/auth.js';
 import {
@@ -146,6 +147,28 @@ program
   .action(() =>
     run('voices', async () => {
       for (const v of VOICES) console.log(`${v.id.padEnd(34)} ${v.language.padEnd(6)} ${v.gender.padEnd(7)} ${v.credit ? 'credit required' : ''}`);
+    }),
+  );
+
+program
+  .command('build-loop')
+  .description('render a code-made satisfying loop Short (storyboard.loop): simulation, synthesised sounds, captions, checks (no upload)')
+  .argument('<content-id>')
+  .option('--preview', 'render a fast 540x960 preview', false)
+  .option('--concurrency <n>', 'parallel render tabs; keep 1-2 on 8 GB RAM (D-015)', '1')
+  .action((contentId: string, opts: { preview: boolean; concurrency: string }) =>
+    run('build-loop', async ({ config, log }) => {
+      const t0 = Date.now();
+      const r = await buildLoop({ projectsDir: config.projectsDir, contentId, preview: opts.preview, concurrency: Number(opts.concurrency), log, onProgress: (m) => console.log(`  ${m}`) });
+      console.log(`
+Output:   ${r.output}
+Bounces:  ${r.bounces}${r.finishMs ? ` (fills the circle at ${(r.finishMs / 1000).toFixed(1)} s)` : ''}
+Duration: ${r.durationSec.toFixed(2)} s
+Loudness: ${r.loudness.integratedLufs.toFixed(1)} LUFS, true peak ${r.loudness.truePeakDb.toFixed(1)} dBTP
+Time:     ${Math.round((Date.now() - t0) / 1000)} s`);
+      console.log(r.problems.length ? `Problems:
+${r.problems.map((p) => `  - ${p}`).join(String.fromCharCode(10))}` : 'Automated checks: PASS. Human review is still required before any upload.');
+      if (r.problems.length) process.exitCode = 1;
     }),
   );
 

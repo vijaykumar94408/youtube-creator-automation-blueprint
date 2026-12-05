@@ -69,8 +69,13 @@ export interface RenderVideoOptions {
 }
 
 export async function renderSilentVideo(o: RenderVideoOptions): Promise<void> {
-  const inputProps = { timeline: o.timeline };
-  const composition = await selectComposition({ serveUrl: o.serveUrl, id: 'Short', inputProps });
+  await renderComposition({ ...o, id: 'Short', inputProps: { timeline: o.timeline } });
+}
+
+/** Render any composition (muted) with the project's video settings. */
+export async function renderComposition(o: Omit<RenderVideoOptions, 'timeline'> & { id: string; inputProps: Record<string, unknown> }): Promise<void> {
+  const inputProps = o.inputProps;
+  const composition = await selectComposition({ serveUrl: o.serveUrl, id: o.id, inputProps });
   let last = -1;
   await renderMedia({
     composition,

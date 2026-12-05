@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r2-sat-bounce-01",
+  "format": "short",
+  "sample": false,
+  "youtube": {
+    "title": "Will it fill the circle? 🔵 Every bounce makes it bigger #satisfying #shorts",
+    "description": "A ball bounces inside a circle. Every bounce makes it a little bigger, and each bounce plays the next note of a scale. How many bounces until it fills the circle?\n\nThe physics: gravity pulls the ball down, and at each wall hit its speed is reflected without losing energy, so it never stops. The animation and sounds are made with code by LEARNwithVIAN; nothing is filmed or copied.\n\nComment your guess before the end!\n\n#satisfying #physics #oddlysatisfying",
+    "tags": [
+      "satisfying",
+      "oddly satisfying",
+      "bouncing ball",
+      "physics simulation",
+      "satisfying video",
+      "asmr",
+      "relaxing"
+    ],
+    "categoryId": "27",
+    "defaultLanguage": "en",
+    "privacyStatus": "public",
+    "madeForKids": false,
+    "containsSyntheticMedia": false,
+    "targetChannelId": "UCILCkgkKE0UvOCqHz_P2UMA"
+  },
+  "captions": {
+    "file": "captions.srt",
+    "language": "en",
+    "name": "",
+    "burnedIn": true
+  }
+}

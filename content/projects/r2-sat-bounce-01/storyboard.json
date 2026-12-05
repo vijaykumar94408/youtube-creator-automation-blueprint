@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r2-sat-bounce-01",
+  "format": "short",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "targetDurationSec": 40,
+  "loop": {
+    "kind": "bounce",
+    "hook": "Will it fill the circle?",
+    "finish": "It filled the circle!",
+    "hueStart": 195,
+    "durationSec": 40,
+    "growPerBounce": 4,
+    "gravity": 1500,
+    "ballVx": 260,
+    "ballRadius": 22
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "durationSec": 3,
+      "narration": "",
+      "visual": "Question \"Will it fill the circle?\" over a small glowing ball in a ring",
+      "onScreenText": "Will it fill the circle?",
+      "assetIds": [
+        "bounce-sim"
+      ]
+    },
+    {
+      "id": "bounces",
+      "durationSec": 33,
+      "narration": "",
+      "visual": "Ball bounces and grows, rainbow trail, plink per bounce, counter",
+      "assetIds": [
+        "bounce-sim",
+        "plinks"
+      ]
+    },
+    {
+      "id": "finish",
+      "durationSec": 4,
+      "narration": "",
+      "visual": "Flash, \"It filled the circle!\"",
+      "onScreenText": "It filled the circle!",
+      "assetIds": [
+        "bounce-sim"
+      ]
+    }
+  ]
+}

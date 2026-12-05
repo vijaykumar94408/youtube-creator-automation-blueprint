@@ -3,6 +3,8 @@ import { AbsoluteFill, Composition, Sequence } from 'remotion';
 import type { Theme, Timeline } from '../core/timeline';
 import { Background, Captions, DEFAULT_THEME, ProgressBar, SceneImage, SceneTitle } from './components';
 import { FONT_FAMILY, useFonts } from './fonts';
+import { BounceLoop } from './BounceLoop';
+import { DEFAULT_BOUNCE } from '../core/bounce';
 
 export type ShortProps = { timeline: Timeline };
 export type PosterProps = { title: string; subtitle: string; image?: string; theme?: Theme };
@@ -75,6 +77,16 @@ export const RemotionRoot: React.FC = () => (
         width: props.timeline.width,
         height: props.timeline.height,
       })}
+    />
+    <Composition
+      id="BounceLoop"
+      component={BounceLoop}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={DEFAULT_BOUNCE.fps * DEFAULT_BOUNCE.durationSec}
+      defaultProps={{ params: DEFAULT_BOUNCE, hook: 'Will it fill the circle?', finish: 'It filled the circle!', hueStart: 200 }}
+      calculateMetadata={({ props }) => ({ durationInFrames: Math.round(props.params.fps * props.params.durationSec), fps: props.params.fps })}
     />
     <Composition id="Poster" component={Poster} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ title: 'Title', subtitle: '' }} />
   </>
