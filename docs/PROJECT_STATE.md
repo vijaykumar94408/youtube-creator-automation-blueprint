@@ -155,6 +155,26 @@ Done and tested (2026-12-03):
   - A read-only test report (views, watch time, average % viewed, subscribers gained) returned the correct columns and 0 rows. Analytics data arrives 2–3 days late.
 - The channel's display name now reads "with@VIJAYKUMAR" in the API. The channel ID (UCILCkgkKE0UvOCqHz_P2UMA) and handle (@learnwithvian) are unchanged, and uploads are locked by ID.
 
+### Round 1 uploaded (2026-12-05)
+
+- **Build:**
+  - Music now plays under the voice (`storyboard.music`, `src/audio/music.ts`).
+  - The `trend-scan` command was added. The first report is `docs/reports/trends-2026-12-03.md` and used about 1,011 units.
+- **Review and approval:**
+  - Owner review: "All 4 are fine".
+  - The owner first chose public, then at the final check chose **"Upload as unlisted instead"**.
+- **Uploads:** all 4 to UCILCkgkKE0UvOCqHz_P2UMA as **unlisted**, with captions uploaded and serving. Records are in each package's `publish/youtube.json`.
+
+| Package | Language | Video |
+|---|---|---|
+| r1-en-sky-blue | en (Kokoro af_heart) | https://www.youtube.com/watch?v=5l1s0co_jqU |
+| r1-en-octopus-hearts | en (Kokoro am_michael) | https://www.youtube.com/watch?v=GYr7MvCR4IA |
+| r1-hi-test-yourself | hi (Kalpana) | https://www.youtube.com/watch?v=hVoqIQCtdiE |
+| r1-te-two-minute-rule | te (Piper padmavathi) | https://www.youtube.com/watch?v=25tSO7PfvVc |
+
+- **Making them public:** use `youtube-visibility <id> --privacy public`. It shows a preview and needs an approval code, or the owner can do it in Studio.
+- **Re-login:** the login expires about 2026-12-10 (Testing mode). Run `youtube-login` again then.
+
 ## Next step
 
 Continue the Phase 4 daily engine (see `docs/GROWTH_TEST_PLAN.md` and ARCHITECTURE §9):

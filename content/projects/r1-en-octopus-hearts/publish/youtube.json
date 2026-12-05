@@ -1,0 +1,22 @@
+{
+  "platform": "youtube",
+  "contentId": "r1-en-octopus-hearts",
+  "videoId": "GYr7MvCR4IA",
+  "channelId": "UCILCkgkKE0UvOCqHz_P2UMA",
+  "url": "https://www.youtube.com/watch?v=GYr7MvCR4IA",
+  "approvalCode": "DE9A-CA4E-0D2E",
+  "videoSha256": "d72205c0847d19cb41cfe3ba16463389f750f3fc0992520e8d92a438caf800af",
+  "requestedPrivacy": "unlisted",
+  "uploadedAt": "2026-12-05T09:15:42.442Z",
+  "captions": {
+    "id": "AUieDaaHtqUQ8maSymkVHBec37S7-8ZdNjnfYElGmrd7",
+    "language": "en",
+    "uploadedAt": "2026-12-05T09:15:44.104Z"
+  },
+  "lastStatus": {
+    "checkedAt": "2026-12-05T09:16:10.451Z",
+    "privacyStatus": "unlisted",
+    "uploadStatus": "uploaded",
+    "processingStatus": "processing"
+  }
+}
