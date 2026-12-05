@@ -217,17 +217,13 @@ export async function prepareUpload(api: YouTubeApi, o: PrepareOptions & { now?:
   if (metadata.format === 'short' && thumbnail) {
     notes.push('Custom thumbnails cannot be set for Shorts through the API; the thumbnail file will be ignored.');
   }
-  notes.push(
-    'YouTube may lock uploads from an unaudited Google Cloud project to private until the project passes an API audit. ' +
-      'If that happens the video stays private; nothing else is affected (docs/YOUTUBE_SETUP.md).',
-  );
   if (request.status.privacyStatus === 'public') {
     notes.push('PUBLIC: everyone can see this video as soon as it is processed, and subscribers are notified.');
   }
   if (request.status.publishAt) {
     notes.push(`SCHEDULED: stays private until ${describeTime(request.status.publishAt)}, then YouTube makes it public automatically.`);
   }
-  notes.push('Quota cost: videos.insert ≈1600 units, captions.insert ≈400, thumbnails.set ≈50 (default 10,000/day).');
+  notes.push('Quota cost (D-060): videos.insert 1 call of its own 100/day bucket; captions.insert 400 and thumbnails.set 50 units of the shared 10,000/day.');
 
   const base = { contentId: o.contentId, format: metadata.format, channel, video, captions, thumbnail: metadata.format === 'short' ? null : thumbnail, request };
   return { ...base, approvalCode: computeApprovalCode(base), notes };
@@ -318,7 +314,7 @@ async function refreshStatus(api: YouTubeApi, dir: string, state: PublishState, 
       const lockedPrivate = video.privacyStatus === 'private' && state.requestedPrivacy !== 'private' && !(state.visibilityChanges?.length);
       warnings.push(
         lockedPrivate
-          ? `Requested "${state.requestedPrivacy}" but YouTube reports "private". YouTube may lock uploads from an unaudited API project to private; see docs/YOUTUBE_SETUP.md.`
+          ? `Requested "${state.requestedPrivacy}" but YouTube reports "private". Unaudited projects are no longer locked to private (YouTube, 2026-11-02), so check the channel's upload defaults in YouTube Studio.`
           : `Visibility is now "${video.privacyStatus}" (last set by these tools: "${state.requestedPrivacy}"). It was probably changed in YouTube Studio.`,
       );
     }

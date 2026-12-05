@@ -44,3 +44,6 @@ tools/
 
 # Voice comparison samples (local only)
 voice-samples/
+
+# Third-party MCP server clones (architecture upgrade 2026-12; not used yet, D-059)
+vendor/

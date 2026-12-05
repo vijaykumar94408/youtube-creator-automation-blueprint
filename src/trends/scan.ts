@@ -6,7 +6,7 @@ import type { OAuth2Client } from 'google-auth-library';
  * Reads public numbers only (title, views, likes, length, date). It never downloads anyone's video:
  * trends are used as topics and format signals, never as material (D-054).
  *
- * Quota: search.list = 100 units per query, videos.list = 1 unit per 50 videos.
+ * Quota (D-060): search.list = 1 call of its own 100/day bucket; videos.list = 1 unit per 50 videos (shared 10,000/day).
  */
 
 export interface TrendQuery {
@@ -51,7 +51,10 @@ export interface TrendScan {
   scannedAt: string;
   regionCode: string;
   days: number;
+  /** Units of the shared 10,000/day bucket. */
   quotaUnits: number;
+  /** Calls of the separate search.list bucket (100/day). */
+  searchCalls?: number;
   mostPopular: TrendVideo[];
   byQuery: { query: TrendQuery; videos: TrendVideo[] }[];
 }
@@ -77,6 +80,7 @@ export async function scanTrends(
   const perQuery = o.perQuery ?? 15;
   const queries = o.queries ?? DEFAULT_QUERIES;
   let quotaUnits = 0;
+  let searchCalls = 0;
 
   const details = async (ids: string[], source: string): Promise<TrendVideo[]> => {
     const out: TrendVideo[] = [];
@@ -99,12 +103,12 @@ export async function scanTrends(
       part: ['id'], q: query.q, type: ['video'], videoDuration: 'short', order: 'viewCount',
       regionCode, relevanceLanguage: query.language, publishedAfter, maxResults: perQuery,
     });
-    quotaUnits += 100;
+    searchCalls += 1;
     const ids = (res.data.items ?? []).map((i) => i.id?.videoId).filter((id): id is string => !!id);
     const videos = ids.length ? await details(ids, `search:${query.key}`) : [];
     byQuery.push({ query, videos: videos.sort((a, b) => b.views - a.views) });
   }
-  return { scannedAt: now.toISOString(), regionCode, days, quotaUnits, mostPopular, byQuery };
+  return { scannedAt: now.toISOString(), regionCode, days, quotaUnits, searchCalls, mostPopular, byQuery };
 }
 
 function toTrendVideo(v: import('@googleapis/youtube').youtube_v3.Schema$Video, source: string, now: Date): TrendVideo {
@@ -168,7 +172,7 @@ export function formatTrendReport(scan: TrendScan, top = 5): string {
   const fmt = (n: number) => n.toLocaleString('en-IN');
   lines.push(`# Trend scan — ${scan.scannedAt.slice(0, 10)} (region ${scan.regionCode}, last ${scan.days} days)`, '');
   lines.push('Public numbers from the YouTube Data API. No videos were downloaded; these are topic and format signals only (D-054).', '');
-  lines.push(`Quota used: about ${scan.quotaUnits} units.`, '');
+  lines.push(`Quota used: ${scan.quotaUnits} shared units${scan.searchCalls != null ? ` + ${scan.searchCalls} search calls (own 100/day bucket)` : ''}.`, '');
 
   const cats = new Map<string, number>();
   for (const v of scan.mostPopular) cats.set(v.categoryId ?? '?', (cats.get(v.categoryId ?? '?') ?? 0) + 1);

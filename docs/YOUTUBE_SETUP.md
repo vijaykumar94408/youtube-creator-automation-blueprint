@@ -132,16 +132,21 @@ Do **not** try to work around the lock by changing privacy in YouTube Studio for
 
 ## Quota (free)
 
-Default quota: **10,000 units per day** per project.
+Default quota per project (Google's quota calculator and API revision history, checked 2026-12-05, D-060):
+
+- **videos.insert (upload):** its own bucket, **100 uploads per day**, 1 per call (changed June 2026; before that an upload cost about 1,600 units).
+- **search.list:** its own bucket, 100 calls per day.
+- **Everything else** shares **10,000 units per day**:
 
 | Call | Cost (units) |
 | --- | --- |
-| videos.insert (upload) | 1,600 |
 | captions.insert | 400 |
 | thumbnails.set | 50 |
-| videos.list / channels.list / captions.list | 1 each (captions.list 50) |
+| videos.update | 50 |
+| videos.list / channels.list | 1 each |
+| captions.list | 50 |
 
-So about 4–5 uploads with captions per day. Check usage in **APIs & Services → YouTube Data API v3 → Quotas**.
+So captions (400 each) are now the limit: about 20–24 uploads with an SRT track per day, or many more if the SRT upload is skipped. Since 2026-11-02, uploads from unaudited projects are no longer locked to private, so the audit section above applies only to older uploads. Check usage in **APIs & Services → YouTube Data API v3 → Quotas**.
 
 ## Revoking access
 

@@ -307,7 +307,7 @@ describe('upload workflow (fake YouTube)', () => {
     yt.forcedPrivacy = 'private';
     const { approvalCode } = await prepareUpload(yt, { projectsDir: projects, contentId: 'locked' });
     const result = await uploadApproved(yt, { projectsDir: projects, contentId: 'locked', approvalCode });
-    expect(result.warnings.join('\n')).toMatch(/unaudited/);
+    expect(result.warnings.join('\n')).toMatch(/upload defaults/);
     const status = await videoStatus(yt, projects, 'locked');
     expect(status.video?.privacyStatus).toBe('private');
   }, 30_000);

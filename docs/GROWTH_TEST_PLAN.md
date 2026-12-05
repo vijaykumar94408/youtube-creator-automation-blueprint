@@ -63,7 +63,7 @@ Each round's report goes in `docs/reports/`.
 ## Volume and limits (D-045)
 
 - The owner wants **several uploads per day**.
-- The free API quota is 10,000 units/day. Each Short costs about 2,000 units (upload 1,600 + captions 400), so **about 4 Shorts per day** is the safe maximum. More needs a free quota-increase request, which goes through Google's audit.
+- **Updated 2026-12-05 (D-060):** uploads now have their own bucket of 100 per day, and captions cost 400 of the shared 10,000 units. So the API allows about 20 Shorts per day with captions. The practical limits are review time, render time and quality. Daily target: 4–6 Shorts, plus 1 long video from Phase 5.
 - Every video still needs owner review and approval (CLAUDE.md). This can be done in **batches**: one review of several finished Shorts, then one preview per video.
 - Avoid "repetitive / mass-produced" content. YouTube's policy removes such channels from monetisation. Every Short gets its own script, visuals and hook.
 

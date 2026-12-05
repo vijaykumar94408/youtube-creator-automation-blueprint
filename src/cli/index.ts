@@ -248,7 +248,7 @@ program
 
 program
   .command('trend-scan')
-  .description('read public trend numbers (YouTube mostPopular + Shorts per series/language) into docs/reports; downloads no videos, about 1,000 quota units')
+  .description('read public trend numbers (YouTube mostPopular + Shorts per series/language) into docs/reports; downloads no videos; about 10 search calls + 20 units')
   .option('--region <code>', 'region code', 'IN')
   .option('--days <n>', 'only videos published in the last n days', '30')
   .action((opts: { region: string; days: string }) =>
@@ -262,7 +262,7 @@ program
 `, 'utf8');
       writeFileSync(`${base}.md`, formatTrendReport(scan), 'utf8');
       log.info('trend scan', { quotaUnits: scan.quotaUnits, queries: scan.byQuery.length });
-      console.log(`Trend report: ${base}.md (quota used: about ${scan.quotaUnits} units)`);
+      console.log(`Trend report: ${base}.md (quota: ${scan.quotaUnits} units + ${scan.searchCalls} search calls)`);
     }),
   );
 
