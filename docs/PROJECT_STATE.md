@@ -175,6 +175,13 @@ Done and tested (2026-12-03):
 - **Making them public:** use `youtube-visibility <id> --privacy public`. It shows a preview and needs an approval code, or the owner can do it in Studio.
 - **Re-login:** the login expires about 2026-12-10 (Testing mode). Run `youtube-login` again then.
 
+### 2026-12-05: owner architecture merged, pictures added
+
+- **Owner's branch merged:** `architecture-upgrade-2026-12` was merged up to 761307a, with fixes (D-059). The community MCP servers are left out by owner choice. The broken `.gitignore` rename was not merged.
+- **Quota facts verified (D-060):** uploads have their own 100/day bucket, so the 4-Shorts limit is gone. Unaudited uploads are no longer locked to private.
+- **Scene pictures (D-061):** Pixabay photos plus Cloudflare FLUX AI pictures, with zoom/pan motion and per-video colour themes. Tested by rendering the local sample `sample-visual-test` (sample only; its pictures are Windows wallpapers and are never published).
+- **Waiting on the owner:** the API keys. The owner creates a free Pixabay key and a free Cloudflare account (`docs/IMAGES_SETUP.md`) and puts them in `.env.local`. Then render `r2-en-octopus-hearts` (octopus v2 with real photos) for review.
+
 ## Next step
 
 Continue the Phase 4 daily engine (see `docs/GROWTH_TEST_PLAN.md` and ARCHITECTURE §9):
