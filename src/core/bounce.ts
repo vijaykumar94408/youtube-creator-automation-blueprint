@@ -48,19 +48,31 @@ export const DEFAULT_BOUNCE: BounceParams = {
   substeps: 8,
 };
 
+/** Frames for the final "fill" (about 0.4 s at 30 fps). */
+export const FILL_FRAMES = 12;
+
 export function simulateBounce(p: BounceParams): BounceResult {
   const frames: BounceFrame[] = [];
   const bounceMs: number[] = [];
   let { x, y, vx, vy, r } = p.ball;
   let bounces = 0;
   let finishFrame: number | null = null;
+  let fx = 0;
+  let fy = 0;
+  let fr = 0;
   const total = Math.round(p.durationSec * p.fps);
   const dt = 1 / (p.fps * p.substeps);
   const maxR = p.arena.r * p.maxFill;
 
   for (let f = 0; f < total; f++) {
+    if (finishFrame !== null) {
+      // Finish: ease to the centre and grow until the ball touches the ring all round (no gap).
+      const k = Math.min(1, (f - finishFrame) / FILL_FRAMES);
+      const e = 1 - Math.pow(1 - k, 3);
+      frames.push({ x: fx + (p.arena.cx - fx) * e, y: fy + (p.arena.cy - fy) * e, r: fr + (p.arena.r - fr) * e, bounces });
+      continue;
+    }
     frames.push({ x, y, r, bounces });
-    if (finishFrame !== null) continue; // frozen after the finish
     for (let s = 0; s < p.substeps; s++) {
       vy += p.gravity * dt;
       x += vx * dt;
@@ -87,6 +99,9 @@ export function simulateBounce(p: BounceParams): BounceResult {
           y = p.arena.cy + ny * (p.arena.r - r);
           if (r >= maxR) {
             finishFrame = f + 1;
+            fx = x;
+            fy = y;
+            fr = r;
             break;
           }
         }

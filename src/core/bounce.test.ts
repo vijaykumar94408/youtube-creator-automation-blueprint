@@ -14,6 +14,16 @@ describe('bounce simulation', () => {
     console.log(`bounces=${a.bounceMs.length} finishFrame=${a.finishFrame} (${a.finishFrame ? (a.finishFrame / 30).toFixed(1) : '-'} s)`);
   });
 
+  it('ends with the ball filling the whole circle (centred, touching the ring all round)', () => {
+    const a = simulateBounce(DEFAULT_BOUNCE);
+    const last = a.frames[a.frames.length - 1]!;
+    const { cx, cy, r } = DEFAULT_BOUNCE.arena;
+    expect(a.finishFrame).not.toBeNull();
+    expect(last.x).toBeCloseTo(cx, 3);
+    expect(last.y).toBeCloseTo(cy, 3);
+    expect(last.r).toBeCloseTo(r, 3);
+  });
+
   it('plays a rising pentatonic scale', () => {
     expect(bounceNote(0)).toBeCloseTo(261.63, 1);
     expect(bounceNote(5)).toBeCloseTo(523.25, 1);
