@@ -10,6 +10,7 @@ import { REPO_ROOT } from '../core/paths.js';
 import { VOICES } from '../audio/narrator.js';
 import { buildShort } from '../pipeline/buildShort.js';
 import { buildLoop } from '../pipeline/buildLoop.js';
+import { buildTimer } from '../pipeline/buildTimer.js';
 import type { VideoFormat } from '../core/schemas/common.js';
 import { explainAuthError, getAuthorizedClient, interactiveLogin } from '../youtube/auth.js';
 import {
@@ -168,6 +169,24 @@ Loudness: ${r.loudness.integratedLufs.toFixed(1)} LUFS, true peak ${r.loudness.t
 Time:     ${Math.round((Date.now() - t0) / 1000)} s`);
       console.log(r.problems.length ? `Problems:
 ${r.problems.map((p) => `  - ${p}`).join(String.fromCharCode(10))}` : 'Automated checks: PASS. Human review is still required before any upload.');
+      if (r.problems.length) process.exitCode = 1;
+    }),
+  );
+
+program
+  .command('build-timer')
+  .description('encode a long study/Pomodoro timer video with FFmpeg (storyboard.timer): countdown, chimes, music, checks (no upload)')
+  .argument('<content-id>')
+  .option('--preview-sec <n>', 'encode only the first n seconds as render/preview.mp4')
+  .action((contentId: string, opts: { previewSec?: string }) =>
+    run('build-timer', async ({ config, log }) => {
+      const t0 = Date.now();
+      const previewSec = opts.previewSec ? Number(opts.previewSec) : undefined;
+      if (previewSec !== undefined && !(previewSec > 0)) throw new Error('--preview-sec must be a positive number');
+      const r = await buildTimer({ projectsDir: config.projectsDir, contentId, previewSec, log, onProgress: (m) => console.log(`  ${m}`) });
+      const NL = String.fromCharCode(10);
+      console.log(['', `Output:   ${r.output}`, `Duration: ${r.durationSec.toFixed(1)} s`, `Loudness: ${r.loudness.integratedLufs.toFixed(1)} LUFS, true peak ${r.loudness.truePeakDb.toFixed(1)} dBTP`, `Time:     ${Math.round((Date.now() - t0) / 1000)} s`, 'Chapters (for the description):', ...r.chapters.map((c) => `  ${c}`)].join(NL));
+      console.log(r.problems.length ? ['Problems:', ...r.problems.map((p) => `  - ${p}`)].join(NL) : 'Automated checks: PASS. Human review is still required before any upload.');
       if (r.problems.length) process.exitCode = 1;
     }),
   );

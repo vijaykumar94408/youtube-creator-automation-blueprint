@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "contentId": "study-timer-2h-pomodoro",
+  "format": "long",
+  "aspectRatio": "16:9",
+  "fps": 25,
+  "targetDurationSec": 7200,
+  "scenes": [
+    {
+      "id": "part-01",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Slowly moving blue-green gradient; big countdown in the centre; FOCUS or BREAK label above; \"Session n of 4\" below; soft chime at each change",
+      "assetIds": [
+        "music-loop",
+        "font-segoe",
+        "chime"
+      ]
+    },
+    {
+      "id": "part-02",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Slowly moving blue-green gradient; big countdown in the centre; FOCUS or BREAK label above; \"Session n of 4\" below; soft chime at each change",
+      "assetIds": [
+        "music-loop",
+        "font-segoe",
+        "chime"
+      ]
+    },
+    {
+      "id": "part-03",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Slowly moving blue-green gradient; big countdown in the centre; FOCUS or BREAK label above; \"Session n of 4\" below; soft chime at each change",
+      "assetIds": [
+        "music-loop",
+        "font-segoe",
+        "chime"
+      ]
+    },
+    {
+      "id": "part-04",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Slowly moving blue-green gradient; big countdown in the centre; FOCUS or BREAK label above; \"Session n of 4\" below; soft chime at each change",
+      "assetIds": [
+        "music-loop",
+        "font-segoe",
+        "chime"
+      ]
+    },
+    {
+      "id": "part-05",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Slowly moving blue-green gradient; big countdown in the centre; FOCUS or BREAK label above; \"Session n of 4\" below; soft chime at each change",
+      "assetIds": [
+        "music-loop",
+        "font-segoe",
+        "chime"
+      ]
+    },
+    {
+      "id": "part-06",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Slowly moving blue-green gradient; big countdown in the centre; FOCUS or BREAK label above; \"Session n of 4\" below; soft chime at each change",
+      "assetIds": [
+        "music-loop",
+        "font-segoe",
+        "chime"
+      ]
+    },
+    {
+      "id": "part-07",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Slowly moving blue-green gradient; big countdown in the centre; FOCUS or BREAK label above; \"Session n of 4\" below; soft chime at each change",
+      "assetIds": [
+        "music-loop",
+        "font-segoe",
+        "chime"
+      ]
+    },
+    {
+      "id": "part-08",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Slowly moving blue-green gradient; big countdown in the centre; FOCUS or BREAK label above; \"Session n of 4\" below; soft chime at each change",
+      "assetIds": [
+        "music-loop",
+        "font-segoe",
+        "chime"
+      ]
+    },
+    {
+      "id": "part-09",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Slowly moving blue-green gradient; big countdown in the centre; FOCUS or BREAK label above; \"Session n of 4\" below; soft chime at each change",
+      "assetIds": [
+        "music-loop",
+        "font-segoe",
+        "chime"
+      ]
+    },
+    {
+      "id": "part-10",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Slowly moving blue-green gradient; big countdown in the centre; FOCUS or BREAK label above; \"Session n of 4\" below; soft chime at each change",
+      "assetIds": [
+        "music-loop",
+        "font-segoe",
+        "chime"
+      ]
+    },
+    {
+      "id": "part-11",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Slowly moving blue-green gradient; big countdown in the centre; FOCUS or BREAK label above; \"Session n of 4\" below; soft chime at each change",
+      "assetIds": [
+        "music-loop",
+        "font-segoe",
+        "chime"
+      ]
+    },
+    {
+      "id": "part-12",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Slowly moving blue-green gradient; big countdown in the centre; FOCUS or BREAK label above; \"Session n of 4\" below; soft chime at each change",
+      "assetIds": [
+        "music-loop",
+        "font-segoe",
+        "chime"
+      ]
+    }
+  ],
+  "timer": {
+    "focusMin": 25,
+    "breakMin": 5,
+    "cycles": 4,
+    "trackIds": [
+      "temple-of-air",
+      "sanctus",
+      "stella-matuttina",
+      "the-swan"
+    ],
+    "colors": [
+      "1e3a8a",
+      "0f766e"
+    ]
+  }
+}

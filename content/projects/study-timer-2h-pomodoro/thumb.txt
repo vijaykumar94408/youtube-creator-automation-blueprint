@@ -1,0 +1,5 @@
+[0:v]scale=1920:1080:flags=bicubic,
+drawtext=fontfile='C\:/Windows/Fonts/segoeuib.ttf':text='2 HOUR':x=(w-tw)/2:y=90:fontsize=190:fontcolor=0xfacc15:shadowcolor=black@0.4:shadowy=8,
+drawtext=fontfile='C\:/Windows/Fonts/segoeuib.ttf':text='STUDY TIMER':x=(w-tw)/2:y=300:fontsize=170:fontcolor=white:shadowcolor=black@0.4:shadowy=8,
+drawtext=fontfile='C\:/Windows/Fonts/segoeuib.ttf':text='25\:00':x=(w-tw)/2:y=520:fontsize=300:fontcolor=white:box=1:boxcolor=0x0f172a@0.55:boxborderw=30,
+drawtext=fontfile='C\:/Windows/Fonts/segoeuib.ttf':text='POMODORO 25/5  •  WITH MUSIC':x=(w-tw)/2:y=930:fontsize=72:fontcolor=0xe0f2fe[v]

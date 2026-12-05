@@ -11,6 +11,15 @@
       ]
     },
     {
+      "key": "study-timers",
+      "title": "Study & Focus Timers (Pomodoro, With Music)",
+      "description": "Long study timers with calm music: Pomodoro focus and break sessions, a big countdown and a soft bell at every change. Press play and start your work.",
+      "privacy": "public",
+      "contentIds": [
+        "study-timer-2h-pomodoro"
+      ]
+    },
+    {
       "key": "how-it-works",
       "title": "How Does It Work? | Science in 60 Seconds",
       "description": "Everyday science explained simply, in under a minute. Sources are in each video's description.",

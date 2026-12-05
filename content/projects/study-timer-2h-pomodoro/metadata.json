@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "contentId": "study-timer-2h-pomodoro",
+  "format": "long",
+  "sample": false,
+  "youtube": {
+    "title": "2 Hour Study Timer with Music | Pomodoro 25/5 | Study With Me (Focus & Break Timer)",
+    "description": "2 hour study timer with the Pomodoro technique: 4 sessions of 25 minutes focus and 5 minutes break, with calm background music and a soft bell at every change.\n\nHow to use it:\n1. Keep your phone away and close other tabs.\n2. Press play and work on one task until the bell rings.\n3. In the 5-minute break, stand up, drink water and rest your eyes.\n4. Start again when the next bell rings.\n\n00:00:00 Focus 1 (25 min)\n00:25:00 Break 1 (5 min)\n00:30:00 Focus 2 (25 min)\n00:55:00 Break 2 (5 min)\n01:00:00 Focus 3 (25 min)\n01:25:00 Break 3 (5 min)\n01:30:00 Focus 4 (25 min)\n01:55:00 Break 4 (5 min)\n\nThe screen shows a big countdown, FOCUS or BREAK, and the session number. Colours move slowly; there is no flashing.\n\nMusic (YouTube Audio Library, attribution not required):\n- \"Temple Of Air\" by Patrick Jordan Patrikios\n- \"Sanctus\" by Patrick Jordan Patrikios\n- \"Stella Matuttina\" by Patrick Jordan Patrikios\n- \"The Swan\" by The Soundlings\n\n#studywithme #pomodoro #studytimer",
+    "tags": [
+      "2 hour study timer",
+      "pomodoro timer",
+      "pomodoro 25/5",
+      "study timer",
+      "study with me",
+      "focus timer",
+      "25 minute timer",
+      "study music",
+      "timer with breaks",
+      "2 hour timer",
+      "pomodoro technique",
+      "study timer with music",
+      "concentration timer"
+    ],
+    "categoryId": "27",
+    "defaultLanguage": "en",
+    "privacyStatus": "public",
+    "madeForKids": false,
+    "containsSyntheticMedia": false,
+    "targetChannelId": "UCILCkgkKE0UvOCqHz_P2UMA"
+  },
+  "captions": {
+    "file": "captions.srt",
+    "language": "en",
+    "name": "",
+    "burnedIn": false
+  },
+  "thumbnail": {
+    "file": "render/thumbnail.png"
+  }
+}

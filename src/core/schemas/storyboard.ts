@@ -56,6 +56,16 @@ export const storyboardSchema = z
         ballRadius: z.number().min(5).max(120).default(22),
       })
       .optional(),
+    /** Long study timer (Pomodoro) made with FFmpeg only (D-065). Built with `build-timer`. */
+    timer: z
+      .object({
+        focusMin: z.number().int().min(1).max(120),
+        breakMin: z.number().int().min(1).max(60),
+        cycles: z.number().int().min(1).max(12),
+        trackIds: z.array(z.string().min(1)).min(1),
+        colors: z.tuple([z.string().regex(/^[0-9a-fA-F]{6}$/), z.string().regex(/^[0-9a-fA-F]{6}$/)]),
+      })
+      .optional(),
     /** Colour theme name (src/core/timeline.ts THEMES); default = picked from the content id. */
     theme: z.enum(['indigo', 'ocean', 'forest', 'sunset', 'violet', 'teal']).optional(),
     /**

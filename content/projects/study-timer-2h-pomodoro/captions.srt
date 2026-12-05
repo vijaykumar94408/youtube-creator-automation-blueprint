@@ -1,0 +1,31 @@
+1
+00:00:00,500 --> 00:00:05,500
+[soft bell] Focus time - Focus 1 (25 min)
+
+2
+00:25:00,500 --> 00:25:05,500
+[soft bell] Break time - Break 1 (5 min)
+
+3
+00:30:00,500 --> 00:30:05,500
+[soft bell] Focus time - Focus 2 (25 min)
+
+4
+00:55:00,500 --> 00:55:05,500
+[soft bell] Break time - Break 2 (5 min)
+
+5
+01:00:00,500 --> 01:00:05,500
+[soft bell] Focus time - Focus 3 (25 min)
+
+6
+01:25:00,500 --> 01:25:05,500
+[soft bell] Break time - Break 3 (5 min)
+
+7
+01:30:00,500 --> 01:30:05,500
+[soft bell] Focus time - Focus 4 (25 min)
+
+8
+01:55:00,500 --> 01:55:05,500
+[soft bell] Break time - Break 4 (5 min)
