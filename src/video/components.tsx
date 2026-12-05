@@ -130,7 +130,7 @@ export const SceneTitle: React.FC<{ text: string; durationInFrames: number; with
 const OUTLINE = [
   ...Array.from({ length: 16 }, (_, i) => {
     const a = (i / 16) * 2 * Math.PI;
-    return `${(7 * Math.cos(a)).toFixed(1)}px ${(7 * Math.sin(a)).toFixed(1)}px 0 #000`;
+    return `${(9 * Math.cos(a)).toFixed(1)}px ${(9 * Math.sin(a)).toFixed(1)}px 0 #000`;
   }),
   '0 10px 28px rgba(0,0,0,0.6)',
 ].join(', ');
@@ -151,7 +151,7 @@ export const Captions: React.FC<{ cues: CaptionCue[]; accent?: string }> = ({ cu
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
-          columnGap: 26,
+          columnGap: 38,
           textAlign: 'center',
           fontWeight: 900,
           fontSize: 104,
