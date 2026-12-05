@@ -10,7 +10,7 @@ import { REPO_ROOT } from '../core/paths.js';
 import { VOICES } from '../audio/narrator.js';
 import { buildShort } from '../pipeline/buildShort.js';
 import type { VideoFormat } from '../core/schemas/common.js';
-import { getAuthorizedClient, interactiveLogin } from '../youtube/auth.js';
+import { explainAuthError, getAuthorizedClient, interactiveLogin } from '../youtube/auth.js';
 import {
   applyVisibilityChange,
   formatPreview,
@@ -27,6 +27,7 @@ import {
 import type { PrivacyStatus } from '../youtube/api.js';
 import { openYouTube } from '../youtube/session.js';
 import { formatTrendReport, scanTrends } from '../trends/scan.js';
+import { applyPlaylists, createPlaylistApi, formatPlaylistPlan, planPlaylists } from '../youtube/playlists.js';
 import { deleteTokens, hasTokens, tokenFile } from '../youtube/tokenStore.js';
 
 const pkg = JSON.parse(readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8')) as { version: string };
@@ -264,6 +265,32 @@ program
       writeFileSync(`${base}.md`, formatTrendReport(scan), 'utf8');
       log.info('trend scan', { quotaUnits: scan.quotaUnits, queries: scan.byQuery.length });
       console.log(`Trend report: ${base}.md (quota: ${scan.quotaUnits} units + ${scan.searchCalls} search calls)`);
+    }),
+  );
+
+program
+  .command('youtube-playlists')
+  .description('compare content/playlists.json with YouTube and show the changes with an approval code; --approve applies exactly that plan')
+  .option('--approve <code>', 'apply the plan whose approval code was shown')
+  .action((opts: { approve?: string }) =>
+    run('youtube-playlists', async ({ config, log }) => {
+      if (!hasTokens()) throw new Error('Not signed in. Run: npm run creator -- youtube-login');
+      const api = createPlaylistApi(getAuthorizedClient(config));
+      try {
+        if (!opts.approve) {
+          const plan = await planPlaylists(api, config.contentRoot, config.projectsDir);
+          console.log(formatPlaylistPlan(plan));
+          if (plan.actions.length) console.log(`
+To apply exactly this: npm run creator -- youtube-playlists --approve ${plan.approvalCode}`);
+          return;
+        }
+        const done = await applyPlaylists(api, config.contentRoot, config.projectsDir, opts.approve);
+        log.info('playlists applied', { approvalCode: opts.approve, changes: done.length });
+        for (const d of done) console.log(`  ${d}`);
+        console.log('Saved playlist ids in content/playlists.json (commit it).');
+      } catch (err) {
+        throw explainAuthError(err);
+      }
     }),
   );
 

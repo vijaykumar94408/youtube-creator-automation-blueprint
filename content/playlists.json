@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "playlists": [
+    {
+      "key": "device-tests",
+      "title": "Device Test Videos (Battery & Screen)",
+      "description": "Long test videos for phones, tablets, laptops and TVs: play one with the screen on and see how long your battery lasts. An elapsed-time clock is always on screen.",
+      "privacy": "public",
+      "contentIds": ["device-test-5h"]
+    },
+    {
+      "key": "how-it-works",
+      "title": "How Does It Work? | Science in 60 Seconds",
+      "description": "Everyday science explained simply, in under a minute. Sources are in each video's description.",
+      "privacy": "public",
+      "contentIds": ["r1-en-sky-blue"]
+    },
+    {
+      "key": "brain-study",
+      "title": "Brain & Study Tricks",
+      "description": "Evidence-based memory, focus and study methods, with the research in each description.",
+      "privacy": "public",
+      "contentIds": ["r1-hi-test-yourself"]
+    },
+    {
+      "key": "life-skills",
+      "title": "Quick Life Skills",
+      "description": "Small practical skills you can use today.",
+      "privacy": "public",
+      "contentIds": ["pilot-short-01", "r1-te-two-minute-rule"]
+    },
+    {
+      "key": "did-you-know",
+      "title": "Did You Know? | Amazing Facts",
+      "description": "Surprising, verified facts about nature, space and history, with sources.",
+      "privacy": "public",
+      "contentIds": ["r1-en-octopus-hearts"]
+    },
+    {
+      "key": "satisfying-science",
+      "title": "Satisfying Science",
+      "description": "Oddly satisfying moments, and the science behind why they happen.",
+      "privacy": "public",
+      "contentIds": []
+    },
+    {
+      "key": "hindi",
+      "title": "हिंदी में सीखें | Learn in Hindi",
+      "description": "LEARNwithVIAN videos in Hindi.",
+      "privacy": "public",
+      "contentIds": ["r1-hi-test-yourself"]
+    },
+    {
+      "key": "telugu",
+      "title": "తెలుగులో నేర్చుకోండి | Learn in Telugu",
+      "description": "LEARNwithVIAN videos in Telugu.",
+      "privacy": "public",
+      "contentIds": ["r1-te-two-minute-rule"]
+    }
+  ]
+}

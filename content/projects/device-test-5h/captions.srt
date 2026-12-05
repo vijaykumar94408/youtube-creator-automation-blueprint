@@ -1,0 +1,7 @@
+1
+00:00:00,500 --> 00:00:20,000
+[Calm music] 5-hour battery and screen test. Note the time when your device switches off.
+
+2
+04:59:40,000 --> 04:59:59,000
+[Calm music] End of the 5-hour test.

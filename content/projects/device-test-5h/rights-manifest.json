@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentId": "device-test-5h",
+  "script": {
+    "origin": "original",
+    "author": "Project owner (Rainbow Systems)"
+  },
+  "narration": {
+    "method": "none",
+    "permissionConfirmed": true
+  },
+  "assets": [
+    {
+      "id": "rainbow-logo-video",
+      "type": "video",
+      "file": "source/Rainbow_Systems_5_Hours.mp4",
+      "description": "5-hour moving Rainbow Systems logo animation supplied by the owner (original audio removed and replaced)",
+      "origin": "original",
+      "creator": "Rainbow Systems (the channel owner's business)",
+      "licence": "Owned by the channel owner",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "aiGenerated": false,
+      "notes": "Owner confirmed 2026-12-05: \"My business\" (logo). The original melody was removed because its source was unsure."
+    },
+    {
+      "id": "music-loop",
+      "type": "music",
+      "description": "Background music loop: \"Snowfall\" by Asher Fulero, \"The Swan\" by The Soundlings, \"Fascination\" by Gregory Allison, \"Little Kitty\" by Chris von Sneidern (assets/music/tracks.json)",
+      "origin": "licensed",
+      "creator": "Asher Fulero, The Soundlings, Gregory Allison, Chris von Sneidern",
+      "licence": "YouTube Audio Library - Attribution not required",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "aiGenerated": false
+    },
+    {
+      "id": "font-segoe",
+      "type": "font",
+      "description": "Segoe UI Bold (Windows system font) rendered into the clock and title text",
+      "origin": "licensed",
+      "creator": "Microsoft",
+      "licence": "Windows system font, rendered as pixels in the video",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "aiGenerated": false
+    }
+  ],
+  "disclosure": {
+    "containsSyntheticMedia": false,
+    "rationale": "No AI voice or AI visuals: the owner's logo animation, a code-drawn clock, and licensed music."
+  },
+  "review": {
+    "reviewer": null,
+    "reviewedOn": null,
+    "factualClaimsChecked": false,
+    "rightsChecked": false,
+    "captionsChecked": false,
+    "disclosureChecked": false,
+    "childSafetyChecked": false,
+    "finalRenderChecked": false
+  }
+}

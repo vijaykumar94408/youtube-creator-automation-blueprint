@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "contentId": "device-test-5h",
+  "format": "long",
+  "aspectRatio": "16:9",
+  "fps": 25,
+  "targetDurationSec": 18000,
+  "scenes": [
+    {
+      "id": "hour1-part1",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom; title and instruction shown for the first 20 s",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour1-part2",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour1-part3",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour1-part4",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour1-part5",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour1-part6",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour2-part1",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour2-part2",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour2-part3",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour2-part4",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour2-part5",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour2-part6",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour3-part1",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour3-part2",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour3-part3",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour3-part4",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour3-part5",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour3-part6",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour4-part1",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour4-part2",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour4-part3",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour4-part4",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour4-part5",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour4-part6",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour5-part1",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour5-part2",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour5-part3",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour5-part4",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour5-part5",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    },
+    {
+      "id": "hour5-part6",
+      "durationSec": 600,
+      "narration": "",
+      "visual": "Moving Rainbow Systems logo on white, elapsed-time clock at the bottom",
+      "assetIds": [
+        "rainbow-logo-video",
+        "music-loop",
+        "font-segoe"
+      ]
+    }
+  ]
+}

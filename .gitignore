@@ -51,3 +51,8 @@ vendor/
 # Scene pictures are downloaded per package (D-061); only images/images.json (source + licence) is committed
 content/projects/*/images/*.jpg
 content/projects/*/images/*.png
+
+# Large source videos (kept locally only)
+content/**/source/
+/*.mp4
+/*.mov
