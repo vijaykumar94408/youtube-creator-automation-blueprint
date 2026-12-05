@@ -1,7 +1,7 @@
 import { addEndTimes, attachDisplayText, buildCues, type RawWord } from '../captions/captions.js';
 import type { Metadata } from '../core/schemas/metadata.js';
 import type { Storyboard } from '../core/schemas/storyboard.js';
-import { FORMAT_SIZE, type Timeline, type TimedWord } from '../core/timeline.js';
+import { FORMAT_SIZE, pickTheme, type Timeline, type TimedWord } from '../core/timeline.js';
 
 /**
  * Turn the storyboard + synthesized narration into a frame-accurate timeline.
@@ -30,6 +30,8 @@ export function buildTimeline(
   storyboard: Storyboard,
   metadata: Metadata,
   audio: readonly SceneAudio[],
+  /** Scene id -> picture file name in images/. */
+  images: ReadonlyMap<string, string> = new Map(),
 ): { timeline: Timeline; placements: AudioPlacement[] } {
   const fps = storyboard.fps;
   const msPerFrame = 1000 / fps;
@@ -51,7 +53,7 @@ export function buildTimeline(
       const shifted = attachDisplayText(scene.narration, a.words).map((w) => ({ ...w, startMs: Math.round(w.startMs + offset) }));
       wordGroups.push(addEndTimes(shifted, Math.round(offset + a.durationMs)));
     }
-    scenes.push({ id: scene.id, index, startFrame: frame, durationInFrames, onScreenText: scene.onScreenText ?? '' });
+    scenes.push({ id: scene.id, index, startFrame: frame, durationInFrames, onScreenText: scene.onScreenText ?? '', ...(images.has(scene.id) ? { image: images.get(scene.id) } : {}) });
     frame += durationInFrames;
   });
 
@@ -68,6 +70,7 @@ export function buildTimeline(
       durationMs: Math.round(frame * msPerFrame),
       scenes,
       cues: buildCues(wordGroups),
+      theme: pickTheme(storyboard.contentId, storyboard.theme),
     },
     placements,
   };

@@ -42,10 +42,12 @@ export async function prepareBrowser(onProgress: Progress, timeoutMs = BROWSER_D
   );
 }
 
-export async function bundleVideo(onProgress: Progress): Promise<string> {
+/** `publicDir`: folder served as Remotion static files (the package's images/ folder), if any. */
+export async function bundleVideo(onProgress: Progress, publicDir?: string): Promise<string> {
   let last = -1;
   return bundle({
     entryPoint: ENTRY,
+    ...(publicDir ? { publicDir } : {}),
     onProgress: (p) => {
       const step = Math.floor(p / 25) * 25;
       if (step !== last) {
@@ -93,7 +95,7 @@ export async function renderSilentVideo(o: RenderVideoOptions): Promise<void> {
   });
 }
 
-export async function renderPoster(serveUrl: string, props: { title: string; subtitle: string }, out: string, scale: number): Promise<void> {
+export async function renderPoster(serveUrl: string, props: { title: string; subtitle: string; image?: string; theme?: Timeline['theme'] }, out: string, scale: number): Promise<void> {
   const composition = await selectComposition({ serveUrl, id: 'Poster', inputProps: props });
   await renderStill({ composition, serveUrl, output: out, inputProps: props, scale, imageFormat: 'png' });
 }

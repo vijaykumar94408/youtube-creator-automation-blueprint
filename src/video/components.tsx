@@ -1,6 +1,6 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import type { CaptionCue } from '../core/timeline';
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import type { CaptionCue, Theme } from '../core/timeline';
 
 /**
  * Visual building blocks for the vertical Short (designed in 1080x1920 space).
@@ -8,8 +8,12 @@ import type { CaptionCue } from '../core/timeline';
  * where the YouTube player overlays its buttons and title.
  */
 
-/** Slowly drifting colour glows over a dark gradient. Cheap to render (no CSS blur). */
-export const Background: React.FC = () => {
+export const DEFAULT_THEME: Theme = {
+  name: 'indigo', bg1: '#0b1120', bg2: '#312e81', glow1: 'rgba(99,102,241,0.55)', glow2: 'rgba(236,72,153,0.40)', accent: '#fde047',
+};
+
+/** Slowly drifting colour glows over a dark gradient, in the video's theme. Cheap to render (no CSS blur). */
+export const Background: React.FC<{ theme?: Theme }> = ({ theme = DEFAULT_THEME }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -21,51 +25,98 @@ export const Background: React.FC = () => {
     <AbsoluteFill
       style={{
         background:
-          `radial-gradient(circle at ${x1}% ${y1}%, rgba(99,102,241,0.55), transparent 42%),` +
-          `radial-gradient(circle at ${x2}% ${y2}%, rgba(236,72,153,0.40), transparent 46%),` +
-          'linear-gradient(160deg, #0b1120 0%, #1e1b4b 55%, #312e81 100%)',
+          `radial-gradient(circle at ${x1}% ${y1}%, ${theme.glow1}, transparent 42%),` +
+          `radial-gradient(circle at ${x2}% ${y2}%, ${theme.glow2}, transparent 46%),` +
+          `linear-gradient(160deg, ${theme.bg1} 0%, ${theme.bg2} 100%)`,
       }}
     />
   );
 };
 
-/** Thin progress bar along the top edge. */
-export const ProgressBar: React.FC = () => {
+/** Ken Burns moves, chosen per scene so consecutive scenes move differently. */
+const MOVES = [
+  { from: [1.08, 0, 0], to: [1.22, -2, -3] },
+  { from: [1.22, 3, 2], to: [1.08, -2, 0] },
+  { from: [1.1, -3, 0], to: [1.2, 3, -2] },
+  { from: [1.18, 0, 3], to: [1.08, 0, -3] },
+] as const;
+
+/**
+ * Full-screen picture behind a scene: fades/zooms in, keeps moving slowly (Ken Burns), and is darkened
+ * at the top and bottom so the title and captions stay readable.
+ */
+export const SceneImage: React.FC<{ file: string; index: number; durationInFrames: number; hook: boolean }> = ({ file, index, durationInFrames, hook }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const move = MOVES[index % MOVES.length]!;
+  const p = interpolate(frame, [0, durationInFrames], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const scale = interpolate(p, [0, 1], [move.from[0], move.to[0]]);
+  const x = interpolate(p, [0, 1], [move.from[1], move.to[1]]);
+  const y = interpolate(p, [0, 1], [move.from[2], move.to[2]]);
+  const fadeIn = interpolate(frame, [0, 8], [0, 1], { extrapolateRight: 'clamp' });
+  // The hook opens with a quick "punch-in" to grab attention in the first second.
+  const punch = hook ? interpolate(frame, [0, 10], [1.25, 1], { extrapolateRight: 'clamp' }) : 1;
   return (
-    <div style={{ position: 'absolute', top: 0, left: 0, height: 12, width: `${(100 * (frame + 1)) / durationInFrames}%`, background: '#fde047' }} />
+    <AbsoluteFill style={{ opacity: fadeIn, overflow: 'hidden' }}>
+      <Img
+        src={staticFile(file)}
+        style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${scale * punch}) translate(${x}%, ${y}%)` }}
+      />
+      <AbsoluteFill
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.05) 32%, rgba(0,0,0,0.05) 52%, rgba(0,0,0,0.65) 78%, rgba(0,0,0,0.8) 100%)',
+        }}
+      />
+    </AbsoluteFill>
   );
 };
 
-function titleSize(text: string): number {
-  if (text.length <= 12) return 132;
-  if (text.length <= 22) return 108;
-  return 88;
+/** Thin progress bar along the top edge. */
+export const ProgressBar: React.FC<{ color?: string }> = ({ color = DEFAULT_THEME.accent }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  return <div style={{ position: 'absolute', top: 0, left: 0, height: 12, width: `${(100 * (frame + 1)) / durationInFrames}%`, background: color }} />;
+};
+
+function titleSize(text: string, withImage: boolean): number {
+  const base = text.length <= 12 ? 132 : text.length <= 22 ? 108 : 88;
+  return withImage ? Math.round(base * 0.85) : base;
 }
 
-/** The scene's on-screen text: springs in, gently floats, fades out at the end of the scene. */
-export const SceneTitle: React.FC<{ text: string; durationInFrames: number }> = ({ text, durationInFrames }) => {
+/**
+ * The scene's on-screen text: springs in, gently floats, fades out at the end of the scene.
+ * Over a picture it sits high up on a dark card with an accent bar, so the picture stays visible.
+ */
+export const SceneTitle: React.FC<{ text: string; durationInFrames: number; withImage?: boolean; accent?: string }> = ({
+  text,
+  durationInFrames,
+  withImage = false,
+  accent = DEFAULT_THEME.accent,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (!text) return null;
   const enter = spring({ frame, fps, config: { damping: 14, stiffness: 120 } });
   const exit = interpolate(frame, [durationInFrames - 8, durationInFrames], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const float = Math.sin(frame / 18) * 6;
+  const card: React.CSSProperties = withImage
+    ? { background: 'rgba(2,6,23,0.62)', borderRadius: 32, padding: '28px 40px', borderLeft: `14px solid ${accent}` }
+    : {};
   return (
-    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'flex-start', paddingTop: 520 }}>
+    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'flex-start', paddingTop: withImage ? 250 : 520 }}>
       <div
         style={{
-          maxWidth: 900,
+          maxWidth: 920,
           textAlign: 'center',
           color: 'white',
           fontWeight: 800,
-          fontSize: titleSize(text),
+          fontSize: titleSize(text, withImage),
           lineHeight: 1.08,
           letterSpacing: -1,
           textShadow: '0 8px 30px rgba(0,0,0,0.45)',
           opacity: enter * exit,
           transform: `translateY(${(1 - enter) * 70 + float}px) scale(${0.88 + 0.12 * enter})`,
+          ...card,
         }}
       >
         {text}
@@ -75,7 +126,7 @@ export const SceneTitle: React.FC<{ text: string; durationInFrames: number }> = 
 };
 
 /** Burned-in captions: the active cue, with the word being spoken highlighted. */
-export const Captions: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
+export const Captions: React.FC<{ cues: CaptionCue[]; accent?: string }> = ({ cues, accent = DEFAULT_THEME.accent }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ms = (frame / fps) * 1000;
@@ -102,7 +153,7 @@ export const Captions: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
           const active = ms >= w.startMs && ms < w.endMs;
           const spoken = ms >= w.startMs;
           return (
-            <span key={i} style={{ color: active ? '#fde047' : spoken ? 'white' : 'rgba(255,255,255,0.75)' }}>
+            <span key={i} style={{ color: active ? accent : spoken ? 'white' : 'rgba(255,255,255,0.75)' }}>
               {w.display}
               {i < cue.words.length - 1 ? ' ' : ''}
             </span>

@@ -28,6 +28,37 @@ export interface TimelineScene {
   startFrame: number;
   durationInFrames: number;
   onScreenText: string;
+  /** Picture file name inside the package's images/ folder (served as a Remotion static file). */
+  image?: string;
+}
+
+/** Colours of one video, so that videos do not all look the same (D-061). */
+export interface Theme {
+  name: string;
+  bg1: string;
+  bg2: string;
+  glow1: string;
+  glow2: string;
+  /** Highlight colour: active caption word, progress bar, title accents. */
+  accent: string;
+}
+
+export const THEMES: Theme[] = [
+  { name: 'indigo', bg1: '#0b1120', bg2: '#312e81', glow1: 'rgba(99,102,241,0.55)', glow2: 'rgba(236,72,153,0.40)', accent: '#fde047' },
+  { name: 'ocean', bg1: '#021a2b', bg2: '#035c74', glow1: 'rgba(34,211,238,0.45)', glow2: 'rgba(59,130,246,0.40)', accent: '#facc15' },
+  { name: 'forest', bg1: '#06200f', bg2: '#14532d', glow1: 'rgba(74,222,128,0.40)', glow2: 'rgba(250,204,21,0.30)', accent: '#fde68a' },
+  { name: 'sunset', bg1: '#2a0a12', bg2: '#7c2d12', glow1: 'rgba(251,146,60,0.50)', glow2: 'rgba(244,63,94,0.40)', accent: '#fef08a' },
+  { name: 'violet', bg1: '#140a26', bg2: '#4c1d95', glow1: 'rgba(168,85,247,0.50)', glow2: 'rgba(56,189,248,0.35)', accent: '#a3e635' },
+  { name: 'teal', bg1: '#04201e', bg2: '#115e59', glow1: 'rgba(45,212,191,0.45)', glow2: 'rgba(251,191,36,0.30)', accent: '#fb923c' },
+];
+
+/** Stable theme per content id, or by name. */
+export function pickTheme(contentId: string, name?: string): Theme {
+  const named = name ? THEMES.find((t) => t.name === name) : undefined;
+  if (named) return named;
+  let h = 0;
+  for (const ch of contentId) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return THEMES[h % THEMES.length]!;
 }
 
 export interface Timeline {
@@ -41,6 +72,7 @@ export interface Timeline {
   durationMs: number;
   scenes: TimelineScene[];
   cues: CaptionCue[];
+  theme?: Theme;
 }
 
 export const FORMAT_SIZE: Record<'short' | 'long', { width: number; height: number }> = {

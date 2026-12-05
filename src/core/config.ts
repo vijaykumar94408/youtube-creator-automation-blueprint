@@ -34,6 +34,9 @@ const envSchema = z.object({
       .regex(/^UC[A-Za-z0-9_-]{22}$/, { error: 'must be a YouTube channel ID: "UC" followed by 22 characters' })
       .optional(),
   ),
+  PIXABAY_API_KEY: optionalString,
+  CLOUDFLARE_ACCOUNT_ID: z.preprocess(blankToUndefined, z.string().trim().regex(/^[0-9a-f]{32}$/, { error: 'must be the 32-character Cloudflare account ID' }).optional()),
+  CLOUDFLARE_API_TOKEN: optionalString,
   META_APP_ID: optionalString,
   META_APP_SECRET: optionalString,
   INSTAGRAM_ACCOUNT_ID: z.preprocess(
@@ -60,6 +63,8 @@ export interface AppConfig {
   logDir: string;
   youtube: { clientId?: string; clientSecret?: string; redirectUri?: string; channelId?: string };
   meta: { appId?: string; appSecret?: string; instagramAccountId?: string };
+  /** Picture sources (D-061). */
+  images: { pixabayKey?: string; cloudflareAccountId?: string; cloudflareToken?: string };
 }
 
 export interface LoadConfigOptions {
@@ -107,6 +112,7 @@ export function loadConfig(options: LoadConfigOptions = {}): AppConfig {
       channelId: e.YOUTUBE_CHANNEL_ID,
     },
     meta: { appId: e.META_APP_ID, appSecret: e.META_APP_SECRET, instagramAccountId: e.INSTAGRAM_ACCOUNT_ID },
+    images: { pixabayKey: e.PIXABAY_API_KEY, cloudflareAccountId: e.CLOUDFLARE_ACCOUNT_ID, cloudflareToken: e.CLOUDFLARE_API_TOKEN },
   };
 }
 
@@ -120,6 +126,9 @@ export function describeConfig(config: AppConfig): [label: string, value: string
     ['YOUTUBE_CLIENT_SECRET', describeSecret(config.youtube.clientSecret)],
     ['YOUTUBE_REDIRECT_URI', config.youtube.redirectUri ?? 'not set'],
     ['YOUTUBE_CHANNEL_ID', config.youtube.channelId ?? 'not set'],
+    ['PIXABAY_API_KEY', describeSecret(config.images.pixabayKey)],
+    ['CLOUDFLARE_ACCOUNT_ID', config.images.cloudflareAccountId ? 'set' : 'not set'],
+    ['CLOUDFLARE_API_TOKEN', describeSecret(config.images.cloudflareToken)],
     ['META_APP_ID', describeSecret(config.meta.appId)],
     ['META_APP_SECRET', describeSecret(config.meta.appSecret)],
     ['INSTAGRAM_ACCOUNT_ID', config.meta.instagramAccountId ? 'set' : 'not set'],

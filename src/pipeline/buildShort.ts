@@ -2,6 +2,8 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import path from 'node:path';
 import { buildNarrationTrack, buildSoundBed, checkLoudness, measureFileLoudness, muxFinal } from '../audio/mix.js';
 import { buildMusicBed, findTrack, musicProblems } from '../audio/music.js';
+import type { AppConfig } from '../core/config.js';
+import { IMAGES_DIR, resolveSceneImages, syncRightsManifest } from '../images/sources.js';
 import { defaultVoiceFor, narrate } from '../audio/narrator.js';
 import { checkCues, formatSrt, parseSrt } from '../captions/captions.js';
 import { loadPackage } from '../core/contentPackage.js';
@@ -28,6 +30,8 @@ export interface BuildShortOptions {
   concurrency: number;
   log: Logger;
   onProgress: Progress;
+  /** Needed only when the storyboard has scene pictures (API keys, D-061). */
+  config?: Pick<AppConfig, 'images'>;
 }
 
 export interface BuildShortResult {
@@ -66,8 +70,17 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
   );
   const audio: SceneAudio[] = clips.map((c) => ({ sceneId: c.id, wav: c.wav, durationMs: c.durationMs, words: c.words }));
 
-  // 2. Timeline + captions.
-  const { timeline, placements } = buildTimeline(pkg.storyboard, pkg.metadata, audio);
+  // 2. Scene pictures (downloaded once, then reused), recorded in the rights manifest.
+  const sceneImages = await resolveSceneImages(pkg.dir, pkg.storyboard, o.config ?? { images: {} }, { onProgress: step });
+  let imageNotes: string[] = [];
+  if (sceneImages.length) {
+    const sync = syncRightsManifest(pkg.dir, sceneImages);
+    step(`Pictures: ${sceneImages.length} scene(s)${sync.added.length ? `, rights manifest updated (${sync.added.join(', ')})` : ''}`);
+    if (sync.reviewReset) imageNotes = ['Pictures changed after the owner review, so the review in rights-manifest.json was reset. Review the new render.'];
+  }
+
+  // 3. Timeline + captions.
+  const { timeline, placements } = buildTimeline(pkg.storyboard, pkg.metadata, audio, new Map(sceneImages.map((i) => [i.sceneId, i.file])));
   writeFileSync(path.join(renderDir, 'timeline.json'), `${JSON.stringify(timeline, null, 2)}\n`, 'utf8');
   const captionsFile = path.join(pkg.dir, pkg.metadata.captions.file);
   writeFileSync(captionsFile, formatSrt(timeline.cues), 'utf8');
@@ -88,7 +101,7 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
 
   // 4. Frames.
   await prepareBrowser(step);
-  const serveUrl = await bundleVideo(step);
+  const serveUrl = await bundleVideo(step, sceneImages.length ? path.join(pkg.dir, IMAGES_DIR) : undefined);
   const scale = o.preview ? 0.5 : 1;
   const silent = path.join(renderDir, o.preview ? 'preview-540p.silent.mp4' : 'short.silent.mp4');
   await renderSilentVideo({ serveUrl, timeline, out: silent, scale, concurrency: o.concurrency, onProgress: step });
@@ -101,7 +114,7 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
 
   // 6. Poster.
   const poster = path.join(renderDir, o.preview ? 'poster-preview.png' : 'poster.png');
-  await renderPoster(serveUrl, { title: pkg.metadata.youtube.title, subtitle: '' }, poster, scale);
+  await renderPoster(serveUrl, { title: pkg.metadata.youtube.title, subtitle: '', image: timeline.scenes.find((s) => s.image)?.image, theme: timeline.theme }, poster, scale);
 
   // 7. Automated checks.
   const result = await probe(output);
@@ -115,6 +128,7 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
       ? [`metadata.json: youtube.description must include the voice credit: "${voice.credit}"`]
       : []),
     ...(music ? musicProblems(music.track, pkg.metadata.youtube.description) : []),
+    ...imageNotes,
     ...(music && !pkg.rights.assets.some((a) => a.id === music.track.id)
       ? [`rights-manifest.json: add the music track "${music.track.id}" as an asset`]
       : []),

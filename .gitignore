@@ -47,3 +47,7 @@ voice-samples/
 
 # Third-party MCP server clones (architecture upgrade 2026-12; not used yet, D-059)
 vendor/
+
+# Scene pictures are downloaded per package (D-061); only images/images.json (source + licence) is committed
+content/projects/*/images/*.jpg
+content/projects/*/images/*.png

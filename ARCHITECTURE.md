@@ -208,21 +208,16 @@ The owner's goal is to publish **several Shorts and one longer "trending informa
 
 ### Daily schedule and quota (D-052)
 
-The free API quota is 10,000 units per day:
+**Updated 2026-12-05 (D-060).** Uploads now have their own bucket: 100 per day, 1 per call. search.list also has its own bucket of 100 per day. Everything else shares 10,000 units per day.
 
-| Item | Units |
+| Item | Shared units |
 |---|---|
-| Long video: upload + SRT + thumbnail | 2,050 |
-| Short: upload + SRT | 2,000 |
-| Short: upload without SRT (captions are already burned in; YouTube adds automatic captions) | 1,600 |
-| Trend scan + status checks | about 50 |
+| Long video: SRT + thumbnail | 450 |
+| Short: SRT (+ optional custom thumbnail, allowed for Shorts since 2026-11-03) | 400 (450) |
+| Short without SRT (captions burned in) | 0 |
+| Trend scan + status checks | about 20 (searches use their own bucket) |
 
-That allows two plans:
-
-- **1 long video + 4 Shorts without SRT**: about 8,500 units.
-- **1 long video + 3 Shorts with SRT**: about 8,100 units.
-
-More uploads need the free quota-increase or audit request.
+So the API is no longer the limit. Even 1 long video + 20 Shorts with SRT fits (about 8,450 units). The real limits are now **owner review time**, **render time** (about 3 minutes per Short on this laptop) and **YouTube's repetitive-content policy**.
 
 Release times are spread with `publishAt`, for example 12:00, 17:00, 19:30 and 21:00 IST. Videos are uploaded once in the morning after the owner approves the batch.
 

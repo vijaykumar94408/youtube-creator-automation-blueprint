@@ -172,6 +172,7 @@ program
         concurrency,
         log,
         onProgress: (m) => console.log(`  ${m}`),
+        config,
       });
       console.log(`
 Output:   ${result.output}`);

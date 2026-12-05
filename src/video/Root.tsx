@@ -1,40 +1,46 @@
 import React from 'react';
 import { AbsoluteFill, Composition, Sequence } from 'remotion';
-import type { Timeline } from '../core/timeline';
-import { Background, Captions, ProgressBar, SceneTitle } from './components';
+import type { Theme, Timeline } from '../core/timeline';
+import { Background, Captions, DEFAULT_THEME, ProgressBar, SceneImage, SceneTitle } from './components';
 import { FONT_FAMILY, useFonts } from './fonts';
 
 export type ShortProps = { timeline: Timeline };
-export type PosterProps = { title: string; subtitle: string };
+export type PosterProps = { title: string; subtitle: string; image?: string; theme?: Theme };
 
-/** Vertical Short: background, per-scene titles, burned-in captions, progress bar. Audio is muxed later by FFmpeg. */
+/**
+ * Vertical Short: themed background, a moving picture per scene (when the storyboard has one), per-scene
+ * titles, burned-in captions and a progress bar. Audio is muxed later by FFmpeg.
+ */
 export const ShortVideo: React.FC<ShortProps> = ({ timeline }) => {
   useFonts();
+  const theme = timeline.theme ?? DEFAULT_THEME;
   return (
-    <AbsoluteFill style={{ fontFamily: FONT_FAMILY, backgroundColor: '#0b1120' }}>
-      <Background />
+    <AbsoluteFill style={{ fontFamily: FONT_FAMILY, backgroundColor: theme.bg1 }}>
+      <Background theme={theme} />
       {timeline.scenes.map((scene) => (
         <Sequence key={scene.id} name={scene.id} from={scene.startFrame} durationInFrames={scene.durationInFrames}>
-          <SceneTitle text={scene.onScreenText} durationInFrames={scene.durationInFrames} />
+          {scene.image ? <SceneImage file={scene.image} index={scene.index} durationInFrames={scene.durationInFrames} hook={scene.index === 0} /> : null}
+          <SceneTitle text={scene.onScreenText} durationInFrames={scene.durationInFrames} withImage={!!scene.image} accent={theme.accent} />
         </Sequence>
       ))}
-      <Captions cues={timeline.cues} />
-      <ProgressBar />
+      <Captions cues={timeline.cues} accent={theme.accent} />
+      <ProgressBar color={theme.accent} />
     </AbsoluteFill>
   );
 };
 
 /** Cover/poster still for review (Shorts covers are not reliably settable through the API). */
-export const Poster: React.FC<PosterProps> = ({ title, subtitle }) => {
+export const Poster: React.FC<PosterProps> = ({ title, subtitle, image, theme }) => {
   useFonts();
   return (
     <AbsoluteFill style={{ fontFamily: FONT_FAMILY }}>
-      <Background />
+      <Background theme={theme} />
+      {image ? <SceneImage file={image} index={0} durationInFrames={1} hook={false} /> : null}
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', padding: 90 }}>
         <div style={{ color: 'white', fontWeight: 800, fontSize: 124, lineHeight: 1.05, textAlign: 'center', textShadow: '0 10px 40px rgba(0,0,0,0.5)' }}>
           {title}
         </div>
-        {subtitle ? <div style={{ marginTop: 40, color: '#fde047', fontWeight: 600, fontSize: 60, textAlign: 'center' }}>{subtitle}</div> : null}
+        {subtitle ? <div style={{ marginTop: 40, color: theme?.accent ?? '#fde047', fontWeight: 600, fontSize: 60, textAlign: 'center' }}>{subtitle}</div> : null}
       </AbsoluteFill>
     </AbsoluteFill>
   );

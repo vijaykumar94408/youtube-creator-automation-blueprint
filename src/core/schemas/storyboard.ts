@@ -16,6 +16,18 @@ export const sceneSchema = z.object({
   onScreenText: z.string().optional(),
   /** Ids from rights-manifest.json `assets`. */
   assetIds: z.array(z.string()).default([]),
+  /**
+   * Picture shown full-screen behind this scene (D-061). Fetched once into images/<scene id>.jpg and
+   * recorded in rights-manifest.json as asset "img-<scene id>". Delete the file to fetch a new one.
+   */
+  image: z
+    .discriminatedUnion('source', [
+      /** Real photo from Pixabay: search words in English; `pick` chooses among the results (0 = first). */
+      z.object({ source: z.literal('pixabay'), query: z.string().min(2), pick: z.number().int().min(0).max(19).default(0) }),
+      /** AI picture (FLUX.1-schnell on Cloudflare Workers AI): describe the picture, not the text. */
+      z.object({ source: z.literal('ai'), prompt: z.string().min(10) }),
+    ])
+    .optional(),
 });
 
 export const storyboardSchema = z
@@ -27,6 +39,8 @@ export const storyboardSchema = z
     fps: z.union([z.literal(24), z.literal(25), z.literal(30), z.literal(60)]).default(30),
     targetDurationSec: z.number().positive(),
     scenes: z.array(sceneSchema).min(1),
+    /** Colour theme name (src/core/timeline.ts THEMES); default = picked from the content id. */
+    theme: z.enum(['indigo', 'ocean', 'forest', 'sunset', 'violet', 'teal']).optional(),
     /**
      * Optional background music from assets/music/tracks.json (D-057). The same id must also be an asset in
      * rights-manifest.json. Without it, the build uses the generated sine-tone bed.
