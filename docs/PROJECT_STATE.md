@@ -1,7 +1,8 @@
 # Project state / cross-account handoff
 
-**Last updated:** 2026-12-03
-**Current phase:** Phase 3 + 3b — **complete (2026-12-03)**. Phase 3: first real upload done and verified. Phase 3b: public / visibility / schedule options (D-040 to D-042). Both merged to `main`. **Now: Phase 4 "test & learn"** (D-047, branch `phase-4-test-and-learn`): multi-language Shorts, better visuals, batch review, analytics reports. **Done so far (2026-12-03):** Hindi voices installed; Piper and the Telugu voices installed; multi-language narrator (`src/audio/narrator.ts`); Devanagari and Telugu fonts; voice-credit check; Telugu sample render (`sample-te-short`) passes all checks and the glyphs were checked by eye; 81 tests. **Still waiting on the owner:** enable the YouTube Analytics API, and download Audio Library music. **Next for Claude:** better visuals and hooks, the batch flow, music mixing, the analytics report, then the round-1 batch of Shorts.
+**Last updated:** 2026-12-05 (late evening). **Latest summary:** see the section "2026-12-05 evening: owner review and quality upgrade (D-065, D-066)" near the end. Branch `phase-4-test-and-learn`.
+
+**Earlier summary (2026-12-03):** Phase 3 + 3b — **complete (2026-12-03)**. Phase 3: first real upload done and verified. Phase 3b: public / visibility / schedule options (D-040 to D-042). Both merged to `main`. **Now: Phase 4 "test & learn"** (D-047, branch `phase-4-test-and-learn`): multi-language Shorts, better visuals, batch review, analytics reports. **Done so far (2026-12-03):** Hindi voices installed; Piper and the Telugu voices installed; multi-language narrator (`src/audio/narrator.ts`); Devanagari and Telugu fonts; voice-credit check; Telugu sample render (`sample-te-short`) passes all checks and the glyphs were checked by eye; 81 tests. **Still waiting on the owner:** enable the YouTube Analytics API, and download Audio Library music. **Next for Claude:** better visuals and hooks, the batch flow, music mixing, the analytics report, then the round-1 batch of Shorts.
 
 **Working mode (D-023):** the owner asked Claude to work autonomously. Stop only for OAuth/account sign-in, credentials, any platform upload/publish/schedule/delete, or paid services.
 
@@ -181,6 +182,50 @@ Done and tested (2026-12-03):
 - **Quota facts verified (D-060):** uploads have their own 100/day bucket, so the 4-Shorts limit is gone. Unaudited uploads are no longer locked to private.
 - **Scene pictures (D-061):** Pixabay photos plus Cloudflare FLUX AI pictures, with zoom/pan motion and per-video colour themes. Tested by rendering the local sample `sample-visual-test` (sample only; its pictures are Windows wallpapers and are never published).
 - **Waiting on the owner:** the API keys. The owner creates a free Pixabay key and a free Cloudflare account (`docs/IMAGES_SETUP.md`) and puts them in `.env.local`. Then render `r2-en-octopus-hearts` (octopus v2 with real photos) for review.
+
+### 2026-12-05 evening: owner review and quality upgrade (D-065, D-066)
+
+**Built and tested** (97 unit tests pass):
+- **Satisfying loop Shorts** `r2-sat-bounce-01/02/03`, made with `build-loop`.
+  - All 3 were rendered at full quality and passed the automated checks.
+  - The owner reviewed them and said the ball **did not fill the circle fully**.
+  - Fixed: the ball now eases to the centre and grows to touch the ring all round (`src/core/bounce.ts`, with a test). Checked on the bounce-02 preview.
+  - The full 1080p renders must be redone: they still show the old ending.
+  - **Not uploaded.** The owner chose **unlisted first** for these Shorts.
+- **Study timer videos** (`build-timer`, D-065): FFmpeg-only Pomodoro video.
+  - Package `study-timer-2h-pomodoro` (25/5 × 4, 2:00:00), with thumbnail, chapters and captions, in the new "Study & Focus Timers" playlist.
+  - A 40 s preview was checked by eye (countdown, FOCUS label, session text).
+  - Full encode **not done yet**: it waits for the 5-hour encode. After it, check frames at 25:00 (BREAK) and 30:00 (Focus 2).
+- **Owner quality feedback (D-066).** The owner said:
+  - the round-1 voices and sound were poor;
+  - the Shorts look like "basic templates", not current YouTube/Instagram videos;
+  - they want AI photos and videos.
+- **Owner decisions:**
+  - free local voices (AI4Bharat Indic Parler-TTS for Hindi/Telugu, Kokoro for English);
+  - free AI pictures (Cloudflare FLUX) plus a few AI clips (Hugging Face ZeroGPU, about 5 GPU-min/day);
+  - keep the 4 round-1 Shorts unlisted and remake them; nothing is deleted.
+- **Upgrade part 1 done** (commit 3c9ce80):
+  - music ducks under the voice (sidechain);
+  - code-made "whoosh" at each scene change (`src/audio/sfx.ts`);
+  - trend-style captions: 3 words, heavy uppercase, black outline, the spoken word pops in the accent colour;
+  - `parler:` voice engine (`scripts/indic_parler_runner.py`, `scripts/setup-indic-tts.ps1`);
+  - `HF_TOKEN` setting.
+- **Python 3.11** installed (winget, user scope). The venv is in git-ignored `tools/indic-tts/venv` (CPU torch plus parler-tts).
+- Research reports (2026-12-05, from sub-agents; summarised in D-066):
+  - Shorts production specs: hook in 1 s, a cut every 2-3 s, music 20+ dB under the voice, 3-5 SFX per 30 s, 20-35 s length, and each simulation needs a different mechanic, not just new colours;
+  - free AI image/video options;
+  - free natural TTS.
+
+**5-hour device test video:**
+- `render/long.mp4` is still encoding (very slow; the laptop slept).
+- After it finishes: verify it, then get the owner's review, then the preview, then the owner's final yes, then upload (public, owner choice), then the playlist.
+
+**Owner actions now (in order):**
+1. Create the free accounts and put the keys in `.env.local` (`docs/IMAGES_SETUP.md` sections 1-3):
+   - Pixabay key;
+   - Cloudflare account ID and token;
+   - Hugging Face read token, after accepting the ai4bharat/indic-parler-tts terms.
+2. Then Claude runs `scripts/setup-indic-tts.ps1` (downloads 3.8 GB), makes Hindi/Telugu voice samples for the owner to choose from, and renders the octopus v2 Short with AI pictures for review.
 
 ## Next step
 
