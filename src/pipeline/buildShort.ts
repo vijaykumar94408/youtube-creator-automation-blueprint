@@ -100,7 +100,7 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
     step('Audio: narration track and generated sound bed ready');
   }
 
-  // Whoosh at every scene change (not at the very start), D-066.
+  // Soft blip at every picture change (not at the very start), D-066.
   const sfxWav = path.join(audioDir, 'sfx.wav');
   const cutsMs = timeline.scenes.flatMap((sc) => {
     const n = sc.images?.length ?? 1;

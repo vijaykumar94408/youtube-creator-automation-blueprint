@@ -80,7 +80,11 @@ export function checkLoudness(l: { integratedLufs: number; truePeakDb: number })
  * so plain normalisation would stop at ~-16 LUFS to protect peaks). Bed -> quiet stereo. Then mix.
  */
 const mixChain = (narr: number, bed: number, bedVolume: number, opts: MixOptions = {}, sfx?: number) => {
-  const narration = `[${narr}:a]pan=stereo|c0=c0|c1=c0,acompressor=threshold=-24dB:ratio=3:attack=5:release=150:makeup=3dB`;
+  // Voice clean-up (2026-12-06, owner heard "shh"): cut rumble and hiss, soften harsh "s/sh" sounds (de-esser)
+  // before the compressor, which would otherwise make them louder.
+  const narration =
+    `[${narr}:a]highpass=f=70,lowpass=f=11000,deesser=i=0.6:m=0.6:f=0.5:s=o,` +
+    `pan=stereo|c0=c0|c1=c0,acompressor=threshold=-24dB:ratio=3:attack=5:release=150:makeup=3dB`;
   const bedIn = `[${bed}:a]volume=${bedVolume},pan=stereo|c0=c0|c1=c0`;
   const sfxIn = sfx === undefined ? '' : `[${sfx}:a]volume=${opts.sfxVolume ?? 0.35},pan=stereo|c0=c0|c1=c0[fx];`;
   const inputs = sfx === undefined ? 2 : 3;
