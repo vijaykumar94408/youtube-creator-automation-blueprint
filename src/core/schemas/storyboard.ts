@@ -10,7 +10,13 @@ export const MAX_SHORT_SECONDS = 180;
 
 export const imageSpecSchema = z.discriminatedUnion('source', [
   /** Real photo from Pixabay: search words in English; `pick` chooses among the results (0 = first). */
-  z.object({ source: z.literal('pixabay'), query: z.string().min(2), pick: z.number().int().min(0).max(19).default(0) }),
+  z.object({
+    source: z.literal('pixabay'),
+    query: z.string().min(2),
+    pick: z.number().int().min(0).max(19).default(0),
+    /** Exact Pixabay photo id (checked by eye). When set, `query`/`pick` are only notes. */
+    id: z.number().int().positive().optional(),
+  }),
   /** AI picture (FLUX.1-schnell on Cloudflare Workers AI): describe the picture, not the text. */
   z.object({ source: z.literal('ai'), prompt: z.string().min(10) }),
 ]);

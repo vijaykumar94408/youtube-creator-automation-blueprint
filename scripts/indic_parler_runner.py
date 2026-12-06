@@ -28,7 +28,8 @@ def main() -> None:
     os.environ["HF_HUB_OFFLINE"] = "1"
     torch.set_num_threads(max(1, os.cpu_count() or 4))
     t0 = time.time()
-    model = ParlerTTSForConditionalGeneration.from_pretrained(MODEL).eval()
+    # bfloat16 halves the memory (about 1.8 GB instead of 3.6 GB), so it fits on an 8 GB laptop.
+    model = ParlerTTSForConditionalGeneration.from_pretrained(MODEL, torch_dtype=torch.bfloat16, low_cpu_mem_usage=True).eval()
     tok = AutoTokenizer.from_pretrained(MODEL)
     desc_tok = AutoTokenizer.from_pretrained(DESC_TOKENIZER)
     print(f"model loaded in {time.time() - t0:.0f}s", file=sys.stderr, flush=True)
@@ -44,7 +45,7 @@ def main() -> None:
                 prompt_input_ids=prompt.input_ids,
                 prompt_attention_mask=prompt.attention_mask,
             )
-        wav = audio.cpu().numpy().squeeze()
+        wav = audio.float().cpu().numpy().squeeze()
         sf.write(os.path.join(out_dir, f"{item['id']}.wav"), wav, model.config.sampling_rate)
         print(f"{item['id']}: {len(wav) / model.config.sampling_rate:.1f}s audio in {time.time() - t1:.0f}s", file=sys.stderr, flush=True)
 

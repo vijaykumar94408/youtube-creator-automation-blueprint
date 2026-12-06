@@ -22,17 +22,18 @@ if (-not $line) { throw 'HF_TOKEN is not set in .env.local. See docs/IMAGES_SETU
 $env:HF_TOKEN = ($line -split '=', 2)[1].Trim()
 
 $code = @'
-import os
+import json, os
 from huggingface_hub import snapshot_download
-from transformers import AutoConfig
 base = os.environ["INDIC_BASE"]
 snapshot_download("ai4bharat/indic-parler-tts", local_dir=os.path.join(base, "model"), token=os.environ["HF_TOKEN"])
-cfg = AutoConfig.from_pretrained(os.path.join(base, "model"))
-name = cfg.text_encoder._name_or_path
+with open(os.path.join(base, "model", "config.json"), encoding="utf-8") as f:
+    name = json.load(f)["text_encoder"]["_name_or_path"]
 snapshot_download(name, local_dir=os.path.join(base, "desc-tokenizer"), allow_patterns=["*.json", "*.model", "*.txt"])
 print("downloaded model and description tokenizer:", name)
 '@
 $env:INDIC_BASE = $base
 $code | & $venvPy -
+$rc = $LASTEXITCODE
 Remove-Item Env:HF_TOKEN
+if ($rc -ne 0) { throw "Download failed (exit code $rc). See the error above." }
 Write-Host 'Indic Parler-TTS is ready. Test: npm.cmd run creator -- voices'

@@ -68,7 +68,7 @@ interface PixabayHit {
   imageHeight: number;
 }
 
-export async function fetchPixabay(key: string, query: string, pick: number, fetchFn: FetchLike = fetch as unknown as FetchLike): Promise<{ bytes: Buffer; hit: PixabayHit }> {
+export async function fetchPixabay(key: string, query: string, pick: number, fetchFn: FetchLike = fetch as unknown as FetchLike, id?: number): Promise<{ bytes: Buffer; hit: PixabayHit }> {
   const params = new URLSearchParams({ key, q: query, image_type: 'photo', safesearch: 'true', per_page: '20', order: 'popular' });
   const search = async (orientation?: string) => {
     const p = new URLSearchParams(params);
@@ -77,10 +77,19 @@ export async function fetchPixabay(key: string, query: string, pick: number, fet
     if (!res.ok) throw new Error(`Pixabay search failed (HTTP ${res.status}). Check PIXABAY_API_KEY in .env.local.`);
     return ((await res.json()) as { hits?: PixabayHit[] }).hits ?? [];
   };
-  // Prefer upright photos for 9:16; fall back to any orientation.
-  let hits = await search('vertical');
-  if (hits.length <= pick) hits = await search();
-  const hit = hits[pick];
+  let hit: PixabayHit | undefined;
+  if (id) {
+    // An exact photo chosen by eye.
+    const res = await fetchFn(`https://pixabay.com/api/?${new URLSearchParams({ key, id: String(id) })}`);
+    if (!res.ok) throw new Error(`Pixabay lookup of photo ${id} failed (HTTP ${res.status}).`);
+    hit = ((await res.json()) as { hits?: PixabayHit[] }).hits?.[0];
+    if (!hit) throw new Error(`Pixabay photo ${id} was not found (removed?). Choose another photo.`);
+  } else {
+    // Prefer upright photos for 9:16; fall back to any orientation.
+    let hits = await search('vertical');
+    if (hits.length <= pick) hits = await search();
+    hit = hits[pick];
+  }
   if (!hit) throw new Error(`Pixabay found no photo for "${query}" (pick ${pick}). Try other search words.`);
   const img = await fetchFn(hit.largeImageURL);
   if (!img.ok) throw new Error(`Pixabay image download failed (HTTP ${img.status}).`);
@@ -170,7 +179,7 @@ export async function resolveSceneImages(
       const key = config.images.pixabayKey;
       if (!key) throw new Error('PIXABAY_API_KEY is not set in .env.local (see docs/IMAGES_SETUP.md).');
       o.onProgress?.(`Picture "${slot}": Pixabay photo "${spec.query}"`);
-      const r = await fetchPixabay(key, spec.query, spec.pick, o.fetchFn);
+      const r = await fetchPixabay(key, spec.query, spec.pick, o.fetchFn, spec.id);
       bytes = r.bytes;
       asset = pixabayAsset(slot, file, r.hit);
     } else {
