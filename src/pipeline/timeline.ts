@@ -31,7 +31,7 @@ export function buildTimeline(
   metadata: Metadata,
   audio: readonly SceneAudio[],
   /** Scene id -> picture file name in images/. */
-  images: ReadonlyMap<string, string> = new Map(),
+  images: ReadonlyMap<string, readonly string[]> = new Map(),
 ): { timeline: Timeline; placements: AudioPlacement[] } {
   const fps = storyboard.fps;
   const msPerFrame = 1000 / fps;
@@ -53,7 +53,7 @@ export function buildTimeline(
       const shifted = attachDisplayText(scene.narration, a.words).map((w) => ({ ...w, startMs: Math.round(w.startMs + offset) }));
       wordGroups.push(addEndTimes(shifted, Math.round(offset + a.durationMs)));
     }
-    scenes.push({ id: scene.id, index, startFrame: frame, durationInFrames, onScreenText: scene.onScreenText ?? '', ...(images.has(scene.id) ? { image: images.get(scene.id) } : {}) });
+    scenes.push({ id: scene.id, index, startFrame: frame, durationInFrames, onScreenText: scene.onScreenText ?? '', ...(images.get(scene.id)?.length ? { image: images.get(scene.id)![0], images: [...images.get(scene.id)!] } : {}) });
     frame += durationInFrames;
   });
 

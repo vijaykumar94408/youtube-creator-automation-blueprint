@@ -21,7 +21,15 @@ export const ShortVideo: React.FC<ShortProps> = ({ timeline }) => {
       <Background theme={theme} />
       {timeline.scenes.map((scene) => (
         <Sequence key={scene.id} name={scene.id} from={scene.startFrame} durationInFrames={scene.durationInFrames}>
-          {scene.image ? <SceneImage file={scene.image} index={scene.index} durationInFrames={scene.durationInFrames} hook={scene.index === 0} /> : null}
+          {(scene.images ?? (scene.image ? [scene.image] : [])).map((file, k, all) => {
+            const from = Math.round((k * scene.durationInFrames) / all.length);
+            const to = Math.round(((k + 1) * scene.durationInFrames) / all.length);
+            return (
+              <Sequence key={file} from={from} durationInFrames={to - from}>
+                <SceneImage file={file} index={scene.index * 4 + k} durationInFrames={to - from} hook={scene.index === 0 && k === 0} />
+              </Sequence>
+            );
+          })}
           <SceneTitle text={scene.onScreenText} durationInFrames={scene.durationInFrames} withImage={!!scene.image} accent={theme.accent} />
         </Sequence>
       ))}

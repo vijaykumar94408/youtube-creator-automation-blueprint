@@ -25,6 +25,8 @@ type Asset = RightsManifest['assets'][number];
 
 export interface SceneImage {
   sceneId: string;
+  /** Picture slot: the scene id for the first picture, then "<scene id>-2", "-3", ... */
+  slot: string;
   /** File name inside images/. */
   file: string;
   asset: Asset;
@@ -150,14 +152,15 @@ export async function resolveSceneImages(
   const out: SceneImage[] = [];
   let changed = false;
 
-  for (const scene of storyboard.scenes) {
-    const spec = scene.image;
-    if (!spec) continue;
-    const file = `${scene.id}.jpg`;
+  const slots = storyboard.scenes.flatMap((scene) =>
+    scene.image ? [{ sceneId: scene.id, slot: scene.id, spec: scene.image }, ...(scene.moreImages ?? []).map((spec, i) => ({ sceneId: scene.id, slot: `${scene.id}-${i + 2}`, spec }))] : [],
+  );
+  for (const { sceneId, slot, spec } of slots) {
+    const file = `${slot}.jpg`;
     const hash = specHash(spec);
-    const existing = records.find((r) => r.sceneId === scene.id);
+    const existing = records.find((r) => r.sceneId === slot);
     if (existing && existing.specHash === hash && existsSync(path.join(dir, existing.file))) {
-      out.push({ sceneId: scene.id, file: existing.file, asset: existing.asset });
+      out.push({ sceneId, slot, file: existing.file, asset: existing.asset });
       continue;
     }
     mkdirSync(dir, { recursive: true });
@@ -166,24 +169,24 @@ export async function resolveSceneImages(
     if (spec.source === 'pixabay') {
       const key = config.images.pixabayKey;
       if (!key) throw new Error('PIXABAY_API_KEY is not set in .env.local (see docs/IMAGES_SETUP.md).');
-      o.onProgress?.(`Picture for "${scene.id}": Pixabay photo "${spec.query}"`);
+      o.onProgress?.(`Picture "${slot}": Pixabay photo "${spec.query}"`);
       const r = await fetchPixabay(key, spec.query, spec.pick, o.fetchFn);
       bytes = r.bytes;
-      asset = pixabayAsset(scene.id, file, r.hit);
+      asset = pixabayAsset(slot, file, r.hit);
     } else {
       const { cloudflareAccountId: acc, cloudflareToken: token } = config.images;
       if (!acc || !token) throw new Error('CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN are not set in .env.local (see docs/IMAGES_SETUP.md).');
-      o.onProgress?.(`Picture for "${scene.id}": AI image`);
+      o.onProgress?.(`Picture "${slot}": AI image`);
       bytes = await generateFlux(acc, token, spec.prompt, o.fetchFn);
-      asset = aiAsset(scene.id, file, spec.prompt);
+      asset = aiAsset(slot, file, spec.prompt);
     }
     writeFileSync(path.join(dir, file), bytes);
-    const record: ImageRecord = { sceneId: scene.id, file, specHash: hash, source: spec.source, fetchedAt: (o.now ?? new Date()).toISOString(), sha256: sha256(bytes), asset };
-    const i = records.findIndex((r) => r.sceneId === scene.id);
+    const record: ImageRecord = { sceneId: slot, file, specHash: hash, source: spec.source, fetchedAt: (o.now ?? new Date()).toISOString(), sha256: sha256(bytes), asset };
+    const i = records.findIndex((r) => r.sceneId === slot);
     if (i >= 0) records[i] = record;
     else records.push(record);
     changed = true;
-    out.push({ sceneId: scene.id, file, asset });
+    out.push({ sceneId, slot, file, asset });
   }
   if (changed) writeFileSync(manifestFile, `${JSON.stringify({ images: records }, null, 2)}\n`, 'utf8');
   return out;

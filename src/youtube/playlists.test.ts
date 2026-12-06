@@ -50,4 +50,14 @@ describe('playlists', () => {
     expect(JSON.parse(readFileSync(path.join(root, 'playlists.json'), 'utf8')).playlists[0].youtubeId).toBe('PL0');
     expect((await planPlaylists(api, root, projects)).actions).toEqual([]);
   });
+
+  it('never creates an empty playlist', async () => {
+    const { root, projects } = setup();
+    writeFileSync(
+      path.join(root, 'playlists.json'),
+      JSON.stringify({ schemaVersion: 1, playlists: [{ key: 'later', title: 'Later', contentIds: ['not-yet'] }, { key: 'facts', title: 'Did you know?', contentIds: ['a'] }] }),
+    );
+    const plan = await planPlaylists(fakeApi(), root, projects);
+    expect(plan.actions.map((a) => `${a.kind}:${a.key}`)).toEqual(['create:facts', 'add:facts']);
+  });
 });

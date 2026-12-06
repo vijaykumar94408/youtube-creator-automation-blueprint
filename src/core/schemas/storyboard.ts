@@ -8,6 +8,13 @@ export const ASPECT_RATIO: Record<VideoFormat, '9:16' | '16:9'> = { short: '9:16
 /** YouTube Shorts can be up to 3 minutes; re-check before relying on it. */
 export const MAX_SHORT_SECONDS = 180;
 
+export const imageSpecSchema = z.discriminatedUnion('source', [
+  /** Real photo from Pixabay: search words in English; `pick` chooses among the results (0 = first). */
+  z.object({ source: z.literal('pixabay'), query: z.string().min(2), pick: z.number().int().min(0).max(19).default(0) }),
+  /** AI picture (FLUX.1-schnell on Cloudflare Workers AI): describe the picture, not the text. */
+  z.object({ source: z.literal('ai'), prompt: z.string().min(10) }),
+]);
+
 export const sceneSchema = z.object({
   id: z.string().min(1),
   durationSec: z.number().positive().max(600),
@@ -20,14 +27,12 @@ export const sceneSchema = z.object({
    * Picture shown full-screen behind this scene (D-061). Fetched once into images/<scene id>.jpg and
    * recorded in rights-manifest.json as asset "img-<scene id>". Delete the file to fetch a new one.
    */
-  image: z
-    .discriminatedUnion('source', [
-      /** Real photo from Pixabay: search words in English; `pick` chooses among the results (0 = first). */
-      z.object({ source: z.literal('pixabay'), query: z.string().min(2), pick: z.number().int().min(0).max(19).default(0) }),
-      /** AI picture (FLUX.1-schnell on Cloudflare Workers AI): describe the picture, not the text. */
-      z.object({ source: z.literal('ai'), prompt: z.string().min(10) }),
-    ])
-    .optional(),
+  image: imageSpecSchema.optional(),
+  /**
+   * Extra pictures for the same scene (D-066): the scene cuts between `image` and these evenly, so a long
+   * sentence still gets a new picture every 2-3 s. Saved as images/<scene id>-2.jpg, -3, -4.
+   */
+  moreImages: z.array(imageSpecSchema).max(3).optional(),
 });
 
 export const storyboardSchema = z

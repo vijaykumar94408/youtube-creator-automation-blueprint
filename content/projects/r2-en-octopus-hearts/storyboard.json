@@ -21,10 +21,16 @@
         "font-inter"
       ],
       "image": {
-        "source": "pixabay",
-        "query": "octopus",
-        "pick": 0
-      }
+        "source": "ai",
+        "prompt": "a red octopus with three glowing hearts visible through its translucent body, dark deep-sea background, bioluminescent glow, centered subject, vertical 9:16 composition, cinematic lighting, highly detailed"
+      },
+      "moreImages": [
+        {
+          "source": "pixabay",
+          "query": "octopus",
+          "pick": 7
+        }
+      ]
     },
     {
       "id": "reveal",
@@ -38,8 +44,8 @@
       ],
       "image": {
         "source": "pixabay",
-        "query": "octopus underwater",
-        "pick": 1
+        "query": "octopus",
+        "pick": 5
       }
     },
     {
@@ -53,10 +59,16 @@
         "font-inter"
       ],
       "image": {
-        "source": "pixabay",
-        "query": "octopus close up",
-        "pick": 0
-      }
+        "source": "ai",
+        "prompt": "two small glowing red hearts beating inside a translucent octopus head, scientific x-ray illustration, deep blue background, centered subject, vertical 9:16 composition, cinematic lighting, highly detailed"
+      },
+      "moreImages": [
+        {
+          "source": "pixabay",
+          "query": "octopus",
+          "pick": 10
+        }
+      ]
     },
     {
       "id": "body-heart",
@@ -69,10 +81,16 @@
         "font-inter"
       ],
       "image": {
-        "source": "pixabay",
-        "query": "octopus swimming",
-        "pick": 0
-      }
+        "source": "ai",
+        "prompt": "one large glowing heart pumping blue blood through branching vessels inside a translucent octopus, scientific illustration, dark background, centered subject, vertical 9:16 composition, cinematic lighting, highly detailed"
+      },
+      "moreImages": [
+        {
+          "source": "pixabay",
+          "query": "octopus",
+          "pick": 3
+        }
+      ]
     },
     {
       "id": "blue-blood",
@@ -86,8 +104,18 @@
       ],
       "image": {
         "source": "ai",
-        "prompt": "a single glowing drop of deep blue liquid falling into dark ocean water, macro photograph"
-      }
+        "prompt": "a single glowing drop of deep blue liquid falling into dark ocean water, macro photograph, centered subject, vertical 9:16 composition, cinematic lighting, highly detailed"
+      },
+      "moreImages": [
+        {
+          "source": "ai",
+          "prompt": "shiny copper metal surface with blue-green patina, extreme macro photograph, centered subject, vertical 9:16 composition, cinematic lighting, highly detailed"
+        },
+        {
+          "source": "ai",
+          "prompt": "red human blood cells floating, microscope macro, warm red tones, centered subject, vertical 9:16 composition, cinematic lighting, highly detailed"
+        }
+      ]
     },
     {
       "id": "close",
@@ -101,8 +129,8 @@
       ],
       "image": {
         "source": "pixabay",
-        "query": "octopus tentacles",
-        "pick": 0
+        "query": "octopus",
+        "pick": 2
       }
     }
   ],

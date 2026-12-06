@@ -81,7 +81,7 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
   }
 
   // 3. Timeline + captions.
-  const { timeline, placements } = buildTimeline(pkg.storyboard, pkg.metadata, audio, new Map(sceneImages.map((i) => [i.sceneId, i.file])));
+  const { timeline, placements } = buildTimeline(pkg.storyboard, pkg.metadata, audio, sceneImages.reduce((m, i) => m.set(i.sceneId, [...(m.get(i.sceneId) ?? []), i.file]), new Map<string, string[]>()));
   writeFileSync(path.join(renderDir, 'timeline.json'), `${JSON.stringify(timeline, null, 2)}\n`, 'utf8');
   const captionsFile = path.join(pkg.dir, pkg.metadata.captions.file);
   writeFileSync(captionsFile, formatSrt(timeline.cues), 'utf8');
@@ -102,7 +102,11 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
 
   // Whoosh at every scene change (not at the very start), D-066.
   const sfxWav = path.join(audioDir, 'sfx.wav');
-  const cutsMs = timeline.scenes.slice(1).map((sc) => Math.round((sc.startFrame / timeline.fps) * 1000));
+  const cutsMs = timeline.scenes.flatMap((sc) => {
+    const n = sc.images?.length ?? 1;
+    const starts = Array.from({ length: n }, (_, k) => sc.startFrame + Math.round((k * sc.durationInFrames) / n));
+    return starts.map((f) => Math.round((f / timeline.fps) * 1000));
+  }).filter((ms) => ms > 0);
   writeSfxTrack(cutsMs, timeline.durationMs, sfxWav);
 
   // 4. Frames.

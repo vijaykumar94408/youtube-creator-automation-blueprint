@@ -1,0 +1,25 @@
+{
+  "platform": "youtube",
+  "contentId": "device-test-5h",
+  "videoId": "6ttvtyoyXEU",
+  "channelId": "UCILCkgkKE0UvOCqHz_P2UMA",
+  "url": "https://www.youtube.com/watch?v=6ttvtyoyXEU",
+  "approvalCode": "41F4-6E83-1840",
+  "videoSha256": "f31bd8c08056be95b405e10b2ef93137d43bfcd720c32748aacb20519ae2474f",
+  "requestedPrivacy": "public",
+  "uploadedAt": "2026-12-05T17:34:11.727Z",
+  "captions": {
+    "id": "AUieDabpzQ0tjSMUrpgv5fMTk-tVP1lSWuXt79U5Btyn",
+    "language": "en",
+    "uploadedAt": "2026-12-05T17:34:13.445Z"
+  },
+  "thumbnail": {
+    "setAt": "2026-12-05T17:34:17.978Z"
+  },
+  "lastStatus": {
+    "checkedAt": "2026-12-05T17:34:44.670Z",
+    "privacyStatus": "public",
+    "uploadStatus": "uploaded",
+    "processingStatus": "processing"
+  }
+}

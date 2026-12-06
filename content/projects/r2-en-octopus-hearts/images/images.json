@@ -1,0 +1,241 @@
+{
+  "images": [
+    {
+      "sceneId": "hook",
+      "file": "hook.jpg",
+      "specHash": "5fe945a22bad09ab",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-05T17:32:23.143Z",
+      "sha256": "788b1c17d2f6d36b3aa1377aae3177b7e1425ff1ee81d94f86cdd8264582783c",
+      "asset": {
+        "id": "img-hook",
+        "type": "image",
+        "file": "images/hook.jpg",
+        "description": "Photo for scene \"hook\": octopus, glow, bioluminescence, underwater, creature, nature, sea, tentacles, octopus, octopus, octopus, octopus, octopus, tentacles (Pixabay https://pixabay.com/photos/octopus-glow-bioluminescence-8562474/)",
+        "origin": "licensed",
+        "creator": "Edgar117 (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "hook-2",
+      "file": "hook-2.jpg",
+      "specHash": "5b55a90bf283698c",
+      "source": "ai",
+      "fetchedAt": "2026-12-05T17:32:28.593Z",
+      "sha256": "be47690716e40d7b128311e11c676fc754471943a57d73c297c5e453bc47075e",
+      "asset": {
+        "id": "img-hook-2",
+        "type": "image",
+        "file": "images/hook-2.jpg",
+        "description": "AI picture for scene \"hook-2\". Prompt: a red octopus with three glowing hearts visible through its translucent body, dark deep-sea background, bioluminescent glow, centered subject, vertical 9:16 composition, cinematic lighting, highly detailed, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "reveal",
+      "file": "reveal.jpg",
+      "specHash": "4e785112de097f81",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-05T17:32:33.020Z",
+      "sha256": "cfe83e40ff10e48f8c0183a0fc2d313ce91b1fb973381602c38afd8c94134995",
+      "asset": {
+        "id": "img-reveal",
+        "type": "image",
+        "file": "images/reveal.jpg",
+        "description": "Photo for scene \"reveal\": octopus, sea life underwater, ocean, fauna, water, invertebrate, biology, animal, wildlife, zoology, zoo, purple, giant octopus, sea, nature, diving, deep, octopus, octopus, octopus, octopus, octopus (Pixabay https://pixabay.com/photos/octopus-sea-life-underwater-ocean-3232758/)",
+        "origin": "licensed",
+        "creator": "ErikTanghe (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "gill-hearts",
+      "file": "gill-hearts.jpg",
+      "specHash": "43e22cf715f8a25c",
+      "source": "ai",
+      "fetchedAt": "2026-12-05T17:32:40.712Z",
+      "sha256": "1f3dc8799712d72563cd5cb068ea16bae4a79543b82879f49df52961a348a55e",
+      "asset": {
+        "id": "img-gill-hearts",
+        "type": "image",
+        "file": "images/gill-hearts.jpg",
+        "description": "AI picture for scene \"gill-hearts\". Prompt: two small glowing red hearts beating inside a translucent octopus head, scientific x-ray illustration, deep blue background, centered subject, vertical 9:16 composition, cinematic lighting, highly detailed, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "gill-hearts-2",
+      "file": "gill-hearts-2.jpg",
+      "specHash": "630c8ed02eb362fd",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-05T17:32:44.262Z",
+      "sha256": "cf47dbe665cc6030b30de0541d0295deb5bceffbc52477bfb3e8ce6bdc68ee49",
+      "asset": {
+        "id": "img-gill-hearts-2",
+        "type": "image",
+        "file": "images/gill-hearts-2.jpg",
+        "description": "Photo for scene \"gill-hearts-2\": octopus, underwater, sea creatures, aquatic life, suction cups, maritime, squid, octopus, octopus, octopus, octopus, octopus, squid (Pixabay https://pixabay.com/photos/octopus-underwater-sea-creatures-1025738/)",
+        "origin": "licensed",
+        "creator": "jusch (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "body-heart",
+      "file": "body-heart.jpg",
+      "specHash": "959431d683a42288",
+      "source": "ai",
+      "fetchedAt": "2026-12-05T17:32:51.304Z",
+      "sha256": "c0dd6280be8da9d0137f58cf35a93cd62957d5eef9f58bebdbb5431b78d5a789",
+      "asset": {
+        "id": "img-body-heart",
+        "type": "image",
+        "file": "images/body-heart.jpg",
+        "description": "AI picture for scene \"body-heart\". Prompt: one large glowing heart pumping blue blood through branching vessels inside a translucent octopus, scientific illustration, dark background, centered subject, vertical 9:16 composition, cinematic lighting, highly detailed, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "body-heart-2",
+      "file": "body-heart-2.jpg",
+      "specHash": "65026eb7fd7d62da",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-05T17:32:53.965Z",
+      "sha256": "788b1c17d2f6d36b3aa1377aae3177b7e1425ff1ee81d94f86cdd8264582783c",
+      "asset": {
+        "id": "img-body-heart-2",
+        "type": "image",
+        "file": "images/body-heart-2.jpg",
+        "description": "Photo for scene \"body-heart-2\": octopus, glow, bioluminescence, underwater, creature, nature, sea, tentacles, octopus, octopus, octopus, octopus, octopus, tentacles (Pixabay https://pixabay.com/photos/octopus-glow-bioluminescence-8562474/)",
+        "origin": "licensed",
+        "creator": "Edgar117 (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "blue-blood",
+      "file": "blue-blood.jpg",
+      "specHash": "4a326f6d48260471",
+      "source": "ai",
+      "fetchedAt": "2026-12-05T17:32:59.754Z",
+      "sha256": "e29d577e5fa67915258965645ee56e7268954f31dc9cae27964a364ad8df7d78",
+      "asset": {
+        "id": "img-blue-blood",
+        "type": "image",
+        "file": "images/blue-blood.jpg",
+        "description": "AI picture for scene \"blue-blood\". Prompt: a single glowing drop of deep blue liquid falling into dark ocean water, macro photograph, centered subject, vertical 9:16 composition, cinematic lighting, highly detailed, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "blue-blood-2",
+      "file": "blue-blood-2.jpg",
+      "specHash": "0dac5b1b960a8a12",
+      "source": "ai",
+      "fetchedAt": "2026-12-05T17:33:08.550Z",
+      "sha256": "43961f6a968cf798c88bf4351a6290aca9f045c31e628cc5c46b3da968a07958",
+      "asset": {
+        "id": "img-blue-blood-2",
+        "type": "image",
+        "file": "images/blue-blood-2.jpg",
+        "description": "AI picture for scene \"blue-blood-2\". Prompt: shiny copper metal surface with blue-green patina, extreme macro photograph, centered subject, vertical 9:16 composition, cinematic lighting, highly detailed, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "blue-blood-3",
+      "file": "blue-blood-3.jpg",
+      "specHash": "51ee32de2e96f6b8",
+      "source": "ai",
+      "fetchedAt": "2026-12-05T17:33:14.500Z",
+      "sha256": "d411f74a64ba948df03904d5f20b5be37760461d8fc0ad3f8be922947b4f02fc",
+      "asset": {
+        "id": "img-blue-blood-3",
+        "type": "image",
+        "file": "images/blue-blood-3.jpg",
+        "description": "AI picture for scene \"blue-blood-3\". Prompt: red human blood cells floating, microscope macro, warm red tones, centered subject, vertical 9:16 composition, cinematic lighting, highly detailed, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "close",
+      "file": "close.jpg",
+      "specHash": "fe6b7d9089a8740c",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-05T17:33:17.678Z",
+      "sha256": "788b1c17d2f6d36b3aa1377aae3177b7e1425ff1ee81d94f86cdd8264582783c",
+      "asset": {
+        "id": "img-close",
+        "type": "image",
+        "file": "images/close.jpg",
+        "description": "Photo for scene \"close\": octopus, glow, bioluminescence, underwater, creature, nature, sea, tentacles, octopus, octopus, octopus, octopus, octopus, tentacles (Pixabay https://pixabay.com/photos/octopus-glow-bioluminescence-8562474/)",
+        "origin": "licensed",
+        "creator": "Edgar117 (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    }
+  ]
+}

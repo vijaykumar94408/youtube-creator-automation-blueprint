@@ -51,13 +51,13 @@
     "rationale": "No AI voice or AI visuals: the owner's logo animation, a code-drawn clock, and licensed music."
   },
   "review": {
-    "reviewer": null,
-    "reviewedOn": null,
-    "factualClaimsChecked": false,
-    "rightsChecked": false,
-    "captionsChecked": false,
-    "disclosureChecked": false,
-    "childSafetyChecked": false,
-    "finalRenderChecked": false
+    "reviewer": "Channel owner (LEARNwithVIAN)",
+    "reviewedOn": "2026-12-05",
+    "factualClaimsChecked": true,
+    "rightsChecked": true,
+    "captionsChecked": true,
+    "disclosureChecked": true,
+    "childSafetyChecked": true,
+    "finalRenderChecked": true
   }
 }

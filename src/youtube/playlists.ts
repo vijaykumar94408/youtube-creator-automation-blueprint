@@ -105,8 +105,8 @@ export async function planPlaylists(api: PlaylistApi, contentRoot: string, proje
   const notPublic = new Set<string>();
   for (const p of data.playlists) {
     const found = p.youtubeId ? existing.find((e) => e.id === p.youtubeId) : existing.find((e) => e.title === p.title);
-    if (!found) actions.push({ kind: 'create', key: p.key, title: p.title, privacy: p.privacy });
     const inList = found ? new Set(await api.listPlaylistVideoIds(found.id)) : new Set<string>();
+    const adds: PlaylistAction[] = [];
     for (const contentId of p.contentIds) {
       const state = readState(path.join(projectsDir, contentId));
       if (!state) {
@@ -120,8 +120,11 @@ export async function planPlaylists(api: PlaylistApi, contentRoot: string, proje
         continue;
       }
       const meta = JSON.parse(readFileSync(path.join(projectsDir, contentId, 'metadata.json'), 'utf8')) as { youtube: { title: string } };
-      actions.push({ kind: 'add', key: p.key, playlistTitle: p.title, contentId, videoId: state.videoId, videoTitle: meta.youtube.title });
+      adds.push({ kind: 'add', key: p.key, playlistTitle: p.title, contentId, videoId: state.videoId, videoTitle: meta.youtube.title });
     }
+    // Never create an empty playlist (owner choice 2026-12-05): create it together with its first video.
+    if (!found && adds.length) actions.push({ kind: 'create', key: p.key, title: p.title, privacy: p.privacy });
+    actions.push(...adds);
   }
   const approvalCode = codeFor(actions);
   return { actions, notUploaded: [...notUploaded], notPublic: [...notPublic], quotaUnits: actions.length * 50, approvalCode };

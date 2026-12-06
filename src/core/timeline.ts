@@ -30,6 +30,8 @@ export interface TimelineScene {
   onScreenText: string;
   /** Picture file name inside the package's images/ folder (served as a Remotion static file). */
   image?: string;
+  /** All pictures of the scene in order (first = image); the scene cuts between them evenly. */
+  images?: string[];
 }
 
 /** Colours of one video, so that videos do not all look the same (D-061). */
