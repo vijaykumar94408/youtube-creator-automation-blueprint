@@ -21,6 +21,20 @@ MODEL = os.path.join(BASE, "model")
 DESC_TOKENIZER = os.path.join(BASE, "desc-tokenizer")
 
 
+def quantize_linears(module: torch.nn.Module) -> None:
+    """Replace each nn.Linear by a dynamic int8 Linear, one at a time (keeps peak memory low)."""
+    from torch.ao.nn.quantized.dynamic import Linear as QLinear
+    from torch.ao.quantization import default_dynamic_qconfig
+
+    for name, child in list(module.named_children()):
+        if type(child) is torch.nn.Linear:
+            child = child.float()
+            child.qconfig = default_dynamic_qconfig
+            setattr(module, name, QLinear.from_float(child))
+        else:
+            quantize_linears(child)
+
+
 def main() -> None:
     request_file, out_dir = sys.argv[1], sys.argv[2]
     with open(request_file, encoding="utf-8") as f:
@@ -28,8 +42,11 @@ def main() -> None:
     os.environ["HF_HUB_OFFLINE"] = "1"
     torch.set_num_threads(max(1, os.cpu_count() or 4))
     t0 = time.time()
-    # bfloat16 halves the memory (about 1.8 GB instead of 3.6 GB), so it fits on an 8 GB laptop.
+    # Load in bfloat16 (about 1.8 GB instead of 3.6 GB), then turn every Linear layer into int8 one at a time
+    # (dynamic quantisation): fits an 8 GB laptop and runs much faster than bfloat16 on CPUs without bf16 units.
     model = ParlerTTSForConditionalGeneration.from_pretrained(MODEL, torch_dtype=torch.bfloat16, low_cpu_mem_usage=True).eval()
+    quantize_linears(model)
+    model.float()  # the remaining small layers (embeddings, codec convolutions) back to float32
     tok = AutoTokenizer.from_pretrained(MODEL)
     desc_tok = AutoTokenizer.from_pretrained(DESC_TOKENIZER)
     print(f"model loaded in {time.time() - t0:.0f}s", file=sys.stderr, flush=True)
