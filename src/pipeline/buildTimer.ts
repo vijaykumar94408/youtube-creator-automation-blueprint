@@ -153,7 +153,7 @@ export async function buildTimer(o: BuildTimerOptions) {
   ]);
   const result = await probe(output);
   const loudness = await measureFileLoudness(output);
-  const problems = [...checkRender(result, { width: 1920, height: 1080, fps: 25, durationSec: lengthSec }), ...checkLoudness(loudness).filter((p) => !/quiet|below/i.test(p))];
+  const problems = [...checkRender(result, { width: 1920, height: 1080, fps: 25, durationSec: lengthSec }), ...(loudness.integratedLufs >= -18 && loudness.integratedLufs <= -13 ? [] : checkLoudness(loudness))]; // calm study music may sit below -14 LUFS
   step(problems.length ? `Automated checks: ${problems.length} problem(s)` : 'Automated checks: PASS');
   const chapters = timerPhases(spec).map((p) => `${hms(p.at)} ${p.label}`);
   return { output, durationSec: result.durationSec, loudness, problems, chapters };
