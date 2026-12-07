@@ -22,12 +22,12 @@ export type BrandProps = {
 };
 
 export const DEFAULT_BRAND: BrandProps = {
-  name: 'Learn with Vian',
+  name: 'Learn with Vijay',
   handle: '@learnwithvian',
   tagline: 'Learn something useful in under a minute',
   topics: ['Facts', 'How it works', 'Study tricks', 'Life skills', 'Motivation'],
   languages: 'English  •  हिंदी  •  తెలుగు',
-  monogram: 'LV',
+  monogram: 'VK',
 };
 
 const BG1 = '#0b1120';
