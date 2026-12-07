@@ -1,0 +1,22 @@
+{
+  "platform": "youtube",
+  "contentId": "r2-en-sky-blue",
+  "videoId": "L7wl1wu7t9g",
+  "channelId": "UCILCkgkKE0UvOCqHz_P2UMA",
+  "url": "https://www.youtube.com/watch?v=L7wl1wu7t9g",
+  "approvalCode": "A495-4F6E-4E42",
+  "videoSha256": "e940c6a24c2026cd6f785a2ea10a8a666540d1fadf19e2424d5d2e35712b058e",
+  "requestedPrivacy": "unlisted",
+  "uploadedAt": "2026-12-07T15:23:44.935Z",
+  "captions": {
+    "id": "AUieDaaTZAiBlHWbR4fxHzx0OksdrA1yQsdKSD7vzEme",
+    "language": "en",
+    "uploadedAt": "2026-12-07T15:23:46.602Z"
+  },
+  "lastStatus": {
+    "checkedAt": "2026-12-07T15:23:47.446Z",
+    "privacyStatus": "unlisted",
+    "uploadStatus": "uploaded",
+    "processingStatus": "processing"
+  }
+}

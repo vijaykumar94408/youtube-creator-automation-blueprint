@@ -1,0 +1,22 @@
+{
+  "platform": "youtube",
+  "contentId": "r2-hi-test-yourself",
+  "videoId": "A97I0C8l8Jw",
+  "channelId": "UCILCkgkKE0UvOCqHz_P2UMA",
+  "url": "https://www.youtube.com/watch?v=A97I0C8l8Jw",
+  "approvalCode": "84FC-97A5-EB1A",
+  "videoSha256": "82ca8222adc4cb2d4946f97d5d389d32050c8612376a4da09674e093080a8d55",
+  "requestedPrivacy": "unlisted",
+  "uploadedAt": "2026-12-07T15:24:04.370Z",
+  "captions": {
+    "id": "AUieDaYVTK7pNtOwXcVR0NLnUheA0ZeM3f3t7yDbPgBa",
+    "language": "hi",
+    "uploadedAt": "2026-12-07T15:24:06.193Z"
+  },
+  "lastStatus": {
+    "checkedAt": "2026-12-07T15:24:07.112Z",
+    "privacyStatus": "unlisted",
+    "uploadStatus": "uploaded",
+    "processingStatus": "processing"
+  }
+}

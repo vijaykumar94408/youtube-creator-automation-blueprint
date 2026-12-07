@@ -1,0 +1,22 @@
+{
+  "platform": "youtube",
+  "contentId": "r2-te-two-minute-rule",
+  "videoId": "8C0KCHrtjzs",
+  "channelId": "UCILCkgkKE0UvOCqHz_P2UMA",
+  "url": "https://www.youtube.com/watch?v=8C0KCHrtjzs",
+  "approvalCode": "CC55-504E-D43B",
+  "videoSha256": "1f05683a8b17abd3563f61fa1f5f2dccb1c3526b1051b6e595d2933f54695f12",
+  "requestedPrivacy": "unlisted",
+  "uploadedAt": "2026-12-07T15:23:21.291Z",
+  "captions": {
+    "id": "AUieDaabXf7lhwYH638I8BBcufsUlhSpNiSa1il1ukMA",
+    "language": "te",
+    "uploadedAt": "2026-12-07T15:23:22.880Z"
+  },
+  "lastStatus": {
+    "checkedAt": "2026-12-07T15:23:23.472Z",
+    "privacyStatus": "unlisted",
+    "uploadStatus": "uploaded",
+    "processingStatus": "processing"
+  }
+}

@@ -354,6 +354,15 @@ Done and tested (2026-12-03):
 
 The owner had already said the Telugu one "is good" apart from the slow voice.
 
+**Uploaded unlisted (2026-12-07, owner approved each approval code):**
+- Review: the owner wrote "review done" and asked Claude to record the review in the files.
+- Uploads:
+  - `r2-te-two-minute-rule` → https://www.youtube.com/watch?v=8C0KCHrtjzs (code CC55-504E-D43B);
+  - `r2-en-sky-blue` → https://www.youtube.com/watch?v=L7wl1wu7t9g (code A495-4F6E-4E42);
+  - `r2-hi-test-yourself` → https://www.youtube.com/watch?v=A97I0C8l8Jw (code 84FC-97A5-EB1A).
+- All three: privacy unlisted, captions uploaded and serving, processing when checked. The synthetic-content flag is "not reported" by the API (as before), so check it in Studio.
+- The channel display name now reads "with@VIJAYKUMAR" (handle @learnwithvian, same id). The owner may rename it in Studio; Claude suggested "Learn with Vian".
+
 **New references:**
 - `Video-21347.mp4`: an AI kids-cartoon "passive income" tutorial (Claude prompt → Picsart Flow). Learn the format only; the method itself is risky (made-for-kids rules, copying a channel, repetitive AI content).
 - `Video-99571.mp4`: a Telugu "AI video editor with Claude Code" tutorial (HyperFrames, FFmpeg, Whisper, yt-dlp). Whisper `base` garbled the Telugu speech, so re-run it with `--model small --language te` when RAM is free.
@@ -361,7 +370,7 @@ The owner had already said the Telugu one "is good" apart from the slow voice.
 
 ## Next step
 
-1. **Owner:** watch the 3 re-rendered Shorts (faster voice, faster cuts, spotlight; table in the "night" section) and say what to change. Then Claude records the review, shows the upload preview and approval code, and uploads unlisted only after the owner's yes.
+1. **Done:** the 3 re-rendered Shorts are uploaded unlisted (links in the "night" section). Owner: check the AI label in Studio, then decide whether to make them public (that needs a visibility preview and code). Then Claude records the review, shows the upload preview and approval code, and uploads unlisted only after the owner's yes.
 2. **Owner:** add references (videos, screenshots, PDFs, notes or links) to `references/`, then ask Claude "learn from my references" (skill `knowledge-loop`).
 3. **Claude, next improvements in the KB** (each one small, no cost): `kb-list --status new --type improvement`.
 4. **Owner decisions (backlog):** B-1 evergreen idea bank (can start any time); B-2 news channel (needs the owner's answers listed there); B-4 other businesses (evaluate first with `opportunity-evaluator`).
