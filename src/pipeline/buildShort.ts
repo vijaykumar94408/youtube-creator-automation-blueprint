@@ -22,10 +22,10 @@ import { buildTimeline, type SceneAudio } from './timeline.js';
  */
 
 /**
- * Default speaking rate for Shorts: +2 is about 15% faster than the engine's normal pace (D-072).
- * The owner found the normal pace slow for Shorts ("the voice has lag", 2026-12-07).
+ * Default speaking rate for Shorts: +4 is about 32% faster than the engine's normal pace (D-072).
+ * The owner found the normal pace slow for Shorts ("the voice has lag", 2026-12-07), and +2 still slow.
  */
-export const SHORT_DEFAULT_RATE = 2;
+export const SHORT_DEFAULT_RATE = 4;
 
 export interface BuildShortOptions {
   projectsDir: string;

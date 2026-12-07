@@ -26,10 +26,10 @@ export interface AudioPlacement {
 
 /**
  * Silence before and after each scene's voice. Kept short (D-072, owner 2026-12-07: "the voice has lag");
- * the voice clips themselves are trimmed of engine silence, so the gap between scenes is about 0.26 s.
+ * the voice clips themselves are trimmed of engine silence, so the gap between scenes is about 0.22 s.
  */
-export const LEAD_IN_MS = 80;
-export const TAIL_MS = 180;
+export const LEAD_IN_MS = 50;
+export const TAIL_MS = 120;
 /** Extra hold after the last scene, so the video does not end on the last syllable. */
 export const END_HOLD_MS = 700;
 

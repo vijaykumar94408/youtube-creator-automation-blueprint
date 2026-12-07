@@ -310,7 +310,7 @@ async function synthesizeParler(items: { id: string; text: string }[], voice: Vo
 }
 
 /** Silence kept before the first and after the last sound of a clip when trimming (D-072). */
-export const KEEP_EDGE_MS = 40;
+export const KEEP_EDGE_MS = 25;
 
 /**
  * Part of a clip to keep: from the first speech minus a little, to the last speech plus a little.

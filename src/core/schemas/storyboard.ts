@@ -94,7 +94,7 @@ export const storyboardSchema = z
       })
       .optional(),
     /**
-     * Speaking rate for this video, -10 (slow) to 10 (fast); +2 is about 15% faster. Default for Shorts: +2
+     * Speaking rate for this video, -10 (slow) to 10 (fast); +4 is about 32% faster. Default for Shorts: +4
      * (D-072). `build-short --rate` overrides it.
      */
     voiceRate: z.number().int().min(-10).max(10).optional(),

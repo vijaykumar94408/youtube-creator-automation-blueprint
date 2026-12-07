@@ -337,10 +337,10 @@ Done and tested (2026-12-03):
 - `src/pipeline/shots.ts`: a shot planner (a new shot at least every 2.6 s, cuts on spoken words, punch-in cuts when a scene has too few pictures), a pace summary, and spotlight timing.
 - Spotlight: storyboard `spotlight` with word and x/y. It renders as `SpotlightZoom` + `SpotlightVignette` in `src/video/components.tsx`.
 - Voice pace (owner: "the voice has lag"):
-  - Shorts default to rate +2; a package can set `voiceRate`.
+  - Shorts default to rate +4 (first +2; the owner said it was still slow); a package can set `voiceRate`.
   - Every clip is trimmed of engine silence.
   - Piper sentence pauses are 0.12 s.
-  - Gaps between scenes are about 0.26 s, with a 0.7 s hold at the end.
+  - Gaps between scenes are about 0.22 s, with a 0.7 s hold at the end.
 - Step bar (D-073): storyboard `steps` + scene `step`, rendered by `StepBar`. Checked on stills; not used in a real Short yet.
 - `build-short` prints the pace and where each spotlight lands.
 
@@ -348,9 +348,9 @@ Done and tested (2026-12-03):
 
 | Package | Before | Now | Shots | Spotlight |
 |---|---|---|---|---|
-| `r2-te-two-minute-rule` | 31.7 s | 25.8 s | 14, average 1.85 s | "వెంటనే" on the checklist picture |
-| `r2-en-sky-blue` | 35.5 s | 27.7 s | 14, average 1.98 s | "eyes" on the eye picture |
-| `r2-hi-test-yourself` | 33.2 s | 23.6 s | 13, average 1.82 s | "ज़्यादा" on the light-bulb picture |
+| `r2-te-two-minute-rule` | 31.7 s | 22.4 s | 12, average 1.87 s | "వెంటనే" on the smiling-man picture (face) |
+| `r2-en-sky-blue` | 35.5 s | 24.1 s | 14, average 1.72 s | "eyes" on the eye picture |
+| `r2-hi-test-yourself` | 33.2 s | 20.1 s | 12, average 1.67 s | "ज़्यादा" on the light-bulb picture |
 
 The owner had already said the Telugu one "is good" apart from the slow voice.
 
