@@ -18,7 +18,7 @@ from transformers import AutoTokenizer
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.join(HERE, "..", "tools", "indic-tts")
 MODEL = os.path.join(BASE, "model")
-DESC_TOKENIZER = os.path.join(BASE, "desc-tokenizer")
+DESC_TOK_DIR = os.path.join(BASE, "desc-tokenizer")
 
 
 def quantize_linears(module: torch.nn.Module) -> None:
@@ -48,7 +48,7 @@ def main() -> None:
     quantize_linears(model)
     model.float()  # the remaining small layers (embeddings, codec convolutions) back to float32
     tok = AutoTokenizer.from_pretrained(MODEL)
-    desc_tok = AutoTokenizer.from_pretrained(DESC_TOKENIZER)
+    desc_tok = AutoTokenizer.from_pretrained(DESC_TOK_DIR)
     print(f"model loaded in {time.time() - t0:.0f}s", file=sys.stderr, flush=True)
     desc = desc_tok(req["description"], return_tensors="pt")
     for item in req["items"]:

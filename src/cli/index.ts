@@ -82,12 +82,14 @@ program
   .command('doctor')
   .description('check required tools and show configuration (credentials are masked)')
   .action(() =>
-    run('doctor', ({ config }) => {
+    run('doctor', async ({ config }) => {
       console.log('Tools');
       const checks = checkEnvironment();
       for (const c of checks) {
         console.log(`  ${c.found ? 'OK     ' : 'MISSING'} ${c.name.padEnd(8)} ${c.detail}${!c.found && c.fix ? `  -> ${c.fix}` : ''}`);
       }
+      const { analysisToolsInstalled, SETUP_HINT } = await import('../analysis/worker.js');
+      console.log(`  ${analysisToolsInstalled() ? 'OK     ' : 'OPTIONAL'} Video analysis (Whisper + OCR, refs-analyse)${analysisToolsInstalled() ? '' : `  -> ${SETUP_HINT}`}`);
       console.log('\nConfiguration');
       for (const [label, value] of describeConfig(config)) console.log(`  ${label.padEnd(22)} ${value}`);
       if (checks.some((c) => c.required && !c.found)) process.exitCode = 1;
@@ -437,6 +439,81 @@ program
       const state = await setThumbnail(openYouTube(config), config.projectsDir, contentId);
       log.info('thumbnail set', { contentId });
       console.log(`Thumbnail set for ${state.url}`);
+    }),
+  );
+
+// ------------------------------------------------------------------ reference-video analysis (D-069)
+
+interface RefsOptions {
+  model: string;
+  language?: string;
+  scene?: string;
+  interval?: string;
+}
+
+const refsOptions = (cmd: Command) =>
+  cmd
+    .addOption(new Option('--model <name>', 'Whisper model (auto = small, or base when RAM is low)').choices(['auto', 'tiny', 'base', 'small', 'medium']).default('auto'))
+    .option('--language <code>', 'spoken language, e.g. en, hi, te (default: detect)')
+    .option('--scene <0-1>', 'scene-change threshold (default 0.3; lower = more frames)')
+    .option('--interval <sec>', 'take a frame at least this often (default: 2 s for Shorts, more for long videos)');
+
+const toAnalyseOptions = (opts: RefsOptions, log: Logger) => ({
+  model: opts.model as 'auto' | 'tiny' | 'base' | 'small' | 'medium',
+  ...(opts.language ? { language: opts.language } : {}),
+  ...(opts.scene ? { sceneThreshold: Number(opts.scene) } : {}),
+  ...(opts.interval ? { intervalSec: Number(opts.interval) } : {}),
+  log,
+  onProgress: (m: string) => console.log(m),
+});
+
+refsOptions(
+  program
+    .command('refs-analyse')
+    .description('analyse reference videos in references/ (frames, speech, on-screen text, tools, steps) into references/reports/<name>/report.md; default: only new or changed videos')
+    .argument('[file]', 'one video (path or file name in references/)')
+    .option('--force', 'analyse again even if the report is up to date'),
+).action((file: string | undefined, opts: RefsOptions & { force?: boolean }) =>
+  run('refs-analyse', async ({ log }) => {
+    const { REFERENCES_DIR, analyseReference, listReferenceVideos, referenceState } = await import('../analysis/references.js');
+    mkdirSync(REFERENCES_DIR, { recursive: true });
+    const files = file ? [path.isAbsolute(file) || file.includes('/') || file.includes('\\') ? path.resolve(file) : path.join(REFERENCES_DIR, file)] : listReferenceVideos();
+    const todo = files.filter((f) => opts.force || referenceState(f) !== 'done');
+    if (!files.length) console.log(`No videos in ${path.relative(REPO_ROOT, REFERENCES_DIR)}\\ yet. Copy an MP4 there and run this again.`);
+    else if (!todo.length) console.log(`All ${files.length} reference video(s) already have current reports (use --force to redo).`);
+    for (const f of todo) {
+      const { reportFile } = await analyseReference(f, toAnalyseOptions(opts, log));
+      console.log(`Done: ${path.relative(REPO_ROOT, reportFile)}\n`);
+    }
+  }),
+);
+
+refsOptions(
+  program
+    .command('refs-watch')
+    .description('keep watching references/ and analyse each new or changed video automatically (Ctrl+C to stop)')
+    .option('--poll <sec>', 'how often to look for new videos', '10'),
+).action((opts: RefsOptions & { poll: string }) =>
+  run('refs-watch', async ({ log }) => {
+    const { watchReferences } = await import('../analysis/references.js');
+    const stop = new AbortController();
+    process.once('SIGINT', () => {
+      console.log('Stopping after the current step...');
+      stop.abort();
+    });
+    await watchReferences({ ...toAnalyseOptions(opts, log), pollMs: Number(opts.poll) * 1000, signal: stop.signal });
+  }),
+);
+
+program
+  .command('refs-list')
+  .description('list reference videos and whether their report is up to date')
+  .action(() =>
+    run('refs-list', async () => {
+      const { REFERENCES_DIR, listReferenceVideos, referenceState, reportDirFor } = await import('../analysis/references.js');
+      const files = listReferenceVideos();
+      if (!files.length) console.log(`No videos in ${path.relative(REPO_ROOT, REFERENCES_DIR)}\\.`);
+      for (const f of files) console.log(`  ${referenceState(f).padEnd(8)} ${path.basename(f)}  ->  ${path.relative(REPO_ROOT, path.join(reportDirFor(f), 'report.md'))}`);
     }),
   );
 

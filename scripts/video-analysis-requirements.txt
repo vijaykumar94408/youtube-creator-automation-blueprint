@@ -1,0 +1,4 @@
+# Video analysis venv (tools/video-analysis/venv), D-069. CPU only.
+# faster-whisper: MIT. rapidocr-onnxruntime: Apache-2.0 (models bundled in the wheel).
+faster-whisper==1.2.1
+rapidocr-onnxruntime==1.4.4

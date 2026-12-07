@@ -250,3 +250,22 @@ Free options:
 | Telugu | Piper Padmavathi/Venkatesh (CC BY 4.0, credit required) |
 
 Which voice works best is measured, not guessed: voice is a test variable in the analytics report.
+
+## 10. Reference-video analysis (added 2026-12-07, D-069)
+
+Put a video in `references/` and run `creator refs-analyse`, or keep `creator refs-watch` running. Each step runs on its own so that only one heavy process uses RAM at a time (8 GB laptop, CPU only):
+
+1. **ffprobe** reads the facts about the file.
+2. **FFmpeg** makes one pass, `select` with `scene`. It picks a frame at every scene change, plus a frame at least every 2-20 s as a safety net for slow screen recordings. Frames are scaled to a 1280 px longest side.
+3. **RapidOCR** (ONNX, CPU) reads the on-screen text and the picture hash of every frame. A frame is dropped only when its hash and its text both match the previous kept frame, so a typed command or a menu change is never lost.
+4. **faster-whisper** (int8, CPU, with voice-activity detection) makes a timestamped transcript. It uses `small` when 1.5 GB RAM is free, otherwise `base`.
+5. **src/analysis/analyse.ts** (pure, unit-tested) finds:
+   - tools (catalog in `src/analysis/knowledge.ts`);
+   - commands, code and links;
+   - spoken steps, grouped into demonstrations;
+   - timeline sections and pacing;
+   - burned-in captions and watermarks;
+   - requirements mapped to this repo.
+6. **src/analysis/report.ts** writes `report.md`. The `analyse-reference` skill then has Claude check the frames and write the in-depth "Expert notes". Re-running keeps them.
+
+Python runs in its own git-ignored venv, `tools/video-analysis`, created by `scripts/setup-video-analysis.ps1`. The worker is `scripts/video_analysis_worker.py`. Reference videos are for learning only (D-058). The module never downloads videos.

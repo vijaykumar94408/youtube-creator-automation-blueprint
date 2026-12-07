@@ -1,6 +1,6 @@
 # Project state / cross-account handoff
 
-**Last updated:** 2026-12-07. **Latest summary:** see the section "2026-12-06 / 07: sound fixes, uploads (D-067, D-068)" just before "Next step". Branch `phase-4-test-and-learn`.
+**Last updated:** 2026-12-07 (afternoon). **Latest summary:** see "2026-12-07: reference-video analysis (D-069)" and "2026-12-06 / 07: sound fixes, uploads" just before "Next step". Branch `phase-4-test-and-learn`.
 
 **Earlier summary (2026-12-03):** Phase 3 + 3b — **complete (2026-12-03)**. Phase 3: first real upload done and verified. Phase 3b: public / visibility / schedule options (D-040 to D-042). Both merged to `main`. **Now: Phase 4 "test & learn"** (D-047, branch `phase-4-test-and-learn`): multi-language Shorts, better visuals, batch review, analytics reports. **Done so far (2026-12-03):** Hindi voices installed; Piper and the Telugu voices installed; multi-language narrator (`src/audio/narrator.ts`); Devanagari and Telugu fonts; voice-credit check; Telugu sample render (`sample-te-short`) passes all checks and the glyphs were checked by eye; 81 tests. **Still waiting on the owner:** enable the YouTube Analytics API, and download Audio Library music. **Next for Claude:** better visuals and hooks, the batch flow, music mixing, the analytics report, then the round-1 batch of Shorts.
 
@@ -264,6 +264,35 @@ Done and tested (2026-12-03):
 - Claude: remake the round-1 Shorts (sky blue in English; Hindi and Telugu with better visuals) in the new style.
 - Claude: pull analytics at 48 h and 7 d after the uploads.
 - OAuth is in Testing mode, so the login expires about 7 days after sign-in; expect a re-login around 2026-12-10.
+
+## 2026-12-07: reference-video analysis (D-069)
+
+**Built and tested:**
+- `src/analysis/`: frames.ts, analyse.ts, knowledge.ts, report.ts, references.ts, worker.ts.
+- `scripts/video_analysis_worker.py`, `scripts/setup-video-analysis.ps1` and `scripts/video-analysis-requirements.txt`.
+- Skill `.claude/skills/analyse-reference`.
+- CLI `refs-analyse`, `refs-watch` and `refs-list`; `doctor` shows whether the analysis tools are installed.
+- 11 new tests.
+
+**Setup state:**
+- `tools/video-analysis/venv` (faster-whisper 1.2.1, rapidocr-onnxruntime 1.4.4) and the Whisper base/small models are installed (about 1.1 GB). Setup self-test passed (OCR read "npm run build").
+- A new machine runs `scripts\setup-video-analysis.ps1` once.
+
+**Real runs:**
+- `references/style-reference-short.mp4` (a copy of the owner's style reference, a Thai candle Short):
+  - 12 frames, 0 scene cuts (one continuous shot; the safety interval covered it);
+  - Thai speech detected; the OCR cannot read Thai, and the report says so;
+  - 88 s with base, 140 s with small.
+- A temporary test on our own octopus Short (English), deleted afterwards:
+  - 16 frames, 6 cuts;
+  - near-exact transcript; burned-in captions detected;
+  - 31 s.
+- Side finding: our octopus Short averages 3.7 s per shot, slower than the 2-3 s spec.
+
+**Known limits:**
+- OCR reads Latin and Chinese only.
+- Thai/Indic speech accuracy is weak on `small`.
+- Tools and steps are found with keyword rules; Claude checks them using the skill.
 
 ## Next step
 

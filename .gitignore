@@ -56,3 +56,15 @@ content/projects/*/images/*.png
 content/**/source/
 /*.mp4
 /*.mov
+
+# Reference videos for analysis (D-069): videos and bulky outputs stay local; report.md + transcript are committed
+references/**/*.mp4
+references/**/*.m4v
+references/**/*.mov
+references/**/*.mkv
+references/**/*.webm
+references/reports/*/frames/
+references/reports/*/*.wav
+references/reports/*/analysis.json
+references/reports/*/ocr*.json
+references/reports/*/frames.txt

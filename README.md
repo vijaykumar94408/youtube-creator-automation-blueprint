@@ -37,6 +37,8 @@ After `npm run build`, Claude Code picks up the `creator-publisher` MCP server f
 | `npm run creator -- youtube-visibility <id> --privacy public|unlisted|private` or `--publish-at <time>` `[--approve <code>]` | Preview, then apply, a visibility change or schedule for an uploaded video |
 | `npm run creator -- youtube-status <id>` | Privacy, processing and caption status of an uploaded package |
 | `npm run creator -- youtube-captions <id>` / `youtube-thumbnail <id>` | Retry captions; set long-form thumbnail |
+| `npm run creator -- refs-analyse [file] [--force] [--model base\|small] [--language xx]` | Analyse reference videos in `references/`: scene-change frames, Whisper transcript, on-screen text, tools, demonstrations, requirements -> `references/reports/<name>/report.md` (D-069) |
+| `npm run creator -- refs-watch` / `refs-list` | Watch `references/` and analyse each new video automatically / show which reports are current |
 | `npm run studio` | Open Remotion Studio to preview the video templates |
 | `npm test` | Unit tests (vitest) |
 | `npm run check:secrets` | Scan files Git would commit for credentials |
@@ -55,7 +57,9 @@ src/pipeline/        timeline building, Remotion rendering, build-short
 src/video/           Remotion compositions (React) — bundled by Remotion, own tsconfig
 src/youtube/         OAuth (loopback + PKCE), encrypted token store, API wrapper, approval-gated publish workflow
 src/publisher-mcp/   the `creator-publisher` MCP server (stdio), registered in .mcp.json
-scripts/             helper scripts (secret scan, Windows TTS, DPAPI token encryption)
+src/analysis/        reference-video analysis: frame selection, findings, Markdown report (D-069)
+scripts/             helper scripts (secret scan, Windows TTS, DPAPI token encryption, video-analysis worker + setup)
+references/          your reference videos (local only) and their reports
 content/projects/    one folder per video (renders/audio are git-ignored)
 .claude/skills/      project skills (status of each is in its SKILL.md)
 .claude/agents/      project subagents
