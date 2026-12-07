@@ -1,0 +1,22 @@
+{
+  "platform": "youtube",
+  "contentId": "r2-sat-bounce-01",
+  "videoId": "fT2PBMijGIM",
+  "channelId": "UCILCkgkKE0UvOCqHz_P2UMA",
+  "url": "https://www.youtube.com/watch?v=fT2PBMijGIM",
+  "approvalCode": "F12E-97CD-EFA7",
+  "videoSha256": "0ebe6dd3046da379163631dfd4da4bc7a3f84481f15df5aaa138293efc93d7b5",
+  "requestedPrivacy": "unlisted",
+  "uploadedAt": "2026-12-07T09:27:55.419Z",
+  "captions": {
+    "id": "AUieDaYeRk1h21_8RoUcmgPOCTSr0SFA2s6xW41xs8o3",
+    "language": "en",
+    "uploadedAt": "2026-12-07T09:27:57.185Z"
+  },
+  "lastStatus": {
+    "checkedAt": "2026-12-07T09:27:57.899Z",
+    "privacyStatus": "unlisted",
+    "uploadStatus": "uploaded",
+    "processingStatus": "processing"
+  }
+}

@@ -118,7 +118,9 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
 
   // 5. Mux.
   const output = path.join(renderDir, o.preview ? 'preview-540p.mp4' : 'short.mp4');
-  await muxFinal(silent, narrationWav, bedWav, output, music ? 1 : undefined, { duck: true, sfxFile: sfxWav });
+  // Transition sounds are off (2026-12-06: the owner disliked both the noise whoosh, "shh", and the tonal blip,
+  // "ting ting"). sfx.wav is still written so it can be switched back on for a test.
+  await muxFinal(silent, narrationWav, bedWav, output, music ? 1 : undefined, { duck: true });
   rmSync(silent, { force: true });
   step(`Muxed: ${output}`);
 
