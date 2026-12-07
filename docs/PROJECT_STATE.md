@@ -363,6 +363,12 @@ The owner had already said the Telugu one "is good" apart from the slow voice.
 - All three: privacy unlisted, captions uploaded and serving, processing when checked. The synthetic-content flag is "not reported" by the API (as before), so check it in Studio.
 - The channel display name now reads "with@VIJAYKUMAR" (handle @learnwithvian, same id). The owner may rename it in Studio; Claude suggested "Learn with Vian".
 
+**Channel branding (owner request):**
+- Banner "Learn with Vijay" and watermark "VK", made from code (`src/video/Branding.tsx`, files in `assets/branding/`).
+- The owner uploaded the banner in Studio on 2026-12-07; the watermark upload is still to be confirmed.
+- Channel description text was given in chat (entertainment, motivation, information, education; EN/HI/TE).
+- The owner may rename the channel to "Learn with Vijay"; the handle is still @learnwithvian.
+
 **New references:**
 - `Video-21347.mp4`: an AI kids-cartoon "passive income" tutorial (Claude prompt → Picsart Flow). Learn the format only; the method itself is risky (made-for-kids rules, copying a channel, repetitive AI content).
 - `Video-99571.mp4`: a Telugu "AI video editor with Claude Code" tutorial (HyperFrames, FFmpeg, Whisper, yt-dlp). Whisper `base` garbled the Telugu speech, so re-run it with `--model small --language te` when RAM is free.
