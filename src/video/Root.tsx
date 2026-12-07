@@ -4,6 +4,7 @@ import type { Theme, Timeline, TimelineScene, TimelineShot } from '../core/timel
 import { Background, Captions, DEFAULT_THEME, ProgressBar, SceneImage, SceneTitle, SpotlightVignette, SpotlightZoom, StepBar } from './components';
 import { FONT_FAMILY, useFonts } from './fonts';
 import { BounceLoop } from './BounceLoop';
+import { ChannelBanner, DEFAULT_BRAND, Watermark } from './Branding';
 import { DEFAULT_BOUNCE } from '../core/bounce';
 
 export type ShortProps = { timeline: Timeline };
@@ -118,5 +119,7 @@ export const RemotionRoot: React.FC = () => (
       calculateMetadata={({ props }) => ({ durationInFrames: Math.round(props.params.fps * props.params.durationSec), fps: props.params.fps })}
     />
     <Composition id="Poster" component={Poster} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ title: 'Title', subtitle: '' }} />
+    <Composition id="ChannelBanner" component={ChannelBanner} width={2560} height={1440} fps={30} durationInFrames={1} defaultProps={DEFAULT_BRAND} />
+    <Composition id="Watermark" component={Watermark} width={300} height={300} fps={30} durationInFrames={1} defaultProps={DEFAULT_BRAND} />
   </>
 );
