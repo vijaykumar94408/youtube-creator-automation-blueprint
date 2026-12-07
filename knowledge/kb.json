@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "KB-0001",
+      "type": "technology",
+      "title": "faster-whisper for local speech to text",
+      "summary": "Whisper on CPU in int8 with voice-activity detection. 'small' is good for English (near-exact on our octopus Short); Thai/Indic speech is weak on small. Model auto-picks base when under 1.5 GB RAM is free.",
+      "status": "implemented",
+      "business": "platform",
+      "tags": [
+        "whisper",
+        "stt",
+        "transcription",
+        "local"
+      ],
+      "sources": [
+        "D-069",
+        "references/reports/style-reference-short/report.md"
+      ],
+      "related": [],
+      "cost": "0 (MIT); ~0.6 GB models",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0002",
+      "type": "technology",
+      "title": "RapidOCR (ONNX) for on-screen text",
+      "summary": "pip-only OCR with models in the wheel; reads Latin and Chinese only. Hindi/Telugu/Thai text comes out garbled, so reports flag it as unreliable.",
+      "status": "implemented",
+      "business": "platform",
+      "tags": [
+        "ocr",
+        "onnx",
+        "local"
+      ],
+      "sources": [
+        "D-069"
+      ],
+      "related": [],
+      "cost": "0 (Apache-2.0)",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0003",
+      "type": "technology",
+      "title": "pypdf + pypdfium2 for PDF knowledge ingestion",
+      "summary": "pypdf reads the PDF text layer; pages with almost no text (scans) are rendered by pypdfium2 and read with RapidOCR.",
+      "status": "implemented",
+      "business": "platform",
+      "tags": [
+        "pdf",
+        "ocr",
+        "ingestion"
+      ],
+      "sources": [
+        "D-071"
+      ],
+      "related": [],
+      "cost": "0 (BSD-3 / Apache-2.0)",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0004",
+      "type": "technology",
+      "title": "FFmpeg scene-change detection for frame sampling",
+      "summary": "One pass: select='gt(scene,T)' plus a frame at least every N s as a safety net for slow screen recordings; dedupe needs both picture hash and on-screen text to match.",
+      "status": "implemented",
+      "business": "platform",
+      "tags": [
+        "ffmpeg",
+        "frames",
+        "scene-detection"
+      ],
+      "sources": [
+        "D-069"
+      ],
+      "related": [],
+      "cost": "0",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0005",
+      "type": "technology",
+      "title": "Remotion for React video composition",
+      "summary": "Shorts, captions, posters and thumbnails are React components rendered headlessly. Uses about 1-2 GB RAM; crashes if FFmpeg encodes at the same time on this 8 GB laptop.",
+      "status": "implemented",
+      "business": "youtube",
+      "tags": [
+        "remotion",
+        "rendering",
+        "react"
+      ],
+      "sources": [
+        "ARCHITECTURE.md"
+      ],
+      "related": [],
+      "cost": "Free for individuals and small companies; company licence above that (re-check)",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0006",
+      "type": "technology",
+      "title": "Kokoro-82M English text-to-speech",
+      "summary": "Local natural English voices (af_heart, am_michael). Needs a de-esser on narration (owner heard 'shh').",
+      "status": "implemented",
+      "business": "youtube",
+      "tags": [
+        "tts",
+        "voice",
+        "english",
+        "local"
+      ],
+      "sources": [
+        "D-053",
+        "D-067",
+        "D-068"
+      ],
+      "related": [],
+      "cost": "0 (Apache-2.0)",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0007",
+      "type": "technology",
+      "title": "Piper Telugu and Windows OneCore Hindi voices",
+      "summary": "Telugu: Piper te_IN-padmavathi (CC BY 4.0, credit in description). Hindi: Windows Kalpana. Kept by owner choice after better voices proved too slow.",
+      "status": "implemented",
+      "business": "youtube",
+      "tags": [
+        "tts",
+        "voice",
+        "telugu",
+        "hindi"
+      ],
+      "sources": [
+        "D-050",
+        "D-067"
+      ],
+      "related": [],
+      "cost": "0",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0008",
+      "type": "technology",
+      "title": "Cloudflare Workers AI FLUX-1-schnell for AI pictures",
+      "summary": "Free daily neurons (~58 per image). FLUX often draws garbled text on paper, screens, calendars and book spines: prompts must avoid anything with writing, and every picture is checked by eye.",
+      "status": "implemented",
+      "business": "platform",
+      "tags": [
+        "ai-image",
+        "flux",
+        "cloudflare"
+      ],
+      "sources": [
+        "D-061",
+        "D-066",
+        "2026-12-07 picture review (r2 remakes)"
+      ],
+      "related": [],
+      "cost": "Free daily allowance (about 170 images/day by our estimate); never charges unless upgraded",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0009",
+      "type": "technology",
+      "title": "Pixabay API for licensed real photos",
+      "summary": "Free licence photos. Search results differ from the website (vertical + popular), so final pictures use an exact id chosen by eye. HTTP 429 blocks can last over a minute: retries wait up to ~3.5 min.",
+      "status": "implemented",
+      "business": "platform",
+      "tags": [
+        "pixabay",
+        "photos",
+        "stock",
+        "rate-limit"
+      ],
+      "sources": [
+        "D-061",
+        "src/images/sources.ts"
+      ],
+      "related": [],
+      "cost": "0 (Pixabay licence)",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0010",
+      "type": "technology",
+      "title": "Hugging Face ZeroGPU image-to-video (Wan2.2-5B / LTX-Video)",
+      "summary": "Possible free source of a few short AI clips per day. Not built yet.",
+      "status": "evaluating",
+      "business": "youtube",
+      "tags": [
+        "ai-video",
+        "huggingface",
+        "zerogpu"
+      ],
+      "sources": [
+        "D-066"
+      ],
+      "related": [],
+      "cost": "Free quota about 5 GPU-min/day (re-check)",
+      "unverified": true,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0011",
+      "type": "experiment",
+      "title": "Indic Parler-TTS on CPU for Hindi/Telugu",
+      "summary": "Natural voice but 6.2 s of speech took 67 min even in int8 on this laptop. Kept installed for a possible free cloud GPU later.",
+      "status": "failed",
+      "business": "youtube",
+      "tags": [
+        "tts",
+        "hindi",
+        "telugu",
+        "parler"
+      ],
+      "sources": [
+        "D-067"
+      ],
+      "related": [],
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0012",
+      "type": "experiment",
+      "title": "IndicF5 cloning of the owner's voice",
+      "summary": "Owner first agreed, then chose to keep the existing voices. Install stopped; nothing cloned.",
+      "status": "rejected",
+      "business": "youtube",
+      "tags": [
+        "voice-cloning",
+        "tts"
+      ],
+      "sources": [
+        "D-067"
+      ],
+      "related": [],
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0013",
+      "type": "experiment",
+      "title": "Transition sound effects at picture changes",
+      "summary": "Noise whoosh ('shh') and tonal blip ('ting ting') both disliked by the owner. Off by default; sfx.wav is still written for tests.",
+      "status": "failed",
+      "business": "youtube",
+      "tags": [
+        "sfx",
+        "audio",
+        "owner-feedback"
+      ],
+      "sources": [
+        "D-068"
+      ],
+      "related": [],
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0014",
+      "type": "experiment",
+      "title": "Code-made satisfying bounce-ball Shorts",
+      "summary": "Three simulations uploaded unlisted after the ball was made to fill the whole circle (owner feedback).",
+      "status": "implemented",
+      "business": "youtube",
+      "tags": [
+        "satisfying",
+        "simulation",
+        "shorts"
+      ],
+      "sources": [
+        "D-064",
+        "fT2PBMijGIM",
+        "8uP2cD1Y44I",
+        "j2SPA2Wd4OA"
+      ],
+      "related": [],
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0015",
+      "type": "idea",
+      "title": "Evergreen idea bank for channel 1",
+      "summary": "Owner direction: topics come from an evergreen bank per series and language; trend data only shapes titles and hooks.",
+      "status": "approved",
+      "business": "youtube",
+      "tags": [
+        "evergreen",
+        "ideas",
+        "planning"
+      ],
+      "sources": [
+        "D-070",
+        "docs/BACKLOG.md B-1"
+      ],
+      "related": [],
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0016",
+      "type": "idea",
+      "title": "Story-over-visual Short type (setup, slow change, surprise, one-line lesson)",
+      "summary": "From the candle style reference: one continuous satisfying visual with a tiny fable; surprise at ~80% of the length.",
+      "status": "new",
+      "business": "youtube",
+      "tags": [
+        "format",
+        "storytelling",
+        "satisfying"
+      ],
+      "sources": [
+        "references/reports/style-reference-short/report.md (Expert notes)"
+      ],
+      "related": [],
+      "unverified": true,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0017",
+      "type": "improvement",
+      "title": "Climax spotlight effect (zoom + vignette) as a Remotion component",
+      "summary": "Triggered by a storyboard flag on the surprise scene; at most 1.5 s.",
+      "status": "new",
+      "business": "youtube",
+      "tags": [
+        "remotion",
+        "effect",
+        "editing"
+      ],
+      "sources": [
+        "references/reports/style-reference-short/report.md 0:20"
+      ],
+      "related": [],
+      "unverified": true,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0018",
+      "type": "improvement",
+      "title": "Sped-up real clip support in build-short",
+      "summary": "Per-scene speed applied with FFmpeg setpts so licensed clips can play as a time-lapse.",
+      "status": "new",
+      "business": "youtube",
+      "tags": [
+        "ffmpeg",
+        "timelapse",
+        "video-clips"
+      ],
+      "sources": [
+        "references/reports/style-reference-short/report.md"
+      ],
+      "related": [],
+      "unverified": true,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0019",
+      "type": "improvement",
+      "title": "Faster shot pace in Shorts (target a picture change every 2-3 s)",
+      "summary": "Our octopus Short measured 3.7 s per shot with refs-analyse; round-2 remakes use 2-4 pictures per scene.",
+      "status": "in-progress",
+      "business": "youtube",
+      "tags": [
+        "pacing",
+        "shorts",
+        "quality"
+      ],
+      "sources": [
+        "D-066",
+        "PROJECT_STATE 2026-12-07"
+      ],
+      "related": [],
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0020",
+      "type": "opportunity",
+      "title": "World news YouTube channel and Instagram account",
+      "summary": "Second channel for worldwide incidents/crime/headlines as Shorts, Reels and long videos. Strict rules: no reused news media, 2+ sources, no realistic AI of real events, no naming minors/victims, owner fact review.",
+      "status": "parked",
+      "business": "news",
+      "tags": [
+        "news",
+        "channel-2",
+        "instagram"
+      ],
+      "sources": [
+        "D-070",
+        "docs/BACKLOG.md B-2"
+      ],
+      "related": [],
+      "unverified": true,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0021",
+      "type": "opportunity",
+      "title": "E-book creation and selling",
+      "summary": "Candidate business module from the owner's plan. Needs evaluation: marketplace rules for AI-assisted books, disclosure, originality, payment/tax setup, realistic demand.",
+      "status": "new",
+      "business": "ebook",
+      "tags": [
+        "ebook",
+        "publishing",
+        "digital-product"
+      ],
+      "sources": [
+        "Owner message 2026-12-07"
+      ],
+      "related": [],
+      "unverified": true,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0022",
+      "type": "opportunity",
+      "title": "Stickers and digital artwork selling",
+      "summary": "Candidate module. Needs evaluation: marketplace AI-art rules, trademark/character risks, file formats, demand per niche.",
+      "status": "new",
+      "business": "stickers",
+      "tags": [
+        "stickers",
+        "digital-art",
+        "marketplace"
+      ],
+      "sources": [
+        "Owner message 2026-12-07"
+      ],
+      "related": [],
+      "unverified": true,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0023",
+      "type": "opportunity",
+      "title": "Print-on-demand products",
+      "summary": "Candidate module (designs on shirts, mugs, posters via a POD service). Needs evaluation of fees, design rules and trademark risk.",
+      "status": "new",
+      "business": "print-on-demand",
+      "tags": [
+        "pod",
+        "merch",
+        "designs"
+      ],
+      "sources": [
+        "Owner message 2026-12-07"
+      ],
+      "related": [],
+      "unverified": true,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0024",
+      "type": "opportunity",
+      "title": "Digital templates (planners, Notion/Canva/sheet templates)",
+      "summary": "Candidate module; can reuse study-timer and planning content from channel 1.",
+      "status": "new",
+      "business": "templates",
+      "tags": [
+        "templates",
+        "digital-product",
+        "planner"
+      ],
+      "sources": [
+        "Owner message 2026-12-07"
+      ],
+      "related": [],
+      "unverified": true,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0025",
+      "type": "opportunity",
+      "title": "Affiliate marketing from channel content",
+      "summary": "Candidate module: product links in descriptions where genuinely relevant, with disclosure. Program eligibility and rules must be checked first.",
+      "status": "new",
+      "business": "affiliate",
+      "tags": [
+        "affiliate",
+        "monetization"
+      ],
+      "sources": [
+        "Owner message 2026-12-07"
+      ],
+      "related": [],
+      "unverified": true,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0026",
+      "type": "workflow",
+      "title": "Short: package to unlisted upload with owner approval",
+      "summary": "create package -> validate -> build-short --preview -> picture check by eye -> final render -> owner review recorded -> youtube-preview (approval code) -> owner yes -> youtube-upload (unlisted) -> status check.",
+      "status": "implemented",
+      "business": "youtube",
+      "tags": [
+        "pipeline",
+        "upload",
+        "approval"
+      ],
+      "sources": [
+        "ARCHITECTURE.md",
+        "CLAUDE.md"
+      ],
+      "related": [],
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0027",
+      "type": "workflow",
+      "title": "Knowledge loop: reference to report to knowledge base",
+      "summary": "Drop a source in references/ -> refs-analyse/refs-watch -> report.md -> Claude checks, researches alternatives, writes Expert notes -> kb-add entries -> owner approves improvements -> implement, test, document.",
+      "status": "implemented",
+      "business": "platform",
+      "tags": [
+        "knowledge",
+        "ingestion",
+        "loop"
+      ],
+      "sources": [
+        "D-069",
+        "D-071",
+        ".claude/skills/knowledge-loop"
+      ],
+      "related": [],
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0028",
+      "type": "cost",
+      "title": "YouTube Data API daily quota",
+      "summary": "Free 10,000 units/day: about 1 long video (~2,050 units) plus 3-4 Shorts (~1,600 units each without SRT). More needs Google's free quota/audit request.",
+      "status": "implemented",
+      "business": "youtube",
+      "tags": [
+        "quota",
+        "youtube-api",
+        "limits"
+      ],
+      "sources": [
+        "D-052"
+      ],
+      "related": [],
+      "cost": "0; quota-limited",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0029",
+      "type": "test",
+      "title": "refs-analyse on real videos (2026-12-07)",
+      "summary": "Thai candle Short: 12 frames, 0 cuts, 88 s (base) / 140 s (small). Own English Short: 16 frames, 6 cuts, near-exact transcript, captions detected, 31 s. Watch mode picked up a new file and found its cut at 4 s.",
+      "status": "implemented",
+      "business": "platform",
+      "tags": [
+        "test",
+        "video-analysis"
+      ],
+      "sources": [
+        "PROJECT_STATE 2026-12-07"
+      ],
+      "related": [],
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    }
+  ]
+}

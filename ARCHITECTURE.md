@@ -269,3 +269,67 @@ Put a video in `references/` and run `creator refs-analyse`, or keep `creator re
 6. **src/analysis/report.ts** writes `report.md`. The `analyse-reference` skill then has Claude check the frames and write the in-depth "Expert notes". Re-running keeps them.
 
 Python runs in its own git-ignored venv, `tools/video-analysis`, created by `scripts/setup-video-analysis.ps1`. The worker is `scripts/video_analysis_worker.py`. Reference videos are for learning only (D-058). The module never downloads videos.
+
+## 11. Knowledge engine and multi-business design (added 2026-12-07, D-071)
+
+The owner's architecture diagram, mapped to this repo:
+
+```
+                 Central AI Director  <------------------------------+
+   (Claude Code + CLAUDE.md + .claude/skills + .claude/agents)      |
+          |                         ^                               |
+          v                         |                               |
+   Shared automation engine     Knowledge & research engine         |
+   src/core, src/media,         src/analysis (ingest of videos,     |
+   src/video, src/audio,        audio, images, PDFs, notes, links)  |
+   src/images, src/analysis,    + tech-researcher and               |
+   src/mcp-server               opportunity-evaluator agents        |
+          |                         |                               |
+          v                         v                               |
+   Business modules             Persistent knowledge base ----------+
+   YouTube (active)             knowledge/kb.json (+ generated .md)
+   Instagram (Phase 5)
+   e-books, stickers, POD,
+   templates, affiliate,
+   social marketing (backlog B-4,
+   each needs owner approval)
+```
+
+**Director.** There is no separate "director" program. The director is Claude Code reading the repo instructions (`CLAUDE.md`), the skills and the agents. That keeps the system independent of one Claude account (D-002): any account that opens the repo gets the same rules and the same memory, because the memory is in files.
+
+**Knowledge and research engine.**
+- `src/analysis/ingest.ts` routes each source in `references/` by kind:
+  - video → the D-069 pipeline (§10);
+  - audio (mp3/wav/m4a/ogg/flac) → faster-whisper transcript;
+  - image/screenshot → RapidOCR text in reading order;
+  - PDF → pypdf text, and pages without a text layer are rendered with pypdfium2 and OCR'd (max 60 pages);
+  - `.md`/`.txt` → read as is;
+  - links in `references/links.txt` → a web page is fetched once and stripped to text; YouTube links read only title and channel through the official oEmbed endpoint; Instagram links are not read (log in wall, terms), so the owner saves a screen recording instead.
+- For every kind it finds tools, commands, links, steps, and lines about prices/free tiers, integrations (API, MCP, plugin, webhook, agent), prompts/settings and risks (copyright, licence, policy, ban). Each finding carries its location (timestamp, page or line) and goes into `references/reports/<slug>/report.md`.
+- These are keyword rules. Claude then reads the report (skill `knowledge-loop`), checks the claims, and writes the Expert notes.
+- `tech-researcher` looks for newer or free alternatives and checks prices against official pages, with dates.
+- `opportunity-evaluator` scores a business idea (fit, cost, legal/platform risk, effort, time to first result) and recommends park / test / reject.
+- Both agents are read-only: they never install, buy, sign up, list or publish.
+
+**Persistent knowledge base.** `knowledge/kb.json` is one validated file (zod schema in `src/knowledge/kb.ts`).
+- Entry types: idea, opportunity, technology, workflow, improvement, experiment, test, cost.
+- Each entry has a status, a business area, tags, sources, related ids, a cost note and an "unverified" flag.
+- `kb-add` refuses near-duplicates (title and tag similarity) and points at the existing entry. `kb-merge` combines two entries without losing sources.
+- The Markdown files in `knowledge/` are generated views for reading on GitHub. Decisions stay in `docs/DECISIONS.md` and pending owner plans stay in `docs/BACKLOG.md`. The KB links to them instead of copying them.
+
+**Business modules.** Each business gets its own folder when the owner approves it:
+- code in `src/<business>/` and content in `content/<business>/`;
+- the shared engine for media, images, voice, analysis and checks;
+- its own skill in `.claude/skills/`;
+- its own quality and policy gate.
+
+YouTube is the only active module. Nothing is listed for sale, published or paid for without the owner's explicit yes (CLAUDE.md).
+
+**Continuous loop** (skill `knowledge-loop`): receive → analyse → research → compare → design → implement → test → evaluate → document.
+
+Limits per run:
+- at most 5 new sources;
+- at most 3 research questions;
+- at most 1 improvement implemented, and only one that needs no approval: no money, no new account, no publishing and no big scope change.
+
+The loop stops when nothing new arrives or the next step needs the owner. It never runs on its own schedule: the owner starts it.

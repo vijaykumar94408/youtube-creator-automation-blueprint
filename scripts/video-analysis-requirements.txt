@@ -2,3 +2,6 @@
 # faster-whisper: MIT. rapidocr-onnxruntime: Apache-2.0 (models bundled in the wheel).
 faster-whisper==1.2.1
 rapidocr-onnxruntime==1.4.4
+# Knowledge ingestion (D-071): PDF text (pypdf, BSD-3) and scanned-PDF pages to images for OCR (pypdfium2, Apache-2.0/BSD-3).
+pypdf==7.3.0
+pypdfium2==5.15.2

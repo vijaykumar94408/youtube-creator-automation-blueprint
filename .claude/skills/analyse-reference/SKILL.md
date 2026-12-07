@@ -33,6 +33,14 @@ Output: `references/reports/<name>/report.md`, `transcript.srt`, `transcript.jso
    - **Requirements for us:** a numbered list. For each item give the acceptance test and the effort (S/M/L). Keep the ones that fit D-043 and our quality bar (D-066). Mark anything needing a paid tool, an account or the owner's decision.
    - **Do not copy:** list the watermarks, characters, music and exact script lines that must not be reused.
 4. Facts in the video (claims, numbers) are unverified until checked with `research-topic`.
+5. Record what was learned in the knowledge base (`knowledge-loop` skill, step 3). Use one `kb-add --file entries.json` per reference, with the report path and timestamps as `sources`. Merge with existing entries instead of duplicating them.
+
+Other source kinds use the same report and Expert notes:
+- audio (transcript);
+- screenshots and images (OCR; look at the picture yourself);
+- PDFs (text, with OCR for scanned pages);
+- .md/.txt files;
+- links in `references/links.txt`. For YouTube links only the public title and channel are read; nothing is downloaded (D-058). Instagram links need a login and are not read.
 
 ## Rules
 

@@ -470,50 +470,233 @@ const toAnalyseOptions = (opts: RefsOptions, log: Logger) => ({
 refsOptions(
   program
     .command('refs-analyse')
-    .description('analyse reference videos in references/ (frames, speech, on-screen text, tools, steps) into references/reports/<name>/report.md; default: only new or changed videos')
-    .argument('[file]', 'one video (path or file name in references/)')
+    .description('analyse references/ into references/reports/<name>/report.md: videos (frames, speech, on-screen text), audio, images/screenshots, PDFs, .md/.txt, and links in references/links.txt; default: only new or changed sources')
+    .argument('[file]', 'one file (path or file name in references/)')
     .option('--force', 'analyse again even if the report is up to date'),
 ).action((file: string | undefined, opts: RefsOptions & { force?: boolean }) =>
   run('refs-analyse', async ({ log }) => {
-    const { REFERENCES_DIR, analyseReference, listReferenceVideos, referenceState } = await import('../analysis/references.js');
+    const { REFERENCES_DIR, referenceState } = await import('../analysis/references.js');
+    const { ingestFile, ingestPendingLinks, listReferenceFiles } = await import('../analysis/ingest.js');
     mkdirSync(REFERENCES_DIR, { recursive: true });
-    const files = file ? [path.isAbsolute(file) || file.includes('/') || file.includes('\\') ? path.resolve(file) : path.join(REFERENCES_DIR, file)] : listReferenceVideos();
+    const files = file ? [path.isAbsolute(file) || file.includes('/') || file.includes('\\') ? path.resolve(file) : path.join(REFERENCES_DIR, file)] : listReferenceFiles();
     const todo = files.filter((f) => opts.force || referenceState(f) !== 'done');
-    if (!files.length) console.log(`No videos in ${path.relative(REPO_ROOT, REFERENCES_DIR)}\\ yet. Copy an MP4 there and run this again.`);
-    else if (!todo.length) console.log(`All ${files.length} reference video(s) already have current reports (use --force to redo).`);
+    const o = toAnalyseOptions(opts, log);
     for (const f of todo) {
-      const { reportFile } = await analyseReference(f, toAnalyseOptions(opts, log));
+      const { reportFile } = await ingestFile(f, o);
       console.log(`Done: ${path.relative(REPO_ROOT, reportFile)}\n`);
     }
+    const links = file ? [] : await ingestPendingLinks(o, opts.force);
+    for (const l of links) console.log(`Done: ${path.relative(REPO_ROOT, l.reportFile)}`);
+    if (!files.length && !links.length) console.log(`Nothing new in ${path.relative(REPO_ROOT, REFERENCES_DIR)}\\. Add a video, audio, picture, PDF, .md/.txt file, or a URL line in references\\links.txt.`);
+    else if (!todo.length && !links.length) console.log(`All ${files.length} reference(s) already have current reports (use --force to redo).`);
   }),
 );
 
 refsOptions(
   program
     .command('refs-watch')
-    .description('keep watching references/ and analyse each new or changed video automatically (Ctrl+C to stop)')
-    .option('--poll <sec>', 'how often to look for new videos', '10'),
+    .description('keep watching references/ (files and links.txt) and analyse each new or changed source automatically (Ctrl+C to stop)')
+    .option('--poll <sec>', 'how often to look for new sources', '10'),
 ).action((opts: RefsOptions & { poll: string }) =>
   run('refs-watch', async ({ log }) => {
     const { watchReferences } = await import('../analysis/references.js');
+    const { ingestFile, ingestPendingLinks, listReferenceFiles } = await import('../analysis/ingest.js');
     const stop = new AbortController();
     process.once('SIGINT', () => {
       console.log('Stopping after the current step...');
       stop.abort();
     });
-    await watchReferences({ ...toAnalyseOptions(opts, log), pollMs: Number(opts.poll) * 1000, signal: stop.signal });
+    const o = toAnalyseOptions(opts, log);
+    await watchReferences({
+      ...o,
+      pollMs: Number(opts.poll) * 1000,
+      signal: stop.signal,
+      listFiles: () => listReferenceFiles(),
+      analyseFile: (f) => ingestFile(f, o),
+      eachPoll: async () => {
+        await ingestPendingLinks(o);
+      },
+    });
   }),
 );
 
 program
   .command('refs-list')
-  .description('list reference videos and whether their report is up to date')
+  .description('list reference sources (files and links) and whether their report is up to date')
   .action(() =>
     run('refs-list', async () => {
-      const { REFERENCES_DIR, listReferenceVideos, referenceState, reportDirFor } = await import('../analysis/references.js');
-      const files = listReferenceVideos();
-      if (!files.length) console.log(`No videos in ${path.relative(REPO_ROOT, REFERENCES_DIR)}\\.`);
-      for (const f of files) console.log(`  ${referenceState(f).padEnd(8)} ${path.basename(f)}  ->  ${path.relative(REPO_ROOT, path.join(reportDirFor(f), 'report.md'))}`);
+      const { REFERENCES_DIR, referenceState, reportDirFor } = await import('../analysis/references.js');
+      const { kindOf, listReferenceFiles, pendingLinks } = await import('../analysis/ingest.js');
+      const files = listReferenceFiles();
+      const links = pendingLinks();
+      if (!files.length && !links.length) console.log(`Nothing in ${path.relative(REPO_ROOT, REFERENCES_DIR)}\\ yet.`);
+      for (const f of files) console.log(`  ${referenceState(f).padEnd(8)} ${(kindOf(f) ?? '').padEnd(6)} ${path.basename(f)}  ->  ${path.relative(REPO_ROOT, path.join(reportDirFor(f), 'report.md'))}`);
+      for (const l of links) console.log(`  new      link   ${l.url}`);
+    }),
+  );
+
+// ------------------------------------------------------------------ knowledge base (D-071)
+
+const csv = (s?: string) => (s ? s.split(',').map((x) => x.trim()).filter(Boolean) : undefined);
+
+program
+  .command('kb-add')
+  .description('add an entry to the knowledge base (knowledge/kb.json); refuses near-duplicates unless --force')
+  .option('--type <type>', 'idea | opportunity | technology | workflow | improvement | experiment | test | cost')
+  .option('--title <text>')
+  .option('--summary <text>')
+  .option('--details <text>')
+  .option('--business <name>', 'platform | youtube | instagram | news | ebook | stickers | print-on-demand | templates | affiliate | social-marketing | other')
+  .option('--status <status>', 'new | evaluating | approved | in-progress | implemented | parked | rejected | failed')
+  .option('--tags <a,b>')
+  .option('--source <text...>', 'evidence: report path + time/page, URL, D-0xx')
+  .option('--cost <text>')
+  .option('--verified', 'checked against official docs or a test')
+  .option('--file <entries.json>', 'add many entries: a JSON array of entries with the same fields')
+  .option('--force', 'add even when a similar entry exists')
+  .action((opts: Record<string, string | string[] | boolean | undefined>) =>
+    run('kb-add', async () => {
+      const { addItem, loadKb, saveKb, writeViews } = await import('../knowledge/kb.js');
+      type In = Parameters<typeof addItem>[1];
+      const kb = loadKb();
+      const inputs: In[] = opts.file
+        ? (JSON.parse(readFileSync(String(opts.file), 'utf8')) as In[])
+        : [{
+            type: opts.type as In['type'], title: String(opts.title ?? ''), summary: String(opts.summary ?? ''),
+            ...(opts.details ? { details: String(opts.details) } : {}),
+            ...(opts.business ? { business: opts.business as In['business'] } : {}),
+            ...(opts.status ? { status: opts.status as In['status'] } : {}),
+            ...(opts.tags ? { tags: csv(String(opts.tags)) } : {}),
+            ...(opts.source ? { sources: opts.source as string[] } : {}),
+            ...(opts.cost ? { cost: String(opts.cost) } : {}),
+            ...(opts.verified ? { unverified: false } : {}),
+          }];
+      let added = 0;
+      for (const input of inputs) {
+        const r = addItem(kb, input, Boolean(opts.force));
+        if (r.added) {
+          added++;
+          console.log(`Added ${r.added.id} [${r.added.type}] ${r.added.title}`);
+        } else {
+          console.log(`Not added (similar entries exist): "${input.title}"`);
+          for (const d of r.duplicates.slice(0, 3)) console.log(`  ${d.item.id} (${Math.round(d.score * 100)}%) ${d.item.title}`);
+          console.log('  Merge the new facts into the existing entry (kb-set --source ...), or add with --force.');
+          process.exitCode = 1;
+        }
+      }
+      if (added) {
+        saveKb(kb);
+        writeViews(kb);
+        console.log(`Saved knowledge/kb.json (${kb.items.length} entries) and refreshed knowledge/*.md`);
+      }
+    }),
+  );
+
+program
+  .command('kb-list')
+  .description('list knowledge-base entries')
+  .option('--type <type>')
+  .option('--status <status>')
+  .option('--business <name>')
+  .option('--search <text>', 'text in title, summary, details or tags')
+  .option('--all', 'include merged entries')
+  .action((opts: { type?: string; status?: string; business?: string; search?: string; all?: boolean }) =>
+    run('kb-list', async () => {
+      const { loadKb } = await import('../knowledge/kb.js');
+      const q = opts.search?.toLowerCase();
+      const items = loadKb().items.filter(
+        (i) =>
+          (opts.all || !i.mergedInto) &&
+          (!opts.type || i.type === opts.type) &&
+          (!opts.status || i.status === opts.status) &&
+          (!opts.business || i.business === opts.business) &&
+          (!q || [i.title, i.summary, i.details ?? '', ...i.tags].join(' ').toLowerCase().includes(q)),
+      );
+      for (const i of items) console.log(`${i.id}  ${i.type.padEnd(11)} ${i.status.padEnd(11)} ${i.business.padEnd(16)} ${i.title}${i.mergedInto ? `  (merged into ${i.mergedInto})` : ''}`);
+      console.log(`${items.length} entr${items.length === 1 ? 'y' : 'ies'}`);
+    }),
+  );
+
+program
+  .command('kb-set')
+  .description('update an entry: status, summary, cost, verification, extra sources/tags/related')
+  .argument('<id>')
+  .option('--status <status>')
+  .option('--summary <text>')
+  .option('--details <text>')
+  .option('--cost <text>')
+  .option('--business <name>')
+  .option('--verified')
+  .option('--source <text...>', 'add evidence')
+  .option('--tags <a,b>', 'add tags')
+  .option('--related <KB-0001,KB-0002>', 'add related entries')
+  .action((id: string, opts: Record<string, string | string[] | boolean | undefined>) =>
+    run('kb-set', async () => {
+      const { loadKb, saveKb, updateItem, writeViews } = await import('../knowledge/kb.js');
+      type Patch = Parameters<typeof updateItem>[2];
+      const kb = loadKb();
+      const item = updateItem(kb, id, {
+        ...(opts.status ? { status: opts.status as NonNullable<Patch['status']> } : {}),
+        ...(opts.summary ? { summary: String(opts.summary) } : {}),
+        ...(opts.details ? { details: String(opts.details) } : {}),
+        ...(opts.cost ? { cost: String(opts.cost) } : {}),
+        ...(opts.business ? { business: opts.business as NonNullable<Patch['business']> } : {}),
+        ...(opts.verified ? { unverified: false } : {}),
+        ...(opts.source ? { addSources: opts.source as string[] } : {}),
+        ...(opts.tags ? { addTags: csv(String(opts.tags)) } : {}),
+        ...(opts.related ? { addRelated: csv(String(opts.related)) } : {}),
+      });
+      saveKb(kb);
+      writeViews(kb);
+      console.log(`Updated ${item.id}: ${item.status} — ${item.title}`);
+    }),
+  );
+
+program
+  .command('kb-dupes')
+  .description('show pairs of entries that look like duplicates')
+  .action(() =>
+    run('kb-dupes', async () => {
+      const { findDuplicates, loadKb } = await import('../knowledge/kb.js');
+      const kb = loadKb();
+      const seen = new Set<string>();
+      let n = 0;
+      for (const i of kb.items.filter((x) => !x.mergedInto)) {
+        for (const d of findDuplicates(kb, i)) {
+          const key = [i.id, d.item.id].sort().join('|');
+          if (seen.has(key)) continue;
+          seen.add(key);
+          n++;
+          console.log(`${Math.round(d.score * 100)}%  ${i.id} ${i.title}\n     ${d.item.id} ${d.item.title}`);
+        }
+      }
+      console.log(n ? `${n} possible duplicate pair(s). Merge with: kb-merge <keep-id> <drop-id>` : 'No duplicates found.');
+    }),
+  );
+
+program
+  .command('kb-merge')
+  .description('merge one entry into another (sources, tags and details are combined; nothing is deleted)')
+  .argument('<keep-id>')
+  .argument('<drop-id>')
+  .action((keepId: string, dropId: string) =>
+    run('kb-merge', async () => {
+      const { loadKb, mergeItems, saveKb, writeViews } = await import('../knowledge/kb.js');
+      const kb = loadKb();
+      const kept = mergeItems(kb, keepId, dropId);
+      saveKb(kb);
+      writeViews(kb);
+      console.log(`Merged ${dropId} into ${kept.id}: ${kept.title}`);
+    }),
+  );
+
+program
+  .command('kb-render')
+  .description('regenerate knowledge/*.md from knowledge/kb.json')
+  .action(() =>
+    run('kb-render', async () => {
+      const { loadKb, writeViews } = await import('../knowledge/kb.js');
+      console.log(`Wrote knowledge/${writeViews(loadKb()).join(', knowledge/')}`);
     }),
   );
 

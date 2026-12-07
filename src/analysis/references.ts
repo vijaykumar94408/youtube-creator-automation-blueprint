@@ -246,14 +246,34 @@ export async function analyseReference(file: string, o: AnalyseOptions): Promise
  * Poll references/ and analyse each new or changed video once its size has stopped changing
  * (a copy in progress is not touched). Runs until `signal` aborts. Failures are reported once per file version.
  */
-export async function watchReferences(o: AnalyseOptions & { pollMs?: number; signal?: AbortSignal }): Promise<void> {
+export async function watchReferences(
+  o: AnalyseOptions & {
+    pollMs?: number;
+    signal?: AbortSignal;
+    /** Files to watch (default: videos only). */
+    listFiles?: () => string[];
+    /** How to analyse one file (default: the video pipeline). */
+    analyseFile?: (file: string) => Promise<unknown>;
+    /** Extra work on every poll, e.g. new links in references/links.txt. */
+    eachPoll?: () => Promise<void>;
+  },
+): Promise<void> {
+  const list = o.listFiles ?? (() => listReferenceVideos());
+  const analyse = o.analyseFile ?? ((f: string) => analyseReference(f, o));
   const pollMs = o.pollMs ?? 10_000;
   const lastSeen = new Map<string, string>();
   const failed = new Set<string>();
   mkdirSync(REFERENCES_DIR, { recursive: true });
   o.onProgress(`Watching ${path.relative(REPO_ROOT, REFERENCES_DIR)}\\ every ${pollMs / 1000} s. Press Ctrl+C to stop.`);
   while (!o.signal?.aborted) {
-    for (const file of listReferenceVideos()) {
+    if (o.eachPoll) {
+      try {
+        await o.eachPoll();
+      } catch (err) {
+        o.onProgress(`FAILED (links): ${(err as Error).message}`);
+      }
+    }
+    for (const file of list()) {
       if (o.signal?.aborted) break;
       let key: string;
       try {
@@ -266,7 +286,7 @@ export async function watchReferences(o: AnalyseOptions & { pollMs?: number; sig
       lastSeen.set(file, key);
       if (!stable || failed.has(`${file}|${key}`) || referenceState(file) === 'done') continue;
       try {
-        await analyseReference(file, o);
+        await analyse(file);
       } catch (err) {
         failed.add(`${file}|${key}`);
         o.log.error('reference analysis failed', { file, error: err });

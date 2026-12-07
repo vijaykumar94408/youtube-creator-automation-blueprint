@@ -6,6 +6,7 @@ Subcommands (all write UTF-8 JSON to the given output path):
   hash <request.json> <out.json>     request: {"frames": ["path.jpg", ...]}
   ocr  <request.json> <out.json>     request: {"frames": ["path.jpg", ...], "minScore": 0.5}
                                      result:  {"ocr": {"path.jpg": {"hash": "16 hex", "lines": [...]}}}
+  pdf  <file.pdf> <out.json> --pages-dir DIR [--max-ocr-pages 60]   (text layer; OCR for scanned pages)
 
 Progress lines go to stderr as "PROGRESS <done>/<total>" so the caller can show them.
 """
@@ -109,6 +110,46 @@ def cmd_ocr(a):
     write_json(a.out, {"ocr": out})
 
 
+def cmd_pdf(a):
+    """Text of every page. Pages with almost no text layer (scans) are rendered and read with OCR."""
+    import pypdf
+    import pypdfium2 as pdfium
+
+    reader = pypdf.PdfReader(a.pdf)
+    meta = reader.metadata or {}
+    pages = []
+    scanned = []
+    for i, page in enumerate(reader.pages):
+        try:
+            text = page.extract_text() or ""
+        except Exception as e:  # damaged page: try OCR instead
+            text = ""
+            print(f"page {i + 1}: text layer unreadable ({e})", file=sys.stderr)
+        pages.append({"page": i + 1, "text": text.strip(), "method": "text"})
+        if len(text.strip()) < 30:
+            scanned.append(i)
+        progress(i + 1, len(reader.pages))
+    if scanned:
+        from rapidocr_onnxruntime import RapidOCR
+
+        engine = RapidOCR()
+        doc = pdfium.PdfDocument(a.pdf)
+        os.makedirs(a.pages_dir, exist_ok=True)
+        for i in scanned[: a.max_ocr_pages]:
+            img_path = os.path.join(a.pages_dir, f"page-{i + 1:04d}.png")
+            doc[i].render(scale=2).to_pil().save(img_path)
+            result, _ = engine(img_path)
+            text = "\n".join(str(r[1]) for r in (result or []) if float(r[2]) >= 0.5)
+            pages[i] = {"page": i + 1, "text": text.strip(), "method": "ocr", "image": img_path}
+    write_json(a.out, {
+        "pages": pages,
+        "pageCount": len(pages),
+        "ocrPages": [p["page"] for p in pages if p["method"] == "ocr"],
+        "title": str(meta.get("/Title") or ""),
+        "author": str(meta.get("/Author") or ""),
+    })
+
+
 def cmd_selftest(_a):
     import cv2
     import numpy as np
@@ -143,8 +184,13 @@ def main():
         s = sub.add_parser(name)
         s.add_argument("request")
         s.add_argument("out")
+    d = sub.add_parser("pdf")
+    d.add_argument("pdf")
+    d.add_argument("out")
+    d.add_argument("--pages-dir", required=True)
+    d.add_argument("--max-ocr-pages", type=int, default=60)
     a = p.parse_args()
-    {"selftest": cmd_selftest, "transcribe": cmd_transcribe, "hash": cmd_hash, "ocr": cmd_ocr}[a.cmd](a)
+    {"selftest": cmd_selftest, "transcribe": cmd_transcribe, "hash": cmd_hash, "ocr": cmd_ocr, "pdf": cmd_pdf}[a.cmd](a)
 
 
 if __name__ == "__main__":

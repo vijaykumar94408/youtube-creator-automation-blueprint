@@ -1,6 +1,6 @@
 # Project state / cross-account handoff
 
-**Last updated:** 2026-12-07 (afternoon). **Latest summary:** see "2026-12-07: reference-video analysis (D-069)" and "2026-12-06 / 07: sound fixes, uploads" just before "Next step". Branch `phase-4-test-and-learn`.
+**Last updated:** 2026-12-07 (evening). **Latest summary:** see "2026-12-07 evening: round-1 remakes and the knowledge system (D-070, D-071)" just before "Next step", then the two sections before it. Branch `phase-4-test-and-learn`.
 
 **Earlier summary (2026-12-03):** Phase 3 + 3b — **complete (2026-12-03)**. Phase 3: first real upload done and verified. Phase 3b: public / visibility / schedule options (D-040 to D-042). Both merged to `main`. **Now: Phase 4 "test & learn"** (D-047, branch `phase-4-test-and-learn`): multi-language Shorts, better visuals, batch review, analytics reports. **Done so far (2026-12-03):** Hindi voices installed; Piper and the Telugu voices installed; multi-language narrator (`src/audio/narrator.ts`); Devanagari and Telugu fonts; voice-credit check; Telugu sample render (`sample-te-short`) passes all checks and the glyphs were checked by eye; 81 tests. **Still waiting on the owner:** enable the YouTube Analytics API, and download Audio Library music. **Next for Claude:** better visuals and hooks, the batch flow, music mixing, the analytics report, then the round-1 batch of Shorts.
 
@@ -294,17 +294,52 @@ Done and tested (2026-12-03):
 - Thai/Indic speech accuracy is weak on `small`.
 - Tools and steps are found with keyword rules; Claude checks them using the skill.
 
+## 2026-12-07 evening: round-1 remakes and the knowledge system (D-070, D-071)
+
+**Round-1 remakes (D-066).** These are new packages; the old round-1 videos stay unlisted and nothing was deleted.
+
+| Package | Language | Render (git-ignored) | Checks |
+|---|---|---|---|
+| `r2-en-sky-blue` | English (Kokoro) | `render/short.mp4`, 35.50 s | PASS, -14.0 LUFS, -1.3 dBTP |
+| `r2-hi-test-yourself` | Hindi (OneCore Kalpana) | `render/short.mp4`, 33.23 s | PASS, -14.0 LUFS, -1.5 dBTP |
+| `r2-te-two-minute-rule` | Telugu (Piper padmavathi) | `render/short.mp4`, 31.70 s | PASS, -14.0 LUFS, -1.7 dBTP |
+
+- Pictures: Pixabay photos picked by exact id after looking at contact sheets, plus FLUX AI pictures where no photo fitted (hi: research, research-2, research-3; te: rule-2). Every picture was checked by eye. Bad picks were replaced: a skeleton statue, a blindfolded man, an orange cloud for "blue sky", and AI pictures with garbled text.
+- Metadata: unlisted, `containsSyntheticMedia: true`, AI-picture disclosure in the description.
+- Captions were checked at 1/9/17/25 s in all 3 scripts.
+- Fonts: weight 900 added for Inter, Noto Devanagari and Noto Telugu.
+- Pixabay: HTTP 429 is retried 5 times (5 s to 100 s waits) for search, id lookup and download; a test covers it.
+- **Waiting for:** the owner's review of the 3 renders. After that: review recorded → preview → approval code → owner yes → unlisted upload.
+
+**Owner plans (D-070):** `docs/BACKLOG.md` B-1 (channel 1 is evergreen-first) and B-2 (a second YouTube channel and Instagram account for world news). Not started.
+
+**Knowledge system (D-071), built and tested:**
+- `src/analysis/ingest.ts`: `references/` takes videos, audio, screenshots, PDFs (scanned pages OCR'd), notes and links (`references/links.txt`). `refs-analyse`/`refs-watch`/`refs-list` handle all of them.
+- `src/knowledge/kb.ts` + `knowledge/kb.json`: knowledge base with 29 seeded entries, duplicate check, merge, Markdown views. CLI `kb-add`, `kb-list`, `kb-set`, `kb-dupes`, `kb-merge`, `kb-render`.
+- Agents `tech-researcher` and `opportunity-evaluator`, skill `knowledge-loop`.
+- ARCHITECTURE §11 (multi-business design from the owner's diagram), BACKLOG B-4 (other businesses, each needs owner approval).
+- Venv additions: pypdf 7.3.0, pypdfium2 5.15.2 (`scripts/video-analysis-requirements.txt`).
+- `.gitignore`: reference audio, pictures and PDFs stay local like the videos.
+- 11 new tests (ingest 7, KB 4).
+- End-to-end runs on test inputs (deleted afterwards):
+  - text note: tools, price and integration lines found;
+  - screenshot: Canva, Midjourney, its $10/month price, an npm command and a licence risk found;
+  - scanned PDF: OCR'd, price and policy lines found;
+  - web page: FFmpeg "about" page, 429 words;
+  - YouTube link (our own video): title and channel via oEmbed;
+  - the watcher picked up a new note within seconds;
+  - `kb-add` refused a near-duplicate (77% similar to KB-0001).
+- Known limit: RapidOCR sometimes drops spaces in big headline text, so a tool name can be missed there; the Expert notes step catches it.
+
 ## Next step
 
-Continue the Phase 4 daily engine (see `docs/GROWTH_TEST_PLAN.md` and ARCHITECTURE §9):
-1. Background music mixed under the voice, using `assets/music/tracks.json`.
-2. Stronger hooks and visuals: a hook in the first 2 s, moving shapes and icons, and faster cuts.
-3. The five Short formats.
-4. A daily trend-scan command, using `mostPopular` for India plus the Google Trends RSS.
-5. Batch build and morning batch review, with `publishAt` slots. Shorts upload without the SRT track (D-052).
-6. Round-1 Shorts in English, Hindi and Telugu.
+1. **Owner:** watch the 3 remade Shorts (table above) and say what to change. Then Claude records the review, shows the upload preview and approval code, and uploads unlisted only after the owner's yes.
+2. **Owner:** add references (videos, screenshots, PDFs, notes or links) to `references/`, then ask Claude "learn from my references" (skill `knowledge-loop`).
+3. **Claude, next improvements in the KB** (each one small, no cost): `kb-list --status new --type improvement`.
+4. **Owner decisions (backlog):** B-1 evergreen idea bank (can start any time); B-2 news channel (needs the owner's answers listed there); B-4 other businesses (evaluate first with `opportunity-evaluator`).
+5. Still pending from before: the owner checks the AI label on the octopus Short (sfW6_jBUbvc) in Studio; rotate the API keys that were pasted in chat earlier (they are only in `.env.local`); YouTube login renewal is due around 2026-12-10 (Testing-mode tokens expire after 7 days).
 
-The owner said the pilot "was not much interesting", so the hooks and visuals in item 2 matter.
+**Acceptance test for D-071:** drop a screenshot or PDF into `references/`, run `refs-analyse`, and get a report with tools/prices/risks and their locations; `kb-add` of a near-duplicate is refused; `npm.cmd run verify` passes.
 
 Owner actions:
 - ~~Enable the YouTube Analytics API~~ (done 2026-12-03).

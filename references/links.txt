@@ -1,0 +1,6 @@
+﻿# Paste one link per line. Add a note after # if you like.
+# YouTube links: only title and channel are read (official oEmbed). Nothing is downloaded.
+# Instagram links: not read. Save a screen recording into references/ instead.
+# Web pages: the page text is read once and saved as a report.
+# Example:
+# https://example.com/some-article  # idea for e-book covers
