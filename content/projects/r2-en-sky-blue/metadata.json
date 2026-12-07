@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r2-en-sky-blue",
+  "format": "short",
+  "sample": false,
+  "youtube": {
+    "title": "Why is the sky blue and not purple? 🌤️ #shorts",
+    "description": "Sunlight is a mix of every colour. Tiny gas molecules in the air scatter short blue waves much more than red ones, so blue light reaches your eyes from all over the sky. Violet scatters even more, but our eyes are more sensitive to blue. At sunset, light passes through much more air, so the blue scatters away and reds and oranges reach you.\n\nSources:\n- NOAA SciJinks, \"Why is the sky blue?\" https://scijinks.gov/blue-sky/\n- Scientific American, \"Why is the sky blue?\" (answer by a NASA GISS scientist) https://www.scientificamerican.com/article/why-is-the-sky-blue/\n- Royal Museums Greenwich, \"Why is the sky blue?\" https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue\n\nNarration uses a synthetic (text-to-speech) voice. The purple-sky, prism, light-wave, eye and sunset-path pictures are AI-generated illustrations (not real photos); the real photos (sky, sunsets, a boy looking up) are from Pixabay.\n\nMusic: \"Snowfall\" by Asher Fulero (YouTube Audio Library).",
+    "tags": [
+      "why is the sky blue",
+      "science",
+      "rayleigh scattering",
+      "how does it work",
+      "learn in 60 seconds"
+    ],
+    "categoryId": "27",
+    "defaultLanguage": "en",
+    "privacyStatus": "unlisted",
+    "madeForKids": false,
+    "containsSyntheticMedia": true,
+    "targetChannelId": "UCILCkgkKE0UvOCqHz_P2UMA"
+  },
+  "captions": {
+    "file": "captions.srt",
+    "language": "en",
+    "name": "",
+    "burnedIn": true
+  }
+}

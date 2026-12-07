@@ -68,19 +68,35 @@ interface PixabayHit {
   imageHeight: number;
 }
 
+/**
+ * Pixabay answers 429 ("too many requests") when calls come quickly one after another, and the block can last
+ * more than a minute (seen 2026-12-07). Wait and retry, about 3.5 min in total, before giving up.
+ */
+export const PIXABAY_RETRY_WAITS_MS = [5_000, 15_000, 30_000, 60_000, 100_000];
+
+async function withRetryOn429(call: () => Promise<Awaited<ReturnType<FetchLike>>>, waits: readonly number[] = PIXABAY_RETRY_WAITS_MS) {
+  let res = await call();
+  for (const waitMs of waits) {
+    if (res.status !== 429) break;
+    await new Promise((r) => setTimeout(r, waitMs));
+    res = await call();
+  }
+  return res;
+}
+
 export async function fetchPixabay(key: string, query: string, pick: number, fetchFn: FetchLike = fetch as unknown as FetchLike, id?: number): Promise<{ bytes: Buffer; hit: PixabayHit }> {
   const params = new URLSearchParams({ key, q: query, image_type: 'photo', safesearch: 'true', per_page: '20', order: 'popular' });
   const search = async (orientation?: string) => {
     const p = new URLSearchParams(params);
     if (orientation) p.set('orientation', orientation);
-    const res = await fetchFn(`https://pixabay.com/api/?${p}`);
+    const res = await withRetryOn429(() => fetchFn(`https://pixabay.com/api/?${p}`));
     if (!res.ok) throw new Error(`Pixabay search failed (HTTP ${res.status}). Check PIXABAY_API_KEY in .env.local.`);
     return ((await res.json()) as { hits?: PixabayHit[] }).hits ?? [];
   };
   let hit: PixabayHit | undefined;
   if (id) {
     // An exact photo chosen by eye.
-    const res = await fetchFn(`https://pixabay.com/api/?${new URLSearchParams({ key, id: String(id) })}`);
+    const res = await withRetryOn429(() => fetchFn(`https://pixabay.com/api/?${new URLSearchParams({ key, id: String(id) })}`));
     if (!res.ok) throw new Error(`Pixabay lookup of photo ${id} failed (HTTP ${res.status}).`);
     hit = ((await res.json()) as { hits?: PixabayHit[] }).hits?.[0];
     if (!hit) throw new Error(`Pixabay photo ${id} was not found (removed?). Choose another photo.`);
@@ -91,13 +107,7 @@ export async function fetchPixabay(key: string, query: string, pick: number, fet
     hit = hits[pick];
   }
   if (!hit) throw new Error(`Pixabay found no photo for "${query}" (pick ${pick}). Try other search words.`);
-  // Pixabay answers 429 ("too many requests") when downloads come quickly one after another: wait and retry.
-  let img = await fetchFn(hit.largeImageURL);
-  for (const waitMs of [3000, 10000, 30000]) {
-    if (img.status !== 429) break;
-    await new Promise((r) => setTimeout(r, waitMs));
-    img = await fetchFn(hit.largeImageURL);
-  }
+  const img = await withRetryOn429(() => fetchFn(hit.largeImageURL));
   if (!img.ok) throw new Error(`Pixabay image download failed (HTTP ${img.status}).`);
   return { bytes: Buffer.from(await img.arrayBuffer()), hit };
 }

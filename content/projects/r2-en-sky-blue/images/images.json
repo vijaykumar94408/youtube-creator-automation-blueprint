@@ -1,0 +1,283 @@
+{
+  "images": [
+    {
+      "sceneId": "hook",
+      "file": "hook.jpg",
+      "specHash": "3234232de4edd844",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:32:45.945Z",
+      "sha256": "3c49512e172c0b0b8b3412257fc736a59f31f9fa8eecad343b52341cc68814c1",
+      "asset": {
+        "id": "img-hook",
+        "type": "image",
+        "file": "images/hook.jpg",
+        "description": "AI picture for scene \"hook\". Prompt: surreal landscape under a vivid purple violet sky over green hills, dreamlike, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "hook-2",
+      "file": "hook-2.jpg",
+      "specHash": "466b446c13e4fa92",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-07T10:44:59.261Z",
+      "sha256": "b824a7601e971509835f6ec1f6edce521559461a937cedcbbe8184c7d0f43017",
+      "asset": {
+        "id": "img-hook-2",
+        "type": "image",
+        "file": "images/hook-2.jpg",
+        "description": "Photo for scene \"hook-2\": clouds, cumulus, plane, blue sky, cloudscape, atmosphere, nature (Pixabay https://pixabay.com/photos/clouds-cumulus-plane-blue-sky-8485592/)",
+        "origin": "licensed",
+        "creator": "Mollyroselee (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "white-light",
+      "file": "white-light.jpg",
+      "specHash": "854a9df3ae67976f",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:33:10.410Z",
+      "sha256": "27a4e2b11366fd8c8e0b9df0e40bf3391c531832c4170291f6dbc55c13c2b50b",
+      "asset": {
+        "id": "img-white-light",
+        "type": "image",
+        "file": "images/white-light.jpg",
+        "description": "AI picture for scene \"white-light\". Prompt: a beam of white sunlight passing through a glass prism and splitting into a rainbow spectrum, dark background, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "white-light-2",
+      "file": "white-light-2.jpg",
+      "specHash": "f706c5a62fa1e578",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-07T11:45:25.219Z",
+      "sha256": "68fb3f7927e5081c5de8d325c07eefa951a3d79d1c45492f82e8d0fedff96fa9",
+      "asset": {
+        "id": "img-white-light-2",
+        "type": "image",
+        "file": "images/white-light-2.jpg",
+        "description": "Photo for scene \"white-light-2\": sky, clouds, sun rays, cumulus, cloudy, blue sky, sunlight, sunny, day, nature, fluffy, cloudscape (Pixabay https://pixabay.com/photos/sky-clouds-sun-rays-cumulus-cloudy-921366/)",
+        "origin": "licensed",
+        "creator": "graphicdesignbyemily (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "scatter",
+      "file": "scatter.jpg",
+      "specHash": "d01c519de3b8c0e6",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:33:14.179Z",
+      "sha256": "956e08b8a3d5f1b9a83525e226b3f1ed83a4002779862d6a0ee80483856e8dbb",
+      "asset": {
+        "id": "img-scatter",
+        "type": "image",
+        "file": "images/scatter.jpg",
+        "description": "AI picture for scene \"scatter\". Prompt: glowing blue light waves bouncing off tiny floating air molecules in the sky, scientific illustration, deep blue tones, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "scatter-2",
+      "file": "scatter-2.jpg",
+      "specHash": "a7ece28b82dfd2d2",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-07T10:45:07.323Z",
+      "sha256": "94a0be879dd63b4297c1b38524557ee7d3a4410e2720cd7c93497afd1f809d46",
+      "asset": {
+        "id": "img-scatter-2",
+        "type": "image",
+        "file": "images/scatter-2.jpg",
+        "description": "Photo for scene \"scatter-2\": sky, clouds, weather, wind, landscape (Pixabay https://pixabay.com/photos/sky-clouds-weather-wind-landscape-8334619/)",
+        "origin": "licensed",
+        "creator": "ELG21 (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "scatter-3",
+      "file": "scatter-3.jpg",
+      "specHash": "f9734d81e9ac05d2",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:33:23.157Z",
+      "sha256": "c259656f2c5d7ac75c68c6b09eb0a234de2e74f907e23fe35977777c2fdc90ea",
+      "asset": {
+        "id": "img-scatter-3",
+        "type": "image",
+        "file": "images/scatter-3.jpg",
+        "description": "AI picture for scene \"scatter-3\". Prompt: red long light waves passing straight through the atmosphere while blue short waves scatter in all directions, scientific illustration, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "eyes",
+      "file": "eyes.jpg",
+      "specHash": "84d78b5ef7f1b5d3",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:33:26.253Z",
+      "sha256": "e08d14e84bd5a236c1fb21143afe8802243047df419929a4c632eef7ab836963",
+      "asset": {
+        "id": "img-eyes",
+        "type": "image",
+        "file": "images/eyes.jpg",
+        "description": "AI picture for scene \"eyes\". Prompt: extreme macro photograph of a human eye with a clear blue sky reflected in the iris, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "eyes-2",
+      "file": "eyes-2.jpg",
+      "specHash": "d1708c24438709c2",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-07T10:45:14.536Z",
+      "sha256": "555bb2502e2c32ac474176ca436b61022a14501ccfc783827e020375ab1601d5",
+      "asset": {
+        "id": "img-eyes-2",
+        "type": "image",
+        "file": "images/eyes-2.jpg",
+        "description": "Photo for scene \"eyes-2\": boy, portrait, shadow, teen, kid, sun, plaid shirt, film shadow, person, sky, posture, posing, boy portrait, youth (Pixabay https://pixabay.com/photos/boy-portrait-shadow-teen-kid-sun-6321009/)",
+        "origin": "licensed",
+        "creator": "Sunriseforever (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "sunset",
+      "file": "sunset.jpg",
+      "specHash": "e858361bd4e0393e",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-07T10:33:52.632Z",
+      "sha256": "b6978a7b7a20119a8426aa9b99db7680ea880393249c4afae16f7a31c53b109d",
+      "asset": {
+        "id": "img-sunset",
+        "type": "image",
+        "file": "images/sunset.jpg",
+        "description": "Photo for scene \"sunset\": sunset, grass, nature, horizon, evening, silhouette, twilight, sky, summer, orange, peaceful, red-yellow, ancient, dawn, calm, golden, tranquil, evening sun, romantic, aesthetic (Pixabay https://pixabay.com/photos/sunset-grass-nature-horizon-10424010/)",
+        "origin": "licensed",
+        "creator": "Wolfgang_Hasselmann (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "sunset-2",
+      "file": "sunset-2.jpg",
+      "specHash": "7fe24f8d8a115f96",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:33:54.746Z",
+      "sha256": "54ab57a6ee6fb873832dc0f5cb86b0ca5f4a20b68b2748e2cf18e6070d1f9d48",
+      "asset": {
+        "id": "img-sunset-2",
+        "type": "image",
+        "file": "images/sunset-2.jpg",
+        "description": "AI picture for scene \"sunset-2\". Prompt: a low setting sun with a long path of light through thick layers of atmosphere, orange and red sky, wide horizon, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "sunset-3",
+      "file": "sunset-3.jpg",
+      "specHash": "f9830a8e5c6f8dc8",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-07T10:33:55.658Z",
+      "sha256": "4d6237c25262815be3e3a8069d67e2c9973c956bf1b2af1bd21ba2504a9277d1",
+      "asset": {
+        "id": "img-sunset-3",
+        "type": "image",
+        "file": "images/sunset-3.jpg",
+        "description": "Photo for scene \"sunset-3\": sun, sky, sunset, sunlight, dusk, nature, red sky, setting sun, scenery, twilight, skyscape, clouds (Pixabay https://pixabay.com/photos/sun-sky-sunset-sunlight-dusk-377796/)",
+        "origin": "licensed",
+        "creator": "papaya45 (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "close",
+      "file": "close.jpg",
+      "specHash": "4227c7e935a29a2d",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-07T10:33:56.514Z",
+      "sha256": "c3425a99f65085fe905ef8f8c99114e9df2261616dc2abc3c36a5c8e0b040016",
+      "asset": {
+        "id": "img-close",
+        "type": "image",
+        "file": "images/close.jpg",
+        "description": "Photo for scene \"close\": snow, winter, nature, landscape, cold, winterscape, snowy, wintry, frost, frosty, snowscape, sky, scenic, scenery, japan, outdoors, tree, shadow, sunset, hokkaido (Pixabay https://pixabay.com/photos/snow-winter-nature-landscape-cold-10134653/)",
+        "origin": "licensed",
+        "creator": "pen_ash (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "images": [
+    {
+      "sceneId": "hook",
+      "file": "hook.jpg",
+      "specHash": "b85b3533963554f2",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:36:22.037Z",
+      "sha256": "75f6baa425c16e06e11e4ebdb10f93b7404b19f919e109f3d2d03c10b44f968a",
+      "asset": {
+        "id": "img-hook",
+        "type": "image",
+        "file": "images/hook.jpg",
+        "description": "AI picture for scene \"hook\". Prompt: a tired Indian college student at a desk at night with open textbooks, head in hands, warm desk lamp, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "hook-2",
+      "file": "hook-2.jpg",
+      "specHash": "fd8dcec8df12818a",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:36:25.737Z",
+      "sha256": "064b5580c034637c8a07f9180b6fdbe1d300c2bd73ad9f48c889cb3f8983662f",
+      "asset": {
+        "id": "img-hook-2",
+        "type": "image",
+        "file": "images/hook-2.jpg",
+        "description": "AI picture for scene \"hook-2\". Prompt: pages of a notebook dissolving into floating dust in the air, symbolising forgetting, dark background, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "mistake",
+      "file": "mistake.jpg",
+      "specHash": "d8f82204188fb7c8",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:36:27.568Z",
+      "sha256": "015733dd13862c0e3eba59d81a3bafca3f7424566b00ca8415e8ef8d5ad56ed3",
+      "asset": {
+        "id": "img-mistake",
+        "type": "image",
+        "file": "images/mistake.jpg",
+        "description": "AI picture for scene \"mistake\". Prompt: close-up of a hand highlighting the same textbook page again and again with a yellow highlighter, many highlighted lines, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "mistake-2",
+      "file": "mistake-2.jpg",
+      "specHash": "71f8be258f41d51d",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-07T10:36:48.817Z",
+      "sha256": "3ac9832936768a335e1f1e50904ec615421e8f1894bcbebb6c02a4d41ca996bb",
+      "asset": {
+        "id": "img-mistake-2",
+        "type": "image",
+        "file": "images/mistake-2.jpg",
+        "description": "Photo for scene \"mistake-2\": book, read, book pages, literature, knowledge, reading, education, study, pages, paper, open, book stack, book, book, book, book, book, reading, reading, reading, education, education, education, education, study, study, study (Pixabay https://pixabay.com/photos/book-read-book-pages-literature-3964050/)",
+        "origin": "licensed",
+        "creator": "congerdesign (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "research",
+      "file": "research.jpg",
+      "specHash": "b0c4aa5f24b36743",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:44:50.357Z",
+      "sha256": "2e4f4cf6e630482eeb2331264e277251621d40d5a258ad0e04e0350c2789682d",
+      "asset": {
+        "id": "img-research",
+        "type": "image",
+        "file": "images/research.jpg",
+        "description": "AI picture for scene \"research\". Prompt: a glowing human brain made of blue light with bright connections forming, plain dark blue background, nothing written anywhere, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "research-2",
+      "file": "research-2.jpg",
+      "specHash": "7671730b0ecf36ef",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:44:52.244Z",
+      "sha256": "726451f4c166037bd2d5610243cd38f90254d67a4ddafc66db1845659e228a59",
+      "asset": {
+        "id": "img-research-2",
+        "type": "image",
+        "file": "images/research-2.jpg",
+        "description": "AI picture for scene \"research-2\". Prompt: an Indian college student confidently writing answers in an exam hall, other students blurred in the background, soft daylight, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "research-3",
+      "file": "research-3.jpg",
+      "specHash": "632cef6af532240b",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:44:54.087Z",
+      "sha256": "e8f8719bfe322a55f023826613ee60accda3544edbd1072a39017a5c2baa258d",
+      "asset": {
+        "id": "img-research-3",
+        "type": "image",
+        "file": "images/research-3.jpg",
+        "description": "AI picture for scene \"research-3\". Prompt: a glowing light bulb floating above an open notebook on a wooden desk, warm light, moment of remembering, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "how",
+      "file": "how.jpg",
+      "specHash": "f8b5e1b20a8398a5",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:38:48.640Z",
+      "sha256": "c01091f08ef86cfc3b05e612a81558410e30b383327a5f5a1d971f3588fa9543",
+      "asset": {
+        "id": "img-how",
+        "type": "image",
+        "file": "images/how.jpg",
+        "description": "AI picture for scene \"how\". Prompt: hands closing a textbook on a wooden desk, a notebook and pen ready beside it, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "how-2",
+      "file": "how-2.jpg",
+      "specHash": "8c4a6918dc011e59",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:38:51.398Z",
+      "sha256": "62eed63fe3849f9ad27c8401a11ea8f80a67ed70f1d8dedbfa820a2195bd8efb",
+      "asset": {
+        "id": "img-how-2",
+        "type": "image",
+        "file": "images/how-2.jpg",
+        "description": "AI picture for scene \"how-2\". Prompt: a hand writing notes from memory in a notebook, close-up, warm light, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "check",
+      "file": "check.jpg",
+      "specHash": "23d00a8b41842876",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:38:53.360Z",
+      "sha256": "c0b935c62b6b84989f1e7916af5e35b5bb4d9b8934fde855c13502b27ae3f17c",
+      "asset": {
+        "id": "img-check",
+        "type": "image",
+        "file": "images/check.jpg",
+        "description": "AI picture for scene \"check\". Prompt: a notebook page being checked with a red pen, ticks and a few circled gaps, close-up, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "check-2",
+      "file": "check-2.jpg",
+      "specHash": "50367e9c8d6b9780",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-07T10:38:54.394Z",
+      "sha256": "3028cd59dd49126e8ae91fd8ea79ae2dca0b1c9c2c2ebf7d8e9153882e3b77fc",
+      "asset": {
+        "id": "img-check-2",
+        "type": "image",
+        "file": "images/check-2.jpg",
+        "description": "Photo for scene \"check-2\": cup of coffee, tea, drink, tonic, aromatic, hot, cold, dinner, office, tea cup, spoon, table, notebook, beautiful wallpaper, open, dark, coffee cup, nature, floral background, background, folder, document, book, green, leaf, plant, pen, break, cup, coffee, iphone wallpaper (Pixabay https://pixabay.com/photos/cup-of-coffee-tea-drink-tonic-4850060/)",
+        "origin": "licensed",
+        "creator": "ds_30 (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "close",
+      "file": "close.jpg",
+      "specHash": "777e6c72b58a45d2",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:38:57.689Z",
+      "sha256": "252e6dfcdfae2cadae2ca79c6cfdd66a805509617475289a7a88606f941ffd26",
+      "asset": {
+        "id": "img-close",
+        "type": "image",
+        "file": "images/close.jpg",
+        "description": "AI picture for scene \"close\". Prompt: a confident smiling Indian student closing a book at a tidy desk at night, warm lamp, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    }
+  ]
+}

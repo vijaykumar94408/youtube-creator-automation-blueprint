@@ -1,9 +1,9 @@
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Storyboard } from '../core/schemas/storyboard.js';
-import { aiPrompt, resolveSceneImages, syncRightsManifest, type FetchLike } from './sources.js';
+import { PIXABAY_RETRY_WAITS_MS, aiPrompt, fetchPixabay, resolveSceneImages, syncRightsManifest, type FetchLike } from './sources.js';
 
 const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xd9]);
 
@@ -33,6 +33,25 @@ const storyboard = {
 const config = { images: { pixabayKey: 'k', cloudflareAccountId: '0'.repeat(32), cloudflareToken: 't' } };
 
 describe('scene pictures', () => {
+  it('waits and retries when Pixabay answers 429 (too many requests)', async () => {
+    vi.useFakeTimers();
+    try {
+      let refusals = 2;
+      const ok = fakeFetch([]);
+      const flaky: FetchLike = async (url, init) => {
+        if (url.startsWith('https://cdn.pixabay.test/') && refusals-- > 0) return { ok: false, status: 429, json: async () => ({}), text: async () => '', arrayBuffer: async () => new ArrayBuffer(0) };
+        return ok(url, init);
+      };
+      const pending = fetchPixabay('k', 'octopus', 0, flaky);
+      await vi.advanceTimersByTimeAsync(PIXABAY_RETRY_WAITS_MS[0]! + PIXABAY_RETRY_WAITS_MS[1]!);
+      const { bytes } = await pending;
+      expect(bytes.length).toBe(4);
+      expect(refusals).toBe(-1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('fetches once, records licences, and reuses stored pictures', async () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'pics-'));
     const calls: string[] = [];

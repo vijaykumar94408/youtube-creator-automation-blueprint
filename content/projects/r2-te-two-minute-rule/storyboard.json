@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r2-te-two-minute-rule",
+  "format": "short",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "targetDurationSec": 25,
+  "music": {
+    "trackId": "down-east-ives",
+    "startSec": 0
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "durationSec": 3,
+      "narration": "చిన్న పనులు వాయిదా వేస్తున్నారా?",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "చిన్న పనులు వాయిదా?",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-telugu"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "a kitchen sink piled with unwashed dishes and a phone beside it full of unread message notifications, Indian home"
+      },
+      "moreImages": [
+        {
+          "source": "ai",
+          "prompt": "a messy desk covered in sticky notes of small pending tasks, overwhelmed mood"
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "durationSec": 3,
+      "narration": "అయితే రెండు నిమిషాల నియమం ప్రయత్నించండి.",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "2 నిమిషాల నియమం",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-telugu"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "a shiny stopwatch showing two minutes, dramatic light, dark background"
+      },
+      "moreImages": [
+        {
+          "source": "ai",
+          "prompt": "an hourglass with golden sand running through it, warm light, plain dark background"
+        }
+      ]
+    },
+    {
+      "id": "what",
+      "durationSec": 6,
+      "narration": "ఒక పని రెండు నిమిషాల కంటే తక్కువ సమయం పడితే, దాన్ని వెంటనే చేసేయండి.",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "2 నిమిషాల లోపు? వెంటనే!",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-telugu"
+      ],
+      "image": {
+        "source": "pixabay",
+        "query": "task done",
+        "pick": 0,
+        "id": 5390199
+      },
+      "moreImages": [
+        {
+          "source": "pixabay",
+          "query": "to do list",
+          "pick": 0
+        },
+        {
+          "source": "ai",
+          "prompt": "a person quickly finishing a small task and smiling, stopwatch nearby, bright home"
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "durationSec": 5,
+      "narration": "ఉదాహరణకు, ఒక మెసేజ్ కి జవాబు ఇవ్వడం, లేదా ఒక గిన్నె కడగడం.",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "మెసేజ్ జవాబు, గిన్నె కడగడం",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-telugu"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "close-up of hands typing a quick reply on a smartphone"
+      },
+      "moreImages": [
+        {
+          "source": "ai",
+          "prompt": "hands washing a single steel plate under a kitchen tap, Indian kitchen, water droplets"
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "durationSec": 5,
+      "narration": "ఈ ఆలోచన డేవిడ్ అలెన్ రాసిన గెట్టింగ్ థింగ్స్ డన్ పుస్తకం నుండి వచ్చింది.",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "Getting Things Done",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-telugu"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "a neat clean desk with an empty inbox tray and a finished checklist, calm morning light"
+      },
+      "moreImages": [
+        {
+          "source": "pixabay",
+          "query": "clean desk",
+          "pick": 0
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "durationSec": 3,
+      "narration": "ఈ రోజే ప్రయత్నించండి.",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "ఈ రోజే ప్రయత్నించండి!",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-telugu"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "a clean kitchen sink with sparkling washed dishes on a rack, bright and calm, Indian home"
+      }
+    }
+  ]
+}

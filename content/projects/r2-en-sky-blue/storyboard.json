@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r2-en-sky-blue",
+  "format": "short",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "targetDurationSec": 27,
+  "music": {
+    "trackId": "snowfall",
+    "startSec": 0
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "durationSec": 3,
+      "narration": "Violet light scatters more than blue. So why is the sky not purple?",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "Why not PURPLE?",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "surreal landscape under a vivid purple violet sky over green hills, dreamlike"
+      },
+      "moreImages": [
+        {
+          "source": "pixabay",
+          "query": "clear blue sky",
+          "pick": 0,
+          "id": 8485592
+        }
+      ]
+    },
+    {
+      "id": "white-light",
+      "durationSec": 4,
+      "narration": "Sunlight looks white, but it is every colour mixed together.",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "White light = all colours",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "a beam of white sunlight passing through a glass prism and splitting into a rainbow spectrum, dark background"
+      },
+      "moreImages": [
+        {
+          "source": "pixabay",
+          "query": "sunbeams clouds",
+          "pick": 0,
+          "id": 921366
+        }
+      ]
+    },
+    {
+      "id": "scatter",
+      "durationSec": 6,
+      "narration": "Tiny gas molecules in the air bounce the short blue and violet waves all over the sky, far more than red.",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "Blue scatters the most",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "glowing blue light waves bouncing off tiny floating air molecules in the sky, scientific illustration, deep blue tones"
+      },
+      "moreImages": [
+        {
+          "source": "pixabay",
+          "query": "clear blue sky",
+          "pick": 0,
+          "id": 8334619
+        },
+        {
+          "source": "ai",
+          "prompt": "red long light waves passing straight through the atmosphere while blue short waves scatter in all directions, scientific illustration"
+        }
+      ]
+    },
+    {
+      "id": "eyes",
+      "durationSec": 5,
+      "narration": "But our eyes are much more sensitive to blue than to violet. So we see a blue sky.",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "Our eyes pick BLUE",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "extreme macro photograph of a human eye with a clear blue sky reflected in the iris"
+      },
+      "moreImages": [
+        {
+          "source": "pixabay",
+          "query": "person looking up sky",
+          "pick": 0,
+          "id": 6321009
+        }
+      ]
+    },
+    {
+      "id": "sunset",
+      "durationSec": 6,
+      "narration": "At sunset, light travels through much more air. The blue scatters away, and reds and oranges reach you.",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "Sunset = more air",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ],
+      "image": {
+        "source": "pixabay",
+        "query": "sunset orange sky",
+        "pick": 0
+      },
+      "moreImages": [
+        {
+          "source": "ai",
+          "prompt": "a low setting sun with a long path of light through thick layers of atmosphere, orange and red sky, wide horizon"
+        },
+        {
+          "source": "pixabay",
+          "query": "red sunset clouds",
+          "pick": 0
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "durationSec": 3,
+      "narration": "Now you know. Follow for one useful thing every day.",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "Now you know!",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter"
+      ],
+      "image": {
+        "source": "pixabay",
+        "query": "blue sky sun",
+        "pick": 0
+      }
+    }
+  ]
+}

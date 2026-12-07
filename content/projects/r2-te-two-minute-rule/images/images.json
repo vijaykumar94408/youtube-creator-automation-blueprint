@@ -1,0 +1,265 @@
+{
+  "images": [
+    {
+      "sceneId": "hook",
+      "file": "hook.jpg",
+      "specHash": "d2ae76dcd3c1f9fd",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:40:35.580Z",
+      "sha256": "c3150aa22e41fde07a09d4e48ed613767a6ee305a7a8c7676c28f8c72857fcdf",
+      "asset": {
+        "id": "img-hook",
+        "type": "image",
+        "file": "images/hook.jpg",
+        "description": "AI picture for scene \"hook\". Prompt: a kitchen sink piled with unwashed dishes and a phone beside it full of unread message notifications, Indian home, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "hook-2",
+      "file": "hook-2.jpg",
+      "specHash": "04f9ee95a19028ac",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:40:37.628Z",
+      "sha256": "1885cdc47ed19e4518c1fe3360738cf3dd74de87f3c6f211b8606ec5f9313012",
+      "asset": {
+        "id": "img-hook-2",
+        "type": "image",
+        "file": "images/hook-2.jpg",
+        "description": "AI picture for scene \"hook-2\". Prompt: a messy desk covered in sticky notes of small pending tasks, overwhelmed mood, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "rule",
+      "file": "rule.jpg",
+      "specHash": "d0c273510a165a6f",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:40:41.127Z",
+      "sha256": "61f6f7a4136f4f5c526996c1b0247cbda257a8da57b014bee87f716c94443751",
+      "asset": {
+        "id": "img-rule",
+        "type": "image",
+        "file": "images/rule.jpg",
+        "description": "AI picture for scene \"rule\". Prompt: a shiny stopwatch showing two minutes, dramatic light, dark background, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "rule-2",
+      "file": "rule-2.jpg",
+      "specHash": "d17982eed30bed64",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:44:56.500Z",
+      "sha256": "0bb75ff4f2be2e375a61168bb6ec167fbd1b2471a467d2e2013247b893c7d161",
+      "asset": {
+        "id": "img-rule-2",
+        "type": "image",
+        "file": "images/rule-2.jpg",
+        "description": "AI picture for scene \"rule-2\". Prompt: an hourglass with golden sand running through it, warm light, plain dark background, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "what",
+      "file": "what.jpg",
+      "specHash": "a63892af195a57fc",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-07T11:45:31.307Z",
+      "sha256": "c7e44545a3ac2733eb2340be896146771431fafe22e7b17d6c138bc366cd5d38",
+      "asset": {
+        "id": "img-what",
+        "type": "image",
+        "file": "images/what.jpg",
+        "description": "Photo for scene \"what\": fan, cleaning, air, fresh, dust, heat, cooling, dirt, indoor climate (Pixabay https://pixabay.com/photos/fan-cleaning-air-fresh-dust-heat-5390199/)",
+        "origin": "licensed",
+        "creator": "renateko (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "what-2",
+      "file": "what-2.jpg",
+      "specHash": "f451c3c219f2fa85",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-07T10:41:07.329Z",
+      "sha256": "de5c402c8eb6a244c564f668d16bfce2ab0ae2d39681f314dffbb88702558d9d",
+      "asset": {
+        "id": "img-what-2",
+        "type": "image",
+        "file": "images/what-2.jpg",
+        "description": "Photo for scene \"what-2\": checklist, list, hand, pen, business, writing, check, mark, questionnaire, survey, tick, checkbox, checklist, checklist, checklist, checklist, checklist, list, list, check (Pixabay https://pixabay.com/photos/checklist-list-hand-pen-business-1919292/)",
+        "origin": "licensed",
+        "creator": "Tumisu (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "what-3",
+      "file": "what-3.jpg",
+      "specHash": "4c588c43422853f0",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:41:09.413Z",
+      "sha256": "2375e4b36dc412e47ff344f929b613ca668aa0844822c306ba716c0c704814fc",
+      "asset": {
+        "id": "img-what-3",
+        "type": "image",
+        "file": "images/what-3.jpg",
+        "description": "AI picture for scene \"what-3\". Prompt: a person quickly finishing a small task and smiling, stopwatch nearby, bright home, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "example",
+      "file": "example.jpg",
+      "specHash": "06f8ea965768d68a",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:41:11.240Z",
+      "sha256": "40d4238dd1f3c16d26897673b62edac08c1418655b754537ae4718907e65027d",
+      "asset": {
+        "id": "img-example",
+        "type": "image",
+        "file": "images/example.jpg",
+        "description": "AI picture for scene \"example\". Prompt: close-up of hands typing a quick reply on a smartphone, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "example-2",
+      "file": "example-2.jpg",
+      "specHash": "1e0412367d6f93d2",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:41:13.074Z",
+      "sha256": "a66ee128476f37661ea3f59308857a69734b7c2995a4e623ebe482cf6d39197b",
+      "asset": {
+        "id": "img-example-2",
+        "type": "image",
+        "file": "images/example-2.jpg",
+        "description": "AI picture for scene \"example-2\". Prompt: hands washing a single steel plate under a kitchen tap, Indian kitchen, water droplets, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "source",
+      "file": "source.jpg",
+      "specHash": "4a4e8c9ab46a6c50",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:41:14.920Z",
+      "sha256": "9038391c470d5f64fccb3dc974130707d8ffcc730e3a644becab65569b6579ef",
+      "asset": {
+        "id": "img-source",
+        "type": "image",
+        "file": "images/source.jpg",
+        "description": "AI picture for scene \"source\". Prompt: a neat clean desk with an empty inbox tray and a finished checklist, calm morning light, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    },
+    {
+      "sceneId": "source-2",
+      "file": "source-2.jpg",
+      "specHash": "c142d97c13137998",
+      "source": "pixabay",
+      "fetchedAt": "2026-12-07T10:41:36.238Z",
+      "sha256": "ac69f0827aa77c1b3ca8642f20049844e871215d1214d696ec687bb0670b97b2",
+      "asset": {
+        "id": "img-source-2",
+        "type": "image",
+        "file": "images/source-2.jpg",
+        "description": "Photo for scene \"source-2\": wall, light, bulb, nature, work, desk, table, chairs, furniture, computer, laptop, business, study, plant, headset (Pixabay https://pixabay.com/photos/wall-light-bulb-work-desk-table-2604260/)",
+        "origin": "licensed",
+        "creator": "StockSnap (Pixabay)",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": false
+      }
+    },
+    {
+      "sceneId": "close",
+      "file": "close.jpg",
+      "specHash": "07c71aaae03dc71c",
+      "source": "ai",
+      "fetchedAt": "2026-12-07T10:41:38.360Z",
+      "sha256": "af9bce45b0fb55a5e6e347233bd5843739845572e7a256a3f5020758550c8637",
+      "asset": {
+        "id": "img-close",
+        "type": "image",
+        "file": "images/close.jpg",
+        "description": "AI picture for scene \"close\". Prompt: a clean kitchen sink with sparkling washed dishes on a rack, bright and calm, Indian home, high detail, natural light, vertical 9:16 composition, subject centred, no text, no letters, no watermark, no logo",
+        "origin": "ai-generated",
+        "creator": "FLUX.1-schnell (Black Forest Labs) via Cloudflare Workers AI, prompted by this project",
+        "licence": "Model licence Apache-2.0; output owned by this project",
+        "licenceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "commercialUseAllowed": true,
+        "attributionRequired": false,
+        "aiGenerated": true,
+        "notes": "Check by eye for wrong anatomy or details before publishing."
+      }
+    }
+  ]
+}

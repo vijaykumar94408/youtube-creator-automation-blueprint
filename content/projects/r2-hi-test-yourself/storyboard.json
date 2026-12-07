@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "contentId": "r2-hi-test-yourself",
+  "format": "short",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "targetDurationSec": 26,
+  "music": {
+    "trackId": "the-swan",
+    "startSec": 0
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "durationSec": 3,
+      "narration": "पढ़ा हुआ भूल जाते हो? ये गलती मत करो।",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "पढ़ा हुआ भूल जाते हो?",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-devanagari"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "a tired Indian college student at a desk at night with open textbooks, head in hands, warm desk lamp"
+      },
+      "moreImages": [
+        {
+          "source": "ai",
+          "prompt": "pages of a notebook dissolving into floating dust in the air, symbolising forgetting, dark background"
+        }
+      ]
+    },
+    {
+      "id": "mistake",
+      "durationSec": 4,
+      "narration": "ज़्यादातर लोग एक ही चैप्टर बार-बार पढ़ते रहते हैं।",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "सिर्फ़ दोबारा पढ़ना ❌",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-devanagari"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "close-up of a hand highlighting the same textbook page again and again with a yellow highlighter, many highlighted lines"
+      },
+      "moreImages": [
+        {
+          "source": "pixabay",
+          "query": "stack of books",
+          "pick": 0
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "durationSec": 7,
+      "narration": "एक रिसर्च में, जिन छात्रों ने पढ़ने के बाद खुद का टेस्ट लिया, उन्हें एक हफ़्ते बाद ज़्यादा याद रहा।",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "खुद का टेस्ट लो ✅",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-devanagari"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "a glowing human brain made of blue light with bright connections forming, plain dark blue background, nothing written anywhere"
+      },
+      "moreImages": [
+        {
+          "source": "ai",
+          "prompt": "an Indian college student confidently writing answers in an exam hall, other students blurred in the background, soft daylight"
+        },
+        {
+          "source": "ai",
+          "prompt": "a glowing light bulb floating above an open notebook on a wooden desk, warm light, moment of remembering"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "durationSec": 5,
+      "narration": "तरीका आसान है। किताब बंद करो, और जो याद है, वो लिखो या बोलो।",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "किताब बंद करो, लिखो",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-devanagari"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "hands closing a textbook on a wooden desk, a notebook and pen ready beside it"
+      },
+      "moreImages": [
+        {
+          "source": "ai",
+          "prompt": "a hand writing notes from memory in a notebook, close-up, warm light"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "durationSec": 4,
+      "narration": "फिर किताब खोलकर देखो, क्या छूट गया।",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "जो छूटा, वो देखो",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-devanagari"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "a notebook page being checked with a red pen, ticks and a few circled gaps, close-up"
+      },
+      "moreImages": [
+        {
+          "source": "pixabay",
+          "query": "open book desk",
+          "pick": 0
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "durationSec": 3,
+      "narration": "आज रात ही ट्राई करो।",
+      "visual": "Full-screen photo with slow zoom, title card above",
+      "onScreenText": "आज ही ट्राई करो!",
+      "assetIds": [
+        "bg-gradient",
+        "font-inter",
+        "font-noto-devanagari"
+      ],
+      "image": {
+        "source": "ai",
+        "prompt": "a confident smiling Indian student closing a book at a tidy desk at night, warm lamp"
+      }
+    }
+  ]
+}
