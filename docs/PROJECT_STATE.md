@@ -1,6 +1,6 @@
 # Project state / cross-account handoff
 
-**Last updated:** 2026-12-05 (late evening). **Latest summary:** see the section "2026-12-05 evening: owner review and quality upgrade (D-065, D-066)" near the end. Branch `phase-4-test-and-learn`.
+**Last updated:** 2026-12-07. **Latest summary:** see the section "2026-12-06 / 07: sound fixes, uploads (D-067, D-068)" just before "Next step". Branch `phase-4-test-and-learn`.
 
 **Earlier summary (2026-12-03):** Phase 3 + 3b — **complete (2026-12-03)**. Phase 3: first real upload done and verified. Phase 3b: public / visibility / schedule options (D-040 to D-042). Both merged to `main`. **Now: Phase 4 "test & learn"** (D-047, branch `phase-4-test-and-learn`): multi-language Shorts, better visuals, batch review, analytics reports. **Done so far (2026-12-03):** Hindi voices installed; Piper and the Telugu voices installed; multi-language narrator (`src/audio/narrator.ts`); Devanagari and Telugu fonts; voice-credit check; Telugu sample render (`sample-te-short`) passes all checks and the glyphs were checked by eye; 81 tests. **Still waiting on the owner:** enable the YouTube Analytics API, and download Audio Library music. **Next for Claude:** better visuals and hooks, the batch flow, music mixing, the analytics report, then the round-1 batch of Shorts.
 
@@ -226,6 +226,44 @@ Done and tested (2026-12-03):
    - Cloudflare account ID and token;
    - Hugging Face read token, after accepting the ai4bharat/indic-parler-tts terms.
 2. Then Claude runs `scripts/setup-indic-tts.ps1` (downloads 3.8 GB), makes Hindi/Telugu voice samples for the owner to choose from, and renders the octopus v2 Short with AI pictures for review.
+
+## 2026-12-06 / 07: sound fixes, uploads (D-067, D-068)
+
+**Voices (D-067):** Indic Parler was far too slow on this laptop, and the owner chose to keep the existing voices: Kokoro (English), Windows OneCore (Hindi), Piper (Telugu). No voice cloning.
+
+**Sound (D-068):**
+- Transition sounds are off; the owner disliked both the "shh" whoosh and the "ting" blip.
+- Narration now has a de-esser and an 11 kHz low-pass.
+- Study timers may sit between -18 and -13 LUFS.
+
+**Bounce Shorts:**
+- The ball now fills the whole circle at the end (`FILL_FRAMES` in `src/core/bounce.ts`).
+- The owner reviewed all 3 (2026-12-06).
+
+**Pictures:**
+- Pixabay supports an exact `id` in the storyboard and retries on HTTP 429.
+- A scene can have up to 3 extra pictures (`moreImages`), with a cut between them.
+
+**Uploads (each with a preview, an approval code and the owner's yes; unlisted unless noted):**
+
+| Package | Video | Notes |
+|---|---|---|
+| device-test-5h | https://www.youtube.com/watch?v=6ttvtyoyXEU | **public** (owner choice), captions and thumbnail, playlist "Device Test Videos" |
+| r2-sat-bounce-01 | https://www.youtube.com/watch?v=fT2PBMijGIM | unlisted |
+| r2-sat-bounce-02 | https://www.youtube.com/watch?v=8uP2cD1Y44I | unlisted |
+| r2-sat-bounce-03 | https://www.youtube.com/watch?v=j2SPA2Wd4OA | unlisted |
+| study-timer-2h-pomodoro | https://www.youtube.com/watch?v=9BnYNslsxx0 | unlisted, 2:00:00, captions and thumbnail set; uploaded 2026-12-07 (code 4291-7DBC-A60F) |
+| r2-en-octopus-hearts (v2) | https://www.youtube.com/watch?v=sfW6_jBUbvc | unlisted, AI pictures, synthetic-media disclosure requested; uploaded 2026-12-07 (code EEDF-FBB8-F2D7) |
+
+- The API does not report the disclosure flag back. The owner should check "Altered or synthetic content" on the octopus Short in YouTube Studio.
+- Playlists: only "Device Test Videos" and "Quick Life Skills" exist. The playlist step skips videos that are not public, so the unlisted uploads are not in playlists yet.
+
+**Open items:**
+- Owner: rotate the Pixabay key, the Cloudflare token and the Hugging Face token (they were pasted into chat once), then enter the new ones in `.env.local` only.
+- Owner: in Studio, confirm the AI label on the octopus Short. Then decide which unlisted videos go public; each needs its own approval code.
+- Claude: remake the round-1 Shorts (sky blue in English; Hindi and Telugu with better visuals) in the new style.
+- Claude: pull analytics at 48 h and 7 d after the uploads.
+- OAuth is in Testing mode, so the login expires about 7 days after sign-in; expect a re-login around 2026-12-10.
 
 ## Next step
 

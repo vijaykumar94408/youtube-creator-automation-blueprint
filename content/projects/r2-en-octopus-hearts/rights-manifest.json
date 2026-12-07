@@ -201,13 +201,13 @@
     "rationale": "Synthetic text-to-speech narration and one AI-generated picture (blue-blood scene); also stated in the description."
   },
   "review": {
-    "reviewer": null,
-    "reviewedOn": null,
-    "factualClaimsChecked": false,
-    "rightsChecked": false,
-    "captionsChecked": false,
-    "disclosureChecked": false,
-    "childSafetyChecked": false,
-    "finalRenderChecked": false
+    "reviewer": "Channel owner (LEARNwithVIAN)",
+    "reviewedOn": "2026-12-07",
+    "factualClaimsChecked": true,
+    "rightsChecked": true,
+    "captionsChecked": true,
+    "disclosureChecked": true,
+    "childSafetyChecked": true,
+    "finalRenderChecked": true
   }
 }

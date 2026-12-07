@@ -1,0 +1,25 @@
+{
+  "platform": "youtube",
+  "contentId": "study-timer-2h-pomodoro",
+  "videoId": "9BnYNslsxx0",
+  "channelId": "UCILCkgkKE0UvOCqHz_P2UMA",
+  "url": "https://www.youtube.com/watch?v=9BnYNslsxx0",
+  "approvalCode": "4291-7DBC-A60F",
+  "videoSha256": "6143077a975bdf96b8a726d2e9c9b26ae036a9b40f8776d94afa9f9fe0564a66",
+  "requestedPrivacy": "unlisted",
+  "uploadedAt": "2026-12-07T09:48:06.700Z",
+  "captions": {
+    "id": "AUieDaZLZElsJO76nYIFcVLEgJTbyB-Ua53V37iG0vS2",
+    "language": "en",
+    "uploadedAt": "2026-12-07T09:48:08.555Z"
+  },
+  "thumbnail": {
+    "setAt": "2026-12-07T09:48:15.880Z"
+  },
+  "lastStatus": {
+    "checkedAt": "2026-12-07T09:48:43.857Z",
+    "privacyStatus": "unlisted",
+    "uploadStatus": "uploaded",
+    "processingStatus": "processing"
+  }
+}
