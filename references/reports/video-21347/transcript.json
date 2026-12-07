@@ -1,0 +1,267 @@
+{
+ "language": "en",
+ "languageProbability": 0.996,
+ "durationSec": 83.87,
+ "model": "base",
+ "seconds": 14.4,
+ "segments": [
+  {
+   "start": 0.11,
+   "end": 2.07,
+   "text": "Today makes money from AI at home.",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 2.07,
+   "end": 3.59,
+   "text": "Quad plus Pixar.",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 3.59,
+   "end": 4.43,
+   "text": "Let me show you.",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 4.43,
+   "end": 5.79,
+   "text": "We're gonna start by going to YouTube,",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 5.79,
+   "end": 7.75,
+   "text": "find a kids video that's doing really well.",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 7.75,
+   "end": 9.27,
+   "text": "And you'll know the videos doing well",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 9.27,
+   "end": 10.27,
+   "text": "just by the amount of views.",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 10.27,
+   "end": 12.43,
+   "text": "Like this one has 1.7 million views.",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 12.43,
+   "end": 15.43,
+   "text": "And even this channel alone has 1.1 million subscribers,",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 15.43,
+   "end": 16.67,
+   "text": "330 videos.",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 16.67,
+   "end": 18.47,
+   "text": "So I think it's safe to say this is a good channel",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 18.47,
+   "end": 19.43,
+   "text": "to copy ourselves.",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 19.43,
+   "end": 20.59,
+   "text": "Then we're gonna head over to Quad.",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 20.59,
+   "end": 22.59,
+   "text": "We're gonna ask it to create a 30 second prompt",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 22.59,
+   "end": 25.11,
+   "text": "for a kids video with dinosaurs as the main character.",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 25.11,
+   "end": 26.03,
+   "text": "And you're probably thinking,",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 26.03,
+   "end": 28.03,
+   "text": "oh, only 30 seconds, that's not a lot.",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 28.03,
+   "end": 28.87,
+   "text": "Let me show you something.",
+   "noSpeechProb": 0.345
+  },
+  {
+   "start": 28.87,
+   "end": 33.61,
+   "text": "That same video we were looking at with 1.7 million subscribers, look how long it is.",
+   "noSpeechProb": 0.033
+  },
+  {
+   "start": 33.61,
+   "end": 35.85,
+   "text": "Only 11 seconds, so I think we're pretty safe.",
+   "noSpeechProb": 0.033
+  },
+  {
+   "start": 35.85,
+   "end": 38.85,
+   "text": "So you're just gonna let it work its magic, and then once it's done, you're gonna copy",
+   "noSpeechProb": 0.033
+  },
+  {
+   "start": 38.85,
+   "end": 39.85,
+   "text": "everything.",
+   "noSpeechProb": 0.033
+  },
+  {
+   "start": 39.85,
+   "end": 43.71,
+   "text": "Next, you're gonna wanna find a really good video generator tool, just like Pixar, and then",
+   "noSpeechProb": 0.033
+  },
+  {
+   "start": 43.71,
+   "end": 45.21,
+   "text": "go down to the flow option.",
+   "noSpeechProb": 0.033
+  },
+  {
+   "start": 45.21,
+   "end": 46.21,
+   "text": "You'll click New Workflow.",
+   "noSpeechProb": 0.033
+  },
+  {
+   "start": 46.21,
+   "end": 49.17,
+   "text": "Honestly, you can just skip all of this and come down to the co-pilot.",
+   "noSpeechProb": 0.033
+  },
+  {
+   "start": 49.17,
+   "end": 51.97,
+   "text": "You'll paste that prompt from Claude right in this box and then generate.",
+   "noSpeechProb": 0.033
+  },
+  {
+   "start": 51.97,
+   "end": 55.37,
+   "text": "And then after a few minutes of it generating, you should get a 4K video that looks just",
+   "noSpeechProb": 0.033
+  },
+  {
+   "start": 55.37,
+   "end": 60.16,
+   "text": "like this.",
+   "noSpeechProb": 0.033
+  },
+  {
+   "start": 60.16,
+   "end": 63.76,
+   "text": "And remember, it comes with sound and everything.",
+   "noSpeechProb": 0.024
+  },
+  {
+   "start": 63.76,
+   "end": 65.64,
+   "text": "And then once that's done, if you like the video,",
+   "noSpeechProb": 0.024
+  },
+  {
+   "start": 65.64,
+   "end": 66.76,
+   "text": "all you have to do is download.",
+   "noSpeechProb": 0.024
+  },
+  {
+   "start": 66.76,
+   "end": 69.08,
+   "text": "Now you can take that video, put it up on YouTube,",
+   "noSpeechProb": 0.024
+  },
+  {
+   "start": 69.08,
+   "end": 71.44,
+   "text": "TikTok, Instagram, Facebook, wherever you want,",
+   "noSpeechProb": 0.024
+  },
+  {
+   "start": 71.44,
+   "end": 73.72,
+   "text": "monetize your channel and wait for that passive income",
+   "noSpeechProb": 0.024
+  },
+  {
+   "start": 73.72,
+   "end": 74.56,
+   "text": "to start rolling in.",
+   "noSpeechProb": 0.024
+  },
+  {
+   "start": 74.56,
+   "end": 76.24,
+   "text": "Once you get past the little bit of late work",
+   "noSpeechProb": 0.024
+  },
+  {
+   "start": 76.24,
+   "end": 77.8,
+   "text": "it takes to get this channel started,",
+   "noSpeechProb": 0.024
+  },
+  {
+   "start": 77.8,
+   "end": 79.48,
+   "text": "everything else is super easy, okay?",
+   "noSpeechProb": 0.024
+  },
+  {
+   "start": 79.48,
+   "end": 80.84,
+   "text": "So if you wanna give this a shot,",
+   "noSpeechProb": 0.024
+  },
+  {
+   "start": 80.84,
+   "end": 82.0,
+   "text": "just put flow in the comments",
+   "noSpeechProb": 0.024
+  },
+  {
+   "start": 82.0,
+   "end": 83.16,
+   "text": "and I'll send you some of the templates",
+   "noSpeechProb": 0.024
+  },
+  {
+   "start": 83.16,
+   "end": 84.0,
+   "text": "that I've been using.",
+   "noSpeechProb": 0.024
+  }
+ ]
+}

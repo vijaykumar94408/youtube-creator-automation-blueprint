@@ -1,10 +1,10 @@
 import { execFile, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import type { RawWord } from '../captions/captions.js';
 import { REPO_ROOT } from '../core/paths.js';
-import { probe, runFfmpegCapture } from '../media/ffmpeg.js';
+import { probe, runFfmpeg, runFfmpegCapture } from '../media/ffmpeg.js';
 import { synthesize as synthesizeSapi, type NarrationClip } from './windowsTts.js';
 
 /**
@@ -206,7 +206,7 @@ function runPiper(model: string, text: string, wav: string, lengthScale: number)
     throw new Error(`Piper or voice "${model}" is missing in tools/piper. See docs/GROWTH_TEST_PLAN.md (Voices) to download it.`);
   }
   return new Promise((resolve, reject) => {
-    const p = spawn(PIPER_EXE, ['--model', modelFile, '--output_file', wav, '--length_scale', lengthScale.toFixed(3), '--sentence_silence', '0.25'], {
+    const p = spawn(PIPER_EXE, ['--model', modelFile, '--output_file', wav, '--length_scale', lengthScale.toFixed(3), '--sentence_silence', '0.12'], {
       windowsHide: true,
     });
     let err = '';
@@ -309,14 +309,47 @@ async function synthesizeParler(items: { id: string; text: string }[], voice: Vo
   return clips;
 }
 
-/** Narrate every item with the given voice (any engine). */
+/** Silence kept before the first and after the last sound of a clip when trimming (D-072). */
+export const KEEP_EDGE_MS = 40;
+
+/**
+ * Part of a clip to keep: from the first speech minus a little, to the last speech plus a little.
+ * Voice engines add their own silence at both ends, which made the gaps between scenes feel slow.
+ */
+export function trimWindow(segments: readonly Segment[], durationMs: number, keepMs = KEEP_EDGE_MS): { startMs: number; endMs: number } {
+  if (segments.length === 0) return { startMs: 0, endMs: durationMs };
+  const startMs = Math.max(0, Math.round(segments[0]!.startMs - keepMs));
+  const endMs = Math.min(durationMs, Math.round(segments[segments.length - 1]!.endMs + keepMs));
+  return endMs - startMs < 200 ? { startMs: 0, endMs: durationMs } : { startMs, endMs };
+}
+
+/** Cut a clip's leading/trailing silence in place and shift its word timings to match. */
+async function trimClip(clip: NarrationClip): Promise<NarrationClip> {
+  const log = await runFfmpegCapture(['-i', clip.wav, '-af', 'silencedetect=noise=-40dB:d=0.05', '-f', 'null', '-']);
+  const w = trimWindow(speechSegments(log, clip.durationMs), clip.durationMs);
+  if (w.startMs < 15 && clip.durationMs - w.endMs < 15) return clip;
+  const tmp = clip.wav.replace(/\.wav$/i, '.trim.wav');
+  await runFfmpeg(['-y', '-i', clip.wav, '-af', `atrim=start=${(w.startMs / 1000).toFixed(3)}:end=${(w.endMs / 1000).toFixed(3)},asetpts=PTS-STARTPTS`, tmp]);
+  renameSync(tmp, clip.wav);
+  const durationMs = Math.round((await probe(clip.wav)).durationSec * 1000);
+  const words = clip.words.map((x) => ({ ...x, startMs: Math.max(0, x.startMs - w.startMs) }));
+  return { ...clip, durationMs, words };
+}
+
+async function synthesizeAny(items: { id: string; text: string }[], voice: VoiceInfo, rate: number, outDir: string): Promise<NarrationClip[]> {
+  if (voice.engine === 'sapi') return synthesizeSapi(items, { voice: voice.name, rate, outDir });
+  if (voice.engine === 'onecore') return synthesizeOneCore(items, voice, rate, outDir);
+  if (voice.engine === 'kokoro') return synthesizeKokoro(items, voice, rate, outDir);
+  if (voice.engine === 'parler') return synthesizeParler(items, voice, rate, outDir);
+  return synthesizePiper(items, voice, rate, outDir);
+}
+
+/** Narrate every item with the given voice (any engine), then trim each clip's edge silence. */
 export async function narrate(items: { id: string; text: string }[], o: { voice: string; rate: number; outDir: string }): Promise<{ voice: VoiceInfo; clips: NarrationClip[] }> {
   const voice = resolveVoice(o.voice);
   if (items.length === 0) return { voice, clips: [] };
   mkdirSync(o.outDir, { recursive: true });
-  if (voice.engine === 'sapi') return { voice, clips: await synthesizeSapi(items, { voice: voice.name, rate: o.rate, outDir: o.outDir }) };
-  if (voice.engine === 'onecore') return { voice, clips: await synthesizeOneCore(items, voice, o.rate, o.outDir) };
-  if (voice.engine === 'kokoro') return { voice, clips: await synthesizeKokoro(items, voice, o.rate, o.outDir) };
-  if (voice.engine === 'parler') return { voice, clips: await synthesizeParler(items, voice, o.rate, o.outDir) };
-  return { voice, clips: await synthesizePiper(items, voice, o.rate, o.outDir) };
+  const clips: NarrationClip[] = [];
+  for (const clip of await synthesizeAny(items, voice, o.rate, o.outDir)) clips.push(await trimClip(clip));
+  return { voice, clips };
 }

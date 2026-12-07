@@ -351,7 +351,7 @@
       "type": "improvement",
       "title": "Climax spotlight effect (zoom + vignette) as a Remotion component",
       "summary": "Triggered by a storyboard flag on the surprise scene; at most 1.5 s.",
-      "status": "new",
+      "status": "implemented",
       "business": "youtube",
       "tags": [
         "remotion",
@@ -359,7 +359,8 @@
         "editing"
       ],
       "sources": [
-        "references/reports/style-reference-short/report.md 0:20"
+        "references/reports/style-reference-short/report.md 0:20",
+        "D-072"
       ],
       "related": [],
       "unverified": true,
@@ -391,7 +392,7 @@
       "type": "improvement",
       "title": "Faster shot pace in Shorts (target a picture change every 2-3 s)",
       "summary": "Our octopus Short measured 3.7 s per shot with refs-analyse; round-2 remakes use 2-4 pictures per scene.",
-      "status": "in-progress",
+      "status": "implemented",
       "business": "youtube",
       "tags": [
         "pacing",
@@ -400,7 +401,8 @@
       ],
       "sources": [
         "D-066",
-        "PROJECT_STATE 2026-12-07"
+        "PROJECT_STATE 2026-12-07",
+        "D-072"
       ],
       "related": [],
       "unverified": false,
@@ -606,6 +608,182 @@
         "PROJECT_STATE 2026-12-07"
       ],
       "related": [],
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0030",
+      "type": "improvement",
+      "title": "Step progress bar component for how-to and list Shorts",
+      "summary": "A bar at the top showing the steps (e.g. 1 Setup, 2 Tools, 3 Style, 4 Edit); the current step lights up in the accent colour. Viewers see how much is left, which helps retention. Storyboard field per scene: step index.",
+      "status": "implemented",
+      "business": "youtube",
+      "tags": [
+        "remotion",
+        "retention",
+        "shorts",
+        "motion-graphics"
+      ],
+      "sources": [
+        "references/reports/video-99571/report.md 0:07 (Expert notes)",
+        "D-073"
+      ],
+      "related": [],
+      "cost": "0 (our Remotion code)",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0031",
+      "type": "improvement",
+      "title": "Keyword-matched B-roll: cut to a picture on its spoken word",
+      "summary": "Claude tags the key noun of each sentence with a picture; the shot planner (D-072) cuts to that picture exactly when the word is spoken, instead of splitting pictures evenly per scene.",
+      "status": "new",
+      "business": "youtube",
+      "tags": [
+        "pacing",
+        "b-roll",
+        "shots",
+        "editing"
+      ],
+      "sources": [
+        "references/reports/video-99571/report.md 0:55 (Expert notes)",
+        "D-072"
+      ],
+      "related": [],
+      "cost": "0",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0032",
+      "type": "idea",
+      "title": "Talking-head editing of the owner's own recordings",
+      "summary": "Owner records face cam or screen; pipeline uses Whisper word timings to remove pauses and filler words with FFmpeg, adds word captions, B-roll and music. New capability; needs the owner to record.",
+      "status": "new",
+      "business": "youtube",
+      "tags": [
+        "editing",
+        "whisper",
+        "ffmpeg",
+        "talking-head"
+      ],
+      "sources": [
+        "references/reports/video-99571/report.md (Expert notes)"
+      ],
+      "related": [],
+      "cost": "0 (local tools)",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0033",
+      "type": "technology",
+      "title": "HyperFrames (HeyGen) HTML-to-MP4 video framework",
+      "summary": "Open-source framework that renders HTML/CSS/seekable animations to deterministic MP4; built for AI agents. Possible alternative to Remotion. Not evaluated on Windows / 8 GB yet; no reason to switch while Remotion works.",
+      "status": "new",
+      "business": "platform",
+      "tags": [
+        "video",
+        "rendering",
+        "motion-graphics",
+        "remotion-alternative"
+      ],
+      "sources": [
+        "https://github.com/heygen-com/hyperframes (README checked 2026-12-07)",
+        "references/reports/video-99571/report.md 0:37"
+      ],
+      "related": [],
+      "cost": "0 (Apache-2.0)",
+      "unverified": true,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0034",
+      "type": "idea",
+      "title": "One-word caption style as an A/B option",
+      "summary": "Single upper-case word at a time, white, low-centre (seen in a 242 words/min tutorial Short). Test against our 3-word word-highlight captions.",
+      "status": "new",
+      "business": "youtube",
+      "tags": [
+        "captions",
+        "shorts",
+        "ab-test"
+      ],
+      "sources": [
+        "references/reports/video-21347/report.md (Expert notes)"
+      ],
+      "related": [],
+      "cost": "0",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0035",
+      "type": "improvement",
+      "title": "Structured prompt template for AI pictures and clips",
+      "summary": "Title, character sheet, scene beats, camera and sound per prompt, so FLUX pictures and free Wan2.2/LTX clips stay consistent across shots of one video.",
+      "status": "new",
+      "business": "youtube",
+      "tags": [
+        "prompts",
+        "ai-images",
+        "consistency"
+      ],
+      "sources": [
+        "references/reports/video-21347/report.md 0:20-0:35"
+      ],
+      "related": [],
+      "cost": "0",
+      "unverified": false,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0036",
+      "type": "opportunity",
+      "title": "AI kids cartoon channel (original characters only)",
+      "summary": "Seen as a 'passive income' pitch (copy a big kids channel, Claude prompt, Picsart/Kling video). Only possible with original characters; made-for-kids limits (no comments, no personalised ads), YouTube kids quality principles and the repetitive-AI-content rule make it high risk. Needs opportunity-evaluator before any test.",
+      "status": "parked",
+      "business": "other",
+      "tags": [
+        "kids",
+        "ai-video",
+        "made-for-kids",
+        "risk"
+      ],
+      "sources": [
+        "references/reports/video-21347/report.md (Expert notes)"
+      ],
+      "related": [],
+      "cost": "Video generators are paid/credit-based; free tiers not verified",
+      "unverified": true,
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "KB-0037",
+      "type": "improvement",
+      "title": "Detect Whisper hallucination loops in reference reports",
+      "summary": "Whisper base hallucinated '$' amounts and 'music music...' on Telugu-English speech. Flag repeated-token loops and low-confidence segments in the report and suggest re-running with --model small --language xx.",
+      "status": "new",
+      "business": "platform",
+      "tags": [
+        "whisper",
+        "quality",
+        "analysis"
+      ],
+      "sources": [
+        "references/reports/video-99571/report.md"
+      ],
+      "related": [],
+      "cost": "0",
       "unverified": false,
       "createdAt": "2026-12-07",
       "updatedAt": "2026-12-07"

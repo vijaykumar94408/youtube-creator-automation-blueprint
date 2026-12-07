@@ -1,0 +1,171 @@
+1
+00:00:00,110 --> 00:00:02,070
+Today makes money from AI at home.
+
+2
+00:00:02,070 --> 00:00:03,590
+Quad plus Pixar.
+
+3
+00:00:03,590 --> 00:00:04,430
+Let me show you.
+
+4
+00:00:04,430 --> 00:00:05,790
+We're gonna start by going to YouTube,
+
+5
+00:00:05,790 --> 00:00:07,750
+find a kids video that's doing really well.
+
+6
+00:00:07,750 --> 00:00:09,270
+And you'll know the videos doing well
+
+7
+00:00:09,270 --> 00:00:10,270
+just by the amount of views.
+
+8
+00:00:10,270 --> 00:00:12,430
+Like this one has 1.7 million views.
+
+9
+00:00:12,430 --> 00:00:15,430
+And even this channel alone has 1.1 million subscribers,
+
+10
+00:00:15,430 --> 00:00:16,670
+330 videos.
+
+11
+00:00:16,670 --> 00:00:18,470
+So I think it's safe to say this is a good channel
+
+12
+00:00:18,470 --> 00:00:19,430
+to copy ourselves.
+
+13
+00:00:19,430 --> 00:00:20,590
+Then we're gonna head over to Quad.
+
+14
+00:00:20,590 --> 00:00:22,590
+We're gonna ask it to create a 30 second prompt
+
+15
+00:00:22,590 --> 00:00:25,110
+for a kids video with dinosaurs as the main character.
+
+16
+00:00:25,110 --> 00:00:26,030
+And you're probably thinking,
+
+17
+00:00:26,030 --> 00:00:28,030
+oh, only 30 seconds, that's not a lot.
+
+18
+00:00:28,030 --> 00:00:28,870
+Let me show you something.
+
+19
+00:00:28,870 --> 00:00:33,610
+That same video we were looking at with 1.7 million subscribers, look how long it is.
+
+20
+00:00:33,610 --> 00:00:35,850
+Only 11 seconds, so I think we're pretty safe.
+
+21
+00:00:35,850 --> 00:00:38,850
+So you're just gonna let it work its magic, and then once it's done, you're gonna copy
+
+22
+00:00:38,850 --> 00:00:39,850
+everything.
+
+23
+00:00:39,850 --> 00:00:43,710
+Next, you're gonna wanna find a really good video generator tool, just like Pixar, and then
+
+24
+00:00:43,710 --> 00:00:45,210
+go down to the flow option.
+
+25
+00:00:45,210 --> 00:00:46,210
+You'll click New Workflow.
+
+26
+00:00:46,210 --> 00:00:49,170
+Honestly, you can just skip all of this and come down to the co-pilot.
+
+27
+00:00:49,170 --> 00:00:51,970
+You'll paste that prompt from Claude right in this box and then generate.
+
+28
+00:00:51,970 --> 00:00:55,370
+And then after a few minutes of it generating, you should get a 4K video that looks just
+
+29
+00:00:55,370 --> 00:01:00,160
+like this.
+
+30
+00:01:00,160 --> 00:01:03,760
+And remember, it comes with sound and everything.
+
+31
+00:01:03,760 --> 00:01:05,640
+And then once that's done, if you like the video,
+
+32
+00:01:05,640 --> 00:01:06,760
+all you have to do is download.
+
+33
+00:01:06,760 --> 00:01:09,080
+Now you can take that video, put it up on YouTube,
+
+34
+00:01:09,080 --> 00:01:11,440
+TikTok, Instagram, Facebook, wherever you want,
+
+35
+00:01:11,440 --> 00:01:13,720
+monetize your channel and wait for that passive income
+
+36
+00:01:13,720 --> 00:01:14,560
+to start rolling in.
+
+37
+00:01:14,560 --> 00:01:16,240
+Once you get past the little bit of late work
+
+38
+00:01:16,240 --> 00:01:17,800
+it takes to get this channel started,
+
+39
+00:01:17,800 --> 00:01:19,480
+everything else is super easy, okay?
+
+40
+00:01:19,480 --> 00:01:20,840
+So if you wanna give this a shot,
+
+41
+00:01:20,840 --> 00:01:22,000
+just put flow in the comments
+
+42
+00:01:22,000 --> 00:01:23,160
+and I'll send you some of the templates
+
+43
+00:01:23,160 --> 00:01:24,000
+that I've been using.

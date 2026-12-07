@@ -10,6 +10,14 @@ Possible free source of a few short AI clips per day. Not built yet.
 
 Sources: D-066
 
+### KB-0033 HyperFrames (HeyGen) HTML-to-MP4 video framework
+
+**Status:** new · **Business:** platform · **unverified** · **Cost:** 0 (Apache-2.0) · Tags: video, rendering, motion-graphics, remotion-alternative
+
+Open-source framework that renders HTML/CSS/seekable animations to deterministic MP4; built for AI agents. Possible alternative to Remotion. Not evaluated on Windows / 8 GB yet; no reason to switch while Remotion works.
+
+Sources: https://github.com/heygen-com/hyperframes (README checked 2026-12-07); references/reports/video-99571/report.md 0:37
+
 ### KB-0001 faster-whisper for local speech to text
 
 **Status:** implemented · **Business:** platform · **Cost:** 0 (MIT); ~0.6 GB models · Tags: whisper, stt, transcription, local

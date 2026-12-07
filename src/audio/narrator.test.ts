@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultVoiceFor, estimateWordTimings, resolveVoice, speechSegments, VOICES } from './narrator.js';
+import { defaultVoiceFor, estimateWordTimings, KEEP_EDGE_MS, resolveVoice, speechSegments, trimWindow, VOICES } from './narrator.js';
 
 describe('voice catalogue', () => {
   it('resolves ids, and bare names as classic Windows voices', () => {
@@ -59,5 +59,15 @@ describe('estimateWordTimings', () => {
   it('handles empty input', () => {
     expect(estimateWordTimings('', [{ startMs: 0, endMs: 10 }])).toEqual([]);
     expect(estimateWordTimings('Hi', [])).toEqual([]);
+  });
+});
+
+describe('trimWindow', () => {
+  it('keeps speech plus a little edge, dropping engine silence at both ends', () => {
+    expect(trimWindow([{ startMs: 300, endMs: 1200 }, { startMs: 1400, endMs: 2100 }], 2600)).toEqual({ startMs: 300 - KEEP_EDGE_MS, endMs: 2100 + KEEP_EDGE_MS });
+  });
+  it('leaves silent or near-empty clips alone', () => {
+    expect(trimWindow([], 1500)).toEqual({ startMs: 0, endMs: 1500 });
+    expect(trimWindow([{ startMs: 500, endMs: 560 }], 1500)).toEqual({ startMs: 0, endMs: 1500 });
   });
 });

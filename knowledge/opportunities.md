@@ -49,3 +49,11 @@ Sources: Owner message 2026-12-07
 Second channel for worldwide incidents/crime/headlines as Shorts, Reels and long videos. Strict rules: no reused news media, 2+ sources, no realistic AI of real events, no naming minors/victims, owner fact review.
 
 Sources: D-070; docs/BACKLOG.md B-2
+
+### KB-0036 AI kids cartoon channel (original characters only)
+
+**Status:** parked · **Business:** other · **unverified** · **Cost:** Video generators are paid/credit-based; free tiers not verified · Tags: kids, ai-video, made-for-kids, risk
+
+Seen as a 'passive income' pitch (copy a big kids channel, Claude prompt, Picsart/Kling video). Only possible with original characters; made-for-kids limits (no comments, no personalised ads), YouTube kids quality principles and the repetitive-AI-content rule make it high risk. Needs opportunity-evaluator before any test.
+
+Sources: references/reports/video-21347/report.md (Expert notes)

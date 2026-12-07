@@ -79,7 +79,13 @@
           "source": "ai",
           "prompt": "a glowing light bulb floating above an open notebook on a wooden desk, warm light, moment of remembering"
         }
-      ]
+      ],
+      "spotlight": {
+        "word": "ज़्यादा",
+        "durationSec": 1.2,
+        "x": 50,
+        "y": 22
+      }
     },
     {
       "id": "how",

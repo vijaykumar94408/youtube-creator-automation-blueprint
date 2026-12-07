@@ -5,7 +5,7 @@ import { metadataSchema } from '../core/schemas/metadata.js';
 import { storyboardSchema } from '../core/schemas/storyboard.js';
 import { checkRender, parseProbe } from '../media/ffmpeg.js';
 import { withTimeout } from './render.js';
-import { buildTimeline, LEAD_IN_MS, TAIL_MS } from './timeline.js';
+import { buildTimeline, END_HOLD_MS, LEAD_IN_MS, TAIL_MS } from './timeline.js';
 
 describe('calibrateWords', () => {
   it('rescales SAPI positions so the end bookmark matches the real WAV length', () => {
@@ -47,15 +47,17 @@ describe('buildTimeline', () => {
   ]);
 
   it('sizes narrated scenes from the audio and silent scenes from the storyboard', () => {
-    const framesA = Math.ceil((LEAD_IN_MS + 1000 + TAIL_MS) / (1000 / 30)); // 48
-    expect(timeline.scenes.map((s) => s.durationInFrames)).toEqual([framesA, 45, Math.ceil((LEAD_IN_MS + 800 + TAIL_MS) / (1000 / 30))]);
+    const framesA = Math.ceil((LEAD_IN_MS + 1000 + TAIL_MS) / (1000 / 30));
+    // The last scene also holds a moment after the voice ends.
+    expect(timeline.scenes.map((s) => s.durationInFrames)).toEqual([framesA, 45, Math.ceil((LEAD_IN_MS + 800 + TAIL_MS + END_HOLD_MS) / (1000 / 30))]);
     expect(timeline.scenes.map((s) => s.startFrame)).toEqual([0, framesA, framesA + 45]);
     expect(timeline.width).toBe(1080);
     expect(timeline.height).toBe(1920);
   });
 
   it('places audio and caption words at the scene offset plus lead-in', () => {
-    const cStart = Math.round(((48 + 45) * 1000) / 30 + LEAD_IN_MS);
+    const framesA = Math.ceil((LEAD_IN_MS + 1000 + TAIL_MS) / (1000 / 30));
+    const cStart = Math.round(((framesA + 45) * 1000) / 30 + LEAD_IN_MS);
     expect(placements).toEqual([
       { wav: 'a.wav', offsetMs: LEAD_IN_MS },
       { wav: 'c.wav', offsetMs: cStart },
@@ -108,5 +110,36 @@ describe('checkRender', () => {
     expect(problems).toMatch(/yuvj420p/);
     expect(problems).toMatch(/no audio stream/);
     expect(problems).toMatch(/duration/);
+  });
+});
+
+describe('step bar (D-073)', () => {
+  const base = {
+    schemaVersion: 1,
+    contentId: 's',
+    format: 'short',
+    aspectRatio: '9:16',
+    targetDurationSec: 6,
+  };
+  const scene = (id: string, step?: number) => ({ id, durationSec: 1, narration: '', visual: 'x', ...(step ? { step } : {}) });
+  const metadata = metadataSchema.parse({
+    schemaVersion: 1,
+    contentId: 's',
+    format: 'short',
+    youtube: { title: 'S', description: '', categoryId: '22', defaultLanguage: 'en', madeForKids: false, containsSyntheticMedia: true },
+    captions: { language: 'en', burnedIn: true },
+  });
+
+  it('marks the frame where each new step starts; scenes without a step keep the last one', () => {
+    const sb = storyboardSchema.parse({ ...base, steps: ['Setup', 'Tools', 'Edit'], scenes: [scene('hook'), scene('a', 1), scene('b', 2), scene('b2', 2), scene('c', 3), scene('close')] });
+    const { timeline } = buildTimeline(sb, metadata, []);
+    expect(timeline.steps).toEqual({ labels: ['Setup', 'Tools', 'Edit'], marks: [{ frame: 30, step: 1 }, { frame: 60, step: 2 }, { frame: 120, step: 3 }] });
+  });
+
+  it('rejects steps without labels, labels without steps, and unknown step numbers', () => {
+    expect(storyboardSchema.safeParse({ ...base, scenes: [scene('a', 1)] }).success).toBe(false);
+    expect(storyboardSchema.safeParse({ ...base, steps: ['A', 'B'], scenes: [scene('a')] }).success).toBe(false);
+    expect(storyboardSchema.safeParse({ ...base, steps: ['A', 'B'], scenes: [scene('a', 3)] }).success).toBe(false);
+    expect(storyboardSchema.safeParse({ ...base, steps: ['A', 'B'], scenes: [scene('a', 2)] }).success).toBe(true);
   });
 });

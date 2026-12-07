@@ -104,7 +104,13 @@
           "pick": 0,
           "id": 6321009
         }
-      ]
+      ],
+      "spotlight": {
+        "word": "eyes",
+        "durationSec": 1.2,
+        "x": 62,
+        "y": 48
+      }
     },
     {
       "id": "sunset",

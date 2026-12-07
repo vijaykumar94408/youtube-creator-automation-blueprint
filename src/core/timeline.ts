@@ -32,6 +32,35 @@ export interface TimelineScene {
   image?: string;
   /** All pictures of the scene in order (first = image); the scene cuts between them evenly. */
   images?: string[];
+  /** Planned shots (D-072). When present, the video uses these instead of cutting `images` evenly. */
+  shots?: TimelineShot[];
+  /** Short zoom-and-darken moment on the surprise of the scene (D-072). */
+  spotlight?: TimelineSpotlight;
+}
+
+/** One continuous shot inside a scene: a picture and its framing. */
+export interface TimelineShot {
+  file: string;
+  /** Frames from the scene start. */
+  from: number;
+  durationInFrames: number;
+  /** Which slow camera move (Ken Burns) the shot uses. */
+  move: number;
+  /** Extra zoom for a "punch-in" cut on the same picture (1 = normal framing). */
+  zoom: number;
+  /** Zoom centre in % of the frame. */
+  originX: number;
+  originY: number;
+}
+
+/** Spotlight: zoom towards (x, y) and darken around it, for a moment. */
+export interface TimelineSpotlight {
+  /** Frames from the scene start. */
+  from: number;
+  durationInFrames: number;
+  /** Focus point in % of the frame. */
+  x: number;
+  y: number;
 }
 
 /** Colours of one video, so that videos do not all look the same (D-061). */
@@ -75,6 +104,15 @@ export interface Timeline {
   scenes: TimelineScene[];
   cues: CaptionCue[];
   theme?: Theme;
+  /** Step progress bar (D-073). */
+  steps?: TimelineSteps;
+}
+
+/** Step bar labels and the frames where the current step changes. */
+export interface TimelineSteps {
+  labels: string[];
+  /** Sorted by frame; `step` is 1-based. */
+  marks: { frame: number; step: number }[];
 }
 
 export const FORMAT_SIZE: Record<'short' | 'long', { width: number; height: number }> = {

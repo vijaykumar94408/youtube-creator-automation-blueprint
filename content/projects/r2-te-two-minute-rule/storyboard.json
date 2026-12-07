@@ -81,7 +81,13 @@
           "source": "ai",
           "prompt": "a person quickly finishing a small task and smiling, stopwatch nearby, bright home"
         }
-      ]
+      ],
+      "spotlight": {
+        "word": "వెంటనే",
+        "durationSec": 1.2,
+        "x": 50,
+        "y": 38
+      }
     },
     {
       "id": "example",

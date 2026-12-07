@@ -1,6 +1,6 @@
 # Project state / cross-account handoff
 
-**Last updated:** 2026-12-07 (evening). **Latest summary:** see "2026-12-07 evening: round-1 remakes and the knowledge system (D-070, D-071)" just before "Next step", then the two sections before it. Branch `phase-4-test-and-learn`.
+**Last updated:** 2026-12-07 (night). **Latest summary:** see "2026-12-07 evening: round-1 remakes and the knowledge system (D-070, D-071)" just before "Next step", then the two sections before it. Branch `phase-4-test-and-learn`.
 
 **Earlier summary (2026-12-03):** Phase 3 + 3b — **complete (2026-12-03)**. Phase 3: first real upload done and verified. Phase 3b: public / visibility / schedule options (D-040 to D-042). Both merged to `main`. **Now: Phase 4 "test & learn"** (D-047, branch `phase-4-test-and-learn`): multi-language Shorts, better visuals, batch review, analytics reports. **Done so far (2026-12-03):** Hindi voices installed; Piper and the Telugu voices installed; multi-language narrator (`src/audio/narrator.ts`); Devanagari and Telugu fonts; voice-credit check; Telugu sample render (`sample-te-short`) passes all checks and the glyphs were checked by eye; 81 tests. **Still waiting on the owner:** enable the YouTube Analytics API, and download Audio Library music. **Next for Claude:** better visuals and hooks, the batch flow, music mixing, the analytics report, then the round-1 batch of Shorts.
 
@@ -331,9 +331,37 @@ Done and tested (2026-12-03):
   - `kb-add` refused a near-duplicate (77% similar to KB-0001).
 - Known limit: RapidOCR sometimes drops spaces in big headline text, so a tool name can be missed there; the Expert notes step catches it.
 
+## 2026-12-07 night: faster Shorts, spotlight, step bar, two new references (D-072, D-073)
+
+**Built and tested (133 tests):**
+- `src/pipeline/shots.ts`: a shot planner (a new shot at least every 2.6 s, cuts on spoken words, punch-in cuts when a scene has too few pictures), a pace summary, and spotlight timing.
+- Spotlight: storyboard `spotlight` with word and x/y. It renders as `SpotlightZoom` + `SpotlightVignette` in `src/video/components.tsx`.
+- Voice pace (owner: "the voice has lag"):
+  - Shorts default to rate +2; a package can set `voiceRate`.
+  - Every clip is trimmed of engine silence.
+  - Piper sentence pauses are 0.12 s.
+  - Gaps between scenes are about 0.26 s, with a 0.7 s hold at the end.
+- Step bar (D-073): storyboard `steps` + scene `step`, rendered by `StepBar`. Checked on stills; not used in a real Short yet.
+- `build-short` prints the pace and where each spotlight lands.
+
+**Re-rendered remakes (all automated checks PASS, not uploaded, waiting for owner review):**
+
+| Package | Before | Now | Shots | Spotlight |
+|---|---|---|---|---|
+| `r2-te-two-minute-rule` | 31.7 s | 25.8 s | 14, average 1.85 s | "వెంటనే" on the checklist picture |
+| `r2-en-sky-blue` | 35.5 s | 27.7 s | 14, average 1.98 s | "eyes" on the eye picture |
+| `r2-hi-test-yourself` | 33.2 s | 23.6 s | 13, average 1.82 s | "ज़्यादा" on the light-bulb picture |
+
+The owner had already said the Telugu one "is good" apart from the slow voice.
+
+**New references:**
+- `Video-21347.mp4`: an AI kids-cartoon "passive income" tutorial (Claude prompt → Picsart Flow). Learn the format only; the method itself is risky (made-for-kids rules, copying a channel, repetitive AI content).
+- `Video-99571.mp4`: a Telugu "AI video editor with Claude Code" tutorial (HyperFrames, FFmpeg, Whisper, yt-dlp). Whisper `base` garbled the Telugu speech, so re-run it with `--model small --language te` when RAM is free.
+- Expert notes are in both reports. KB entries KB-0030 to KB-0037 were added; KB-0017, KB-0019 and KB-0030 are implemented.
+
 ## Next step
 
-1. **Owner:** watch the 3 remade Shorts (table above) and say what to change. Then Claude records the review, shows the upload preview and approval code, and uploads unlisted only after the owner's yes.
+1. **Owner:** watch the 3 re-rendered Shorts (faster voice, faster cuts, spotlight; table in the "night" section) and say what to change. Then Claude records the review, shows the upload preview and approval code, and uploads unlisted only after the owner's yes.
 2. **Owner:** add references (videos, screenshots, PDFs, notes or links) to `references/`, then ask Claude "learn from my references" (skill `knowledge-loop`).
 3. **Claude, next improvements in the KB** (each one small, no cost): `kb-list --status new --type improvement`.
 4. **Owner decisions (backlog):** B-1 evergreen idea bank (can start any time); B-2 news channel (needs the owner's answers listed there); B-4 other businesses (evaluate first with `opportunity-evaluator`).

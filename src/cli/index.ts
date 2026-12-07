@@ -199,13 +199,13 @@ program
   .argument('<content-id>')
   .option('--preview', 'render a fast 540x960 preview instead of the final 1080x1920', false)
   .option('--voice <id>', 'voice id from: creator voices (default: by package language)')
-  .option('--rate <n>', 'speaking rate, -10 (slow) to 10 (fast)', '0')
+  .option('--rate <n>', 'speaking rate, -10 (slow) to 10 (fast); default: storyboard voiceRate, else +2')
   .option('--concurrency <n>', 'parallel render tabs; keep 1-2 on 8 GB RAM (D-015)', '1')
-  .action((contentId: string, opts: { preview: boolean; voice?: string; rate: string; concurrency: string }) =>
+  .action((contentId: string, opts: { preview: boolean; voice?: string; rate?: string; concurrency: string }) =>
     run('build-short', async ({ config, log }) => {
-      const rate = Number(opts.rate);
+      const rate = opts.rate === undefined ? undefined : Number(opts.rate);
       const concurrency = Number(opts.concurrency);
-      if (!Number.isInteger(rate) || rate < -10 || rate > 10) throw new Error('--rate must be a whole number from -10 to 10');
+      if (rate !== undefined && (!Number.isInteger(rate) || rate < -10 || rate > 10)) throw new Error('--rate must be a whole number from -10 to 10');
       if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 4) throw new Error('--concurrency must be 1 to 4');
       const started = Date.now();
       const result = await buildShort({

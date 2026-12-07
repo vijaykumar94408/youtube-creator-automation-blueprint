@@ -39,6 +39,22 @@ export const sceneSchema = z.object({
    * sentence still gets a new picture every 2-3 s. Saved as images/<scene id>-2.jpg, -3, -4.
    */
   moreImages: z.array(imageSpecSchema).max(3).optional(),
+  /**
+   * Spotlight on the surprise moment (D-072): the picture zooms towards (x, y) and the edges go dark for
+   * a moment. Starts on the spoken `word` (first match in this scene's narration), or on the scene's
+   * first word. Use it once or twice per Short, on the reveal, not on every scene.
+   */
+  spotlight: z
+    .object({
+      word: z.string().min(1).optional(),
+      durationSec: z.number().min(0.5).max(1.5).default(1.2),
+      /** Focus point in % of the frame (50, 45 = middle, a little above centre). */
+      x: z.number().min(10).max(90).default(50),
+      y: z.number().min(15).max(70).default(45),
+    })
+    .optional(),
+  /** Which step of the storyboard's `steps` bar this scene is about (1 = first). Later scenes keep it (D-073). */
+  step: z.number().int().min(1).max(5).optional(),
 });
 
 export const storyboardSchema = z
@@ -77,6 +93,17 @@ export const storyboardSchema = z
         colors: z.tuple([z.string().regex(/^[0-9a-fA-F]{6}$/), z.string().regex(/^[0-9a-fA-F]{6}$/)]),
       })
       .optional(),
+    /**
+     * Speaking rate for this video, -10 (slow) to 10 (fast); +2 is about 15% faster. Default for Shorts: +2
+     * (D-072). `build-short --rate` overrides it.
+     */
+    voiceRate: z.number().int().min(-10).max(10).optional(),
+    /**
+     * Step progress bar for how-to and list Shorts (D-073, KB-0030): 2-5 short labels shown at the top,
+     * e.g. ["Setup", "Tools", "Style", "Edit"]. Scenes mark their step with `step`; the bar appears from
+     * the first such scene, done steps are filled and the current one lights up.
+     */
+    steps: z.array(z.string().trim().min(1).max(14)).min(2).max(5).optional(),
     /** Colour theme name (src/core/timeline.ts THEMES); default = picked from the content id. */
     theme: z.enum(['indigo', 'ocean', 'forest', 'sunset', 'violet', 'teal']).optional(),
     /**
@@ -111,6 +138,18 @@ export const storyboardSchema = z
       if (seen.has(scene.id)) ctx.addIssue({ code: 'custom', path: ['scenes', i, 'id'], message: `duplicate scene id "${scene.id}"` });
       seen.add(scene.id);
     });
+    const stepped = s.scenes.filter((scene) => scene.step !== undefined);
+    if (stepped.length && !s.steps) ctx.addIssue({ code: 'custom', path: ['steps'], message: 'scenes use "step" but the storyboard has no "steps" labels' });
+    if (s.steps && !stepped.length) ctx.addIssue({ code: 'custom', path: ['steps'], message: '"steps" is set but no scene has a "step"' });
+    s.scenes.forEach((scene, i) => {
+      if (s.steps && scene.step !== undefined && scene.step > s.steps.length) {
+        ctx.addIssue({ code: 'custom', path: ['scenes', i, 'step'], message: `step ${scene.step} does not exist (there are ${s.steps.length} steps)` });
+      }
+    });
+    const spotlights = s.scenes.filter((scene) => scene.spotlight).length;
+    if (spotlights > 2) {
+      ctx.addIssue({ code: 'custom', path: ['scenes'], message: `${spotlights} scenes have a spotlight; use it at most twice so the reveal stays special` });
+    }
   });
 
 export type Storyboard = z.infer<typeof storyboardSchema>;

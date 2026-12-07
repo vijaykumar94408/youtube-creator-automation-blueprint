@@ -11,6 +11,7 @@ import { loadPackage } from '../core/contentPackage.js';
 import type { Logger } from '../core/logger.js';
 import { checkRender, probe, type ProbeResult } from '../media/ffmpeg.js';
 import { bundleVideo, prepareBrowser, renderPoster, renderSilentVideo, type Progress } from './render.js';
+import { paceSummary, shotLengths } from './shots.js';
 import { buildTimeline, type SceneAudio } from './timeline.js';
 
 /**
@@ -20,6 +21,12 @@ import { buildTimeline, type SceneAudio } from './timeline.js';
  * Writes into the package folder; media outputs are git-ignored. Nothing is uploaded.
  */
 
+/**
+ * Default speaking rate for Shorts: +2 is about 15% faster than the engine's normal pace (D-072).
+ * The owner found the normal pace slow for Shorts ("the voice has lag", 2026-12-07).
+ */
+export const SHORT_DEFAULT_RATE = 2;
+
 export interface BuildShortOptions {
   projectsDir: string;
   contentId: string;
@@ -27,7 +34,8 @@ export interface BuildShortOptions {
   preview: boolean;
   /** Voice id (see src/audio/narrator.ts VOICES); default = the package language's default voice. */
   voice?: string;
-  rate: number;
+  /** Speaking rate -10..10; default = the storyboard's voiceRate, else SHORT_DEFAULT_RATE. */
+  rate?: number;
   concurrency: number;
   log: Logger;
   onProgress: Progress;
@@ -64,10 +72,11 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
   // 1. Narration per scene.
   const spoken = pkg.storyboard.scenes.filter((s) => s.narration.trim().length > 0);
   const voiceSpec = o.voice ?? defaultVoiceFor(pkg.metadata.captions.language);
-  step(`Narration: ${spoken.length} scene(s) with "${voiceSpec}"`);
+  const rate = o.rate ?? pkg.storyboard.voiceRate ?? SHORT_DEFAULT_RATE;
+  step(`Narration: ${spoken.length} scene(s) with "${voiceSpec}", rate ${rate >= 0 ? '+' : ''}${rate}`);
   const { voice, clips } = await narrate(
     spoken.map((s) => ({ id: s.id, text: s.narration })),
-    { voice: voiceSpec, rate: o.rate, outDir: path.join(audioDir, 'scenes') },
+    { voice: voiceSpec, rate, outDir: path.join(audioDir, 'scenes') },
   );
   const audio: SceneAudio[] = clips.map((c) => ({ sceneId: c.id, wav: c.wav, durationMs: c.durationMs, words: c.words }));
 
@@ -103,10 +112,18 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
   // Soft blip at every picture change (not at the very start), D-066.
   const sfxWav = path.join(audioDir, 'sfx.wav');
   const cutsMs = timeline.scenes.flatMap((sc) => {
-    const n = sc.images?.length ?? 1;
-    const starts = Array.from({ length: n }, (_, k) => sc.startFrame + Math.round((k * sc.durationInFrames) / n));
+    const starts = sc.shots?.length ? sc.shots.map((sh) => sc.startFrame + sh.from) : [sc.startFrame];
     return starts.map((f) => Math.round((f / timeline.fps) * 1000));
   }).filter((ms) => ms > 0);
+  const pace = paceSummary(shotLengths(timeline.scenes, timeline.fps));
+  const spotlights = timeline.scenes.filter((sc) => sc.spotlight).length;
+  step(`Pace: ${pace.shots} shots, average ${pace.averageSec} s, longest ${pace.longestSec} s${spotlights ? `; ${spotlights} spotlight(s)` : ''}`);
+  if (pace.warning) step(`Note: ${pace.warning}`);
+  for (const sc of timeline.scenes) {
+    if (!sc.spotlight) continue;
+    const on = sc.shots?.filter((sh) => sh.from <= sc.spotlight!.from).pop()?.file ?? 'no picture';
+    step(`Spotlight: scene "${sc.id}" at ${((sc.startFrame + sc.spotlight.from) / timeline.fps).toFixed(2)} s on ${on}, focus ${sc.spotlight.x}% ${sc.spotlight.y}% (check it is on the subject)`);
+  }
   writeSfxTrack(cutsMs, timeline.durationMs, sfxWav);
 
   // 4. Frames.
@@ -160,6 +177,7 @@ export async function buildShort(o: BuildShortOptions): Promise<BuildShortResult
     expected,
     loudness,
     captionCues: timeline.cues.length,
+    pace: { ...pace, spotlights },
     problems,
   };
   writeFileSync(path.join(renderDir, o.preview ? 'auto-checks-preview.json' : 'auto-checks.json'), `${JSON.stringify(report, null, 2)}\n`, 'utf8');
